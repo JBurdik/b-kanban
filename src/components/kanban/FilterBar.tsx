@@ -24,7 +24,7 @@ export function FilterBar({
   taskCounts,
 }: FilterBarProps) {
   return (
-    <div className="flex items-center gap-1 bg-dark-bg rounded-lg p-1">
+    <div className="flex items-center gap-2">
       {filters.map((filter) => {
         const count =
           taskCounts &&
@@ -39,20 +39,20 @@ export function FilterBar({
             key={filter.value}
             onClick={() => onFilterChange(filter.value)}
             className={clsx(
-              "px-3 py-1.5 text-sm rounded-md transition-all flex items-center gap-2",
+              "px-3 py-1.5 text-sm rounded-lg border transition-all flex items-center gap-2",
               currentFilter === filter.value
-                ? "bg-accent text-white shadow-sm"
-                : "text-dark-muted hover:text-dark-text hover:bg-dark-hover"
+                ? "bg-accent border-accent text-white shadow-sm"
+                : "border-dark-border text-dark-muted hover:text-dark-text hover:bg-dark-hover"
             )}
           >
             {filter.label}
             {count !== undefined && count > 0 && (
               <span
                 className={clsx(
-                  "text-xs px-1.5 py-0.5 rounded-full min-w-[20px] text-center",
+                  "text-xs font-semibold px-1.5 py-0.5 rounded-full min-w-[20px] text-center",
                   currentFilter === filter.value
                     ? "bg-white/20"
-                    : "bg-dark-border"
+                    : "bg-dark-bg"
                 )}
               >
                 {count}

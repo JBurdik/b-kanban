@@ -6,6 +6,7 @@ import {
 } from "@/contexts/ThemeContext";
 
 const ACCENT_COLORS: { value: AccentColor; label: string; color: string }[] = [
+  { value: "indigo", label: "Indigo", color: "#4f46e5" },
   { value: "amber", label: "Amber", color: "#f59e0b" },
   { value: "blue", label: "Blue", color: "#3b82f6" },
   { value: "green", label: "Green", color: "#22c55e" },

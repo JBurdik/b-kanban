@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Id } from "convex/_generated/dataModel";
 import { RichTextEditor } from "@/components/RichTextEditor";
+import type { CanvasSearchResult } from "@/components/editor/CanvasPickerPopover";
 import { AttachmentList } from "./AttachmentList";
 import { CommentList } from "./CommentList";
 import { HistoryList } from "./HistoryList";
@@ -22,6 +23,7 @@ interface Props {
   onTitleChange: (title: string) => void;
   onContentChange: (content: string) => void;
   onMentionSearch: (query: string) => Promise<MentionUser[]>;
+  onCanvasSearch?: (query: string) => Promise<CanvasSearchResult[]>;
   onBlur?: () => void;
   onRequestEdit?: () => void;
 }
@@ -35,6 +37,7 @@ export function CardContent({
   onTitleChange,
   onContentChange,
   onMentionSearch,
+  onCanvasSearch,
   onBlur,
   onRequestEdit,
 }: Props) {
@@ -72,6 +75,7 @@ export function CardContent({
             content={content}
             onChange={onContentChange}
             onMentionSearch={onMentionSearch}
+            onCanvasSearch={onCanvasSearch}
             onImageUpload={onImageUpload}
             onBlur={onBlur}
             placeholder="Add a description..."

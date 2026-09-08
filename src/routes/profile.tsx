@@ -244,7 +244,7 @@ function ProfilePage() {
             </div>
           </div>
           <div className="flex-1">
-            <h2 className="font-semibold mb-4">Account Information</h2>
+            <h2 className="font-heading font-semibold text-lg mb-4">Account Information</h2>
 
             {/* Name */}
             <div className="mb-4">
@@ -299,7 +299,7 @@ function ProfilePage() {
 
       {/* Change Password */}
       <div className="card mb-6">
-        <h2 className="font-semibold mb-4">Change Password</h2>
+        <h2 className="font-heading font-semibold text-lg mb-4">Change Password</h2>
         <form onSubmit={handlePasswordChange} className="space-y-4">
           <div>
             <label className="block text-sm text-dark-muted mb-1">
@@ -361,7 +361,7 @@ function ProfilePage() {
 
       {/* Preferences */}
       <div className="card mb-6">
-        <h2 className="font-semibold mb-4">Preferences</h2>
+        <h2 className="font-heading font-semibold text-lg mb-4">Preferences</h2>
 
         <div className="mb-4">
           <label className="block text-sm text-dark-muted mb-2">
@@ -412,7 +412,7 @@ function ProfilePage() {
 
       {/* Danger Zone */}
       <div className="card border-red-500/50">
-        <h2 className="font-semibold text-red-400 mb-4">Danger Zone</h2>
+        <h2 className="font-heading font-semibold text-lg text-red-400 mb-4">Danger Zone</h2>
         <p className="text-sm text-dark-muted mb-4">
           Once you delete your account, there is no going back. Please be
           certain.

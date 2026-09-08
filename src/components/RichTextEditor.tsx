@@ -17,6 +17,7 @@ import { SlashCommands } from "./editor/SlashCommands";
 import { Callout } from "./editor/CalloutExtension";
 import { createMentionExtension } from "./editor/MentionExtension";
 import { LinkPopover, LinkPopoverContent } from "./editor/LinkPopover";
+import { CanvasPickerContent, type CanvasSearchResult } from "./editor/CanvasPickerPopover";
 import { ImageUploadExtension, triggerImageUpload } from "./editor/ImageUploadExtension";
 import { EDITOR_COLORS } from "./editor/colors";
 import { useMemo, useState, useEffect, useRef, useCallback } from "react";
@@ -99,6 +100,7 @@ interface Props {
   readOnly?: boolean;
   onMentionSearch?: (query: string) => Promise<MentionUser[]>;
   onImageUpload?: (file: File) => Promise<string | null>;
+  onCanvasSearch?: (query: string) => Promise<CanvasSearchResult[]>;
   onBlur?: () => void;
 }
 
@@ -109,12 +111,14 @@ export function RichTextEditor({
   readOnly = false,
   onMentionSearch,
   onImageUpload,
+  onCanvasSearch,
   onBlur,
 }: Props) {
   const [showHighlightPicker, setShowHighlightPicker] = useState(false);
   const [showTextColorPicker, setShowTextColorPicker] = useState(false);
   const [showLinkPopover, setShowLinkPopover] = useState(false);
   const [showFloatingLinkPopover, setShowFloatingLinkPopover] = useState(false);
+  const [showCanvasPicker, setShowCanvasPicker] = useState(false);
   const [floatingPopoverPos, setFloatingPopoverPos] = useState({ top: 0, left: 0 });
   const [isMarkdownMode, setIsMarkdownMode] = useState(false);
   const [markdownContent, setMarkdownContent] = useState("");
@@ -260,6 +264,13 @@ export function RichTextEditor({
       return;
     }
 
+    // Skip while the user is actively editing here - a reactive refetch (e.g. after
+    // autosave) can echo back HTML that differs slightly (attribute/whitespace
+    // normalization) from what we just typed, and setContent() would reset the cursor.
+    if (editor.isFocused) {
+      return;
+    }
+
     // Only update if content actually differs
     const currentHTML = editor.getHTML();
     if (content !== currentHTML) {
@@ -296,6 +307,25 @@ export function RichTextEditor({
     window.addEventListener("editor:open-image-upload", handleOpenImageUpload);
     return () => window.removeEventListener("editor:open-image-upload", handleOpenImageUpload);
   }, [editor, onImageUpload]);
+
+  // Listen for custom event from slash commands to open the canvas picker
+  useEffect(() => {
+    const handleOpenCanvasPicker = () => {
+      if (!editor || !onCanvasSearch) return;
+
+      const { view } = editor;
+      const { from } = view.state.selection;
+      const coords = view.coordsAtPos(from);
+
+      setFloatingPopoverPos({
+        top: coords.bottom + 8,
+        left: coords.left,
+      });
+      setShowCanvasPicker(true);
+    };
+    window.addEventListener("editor:open-canvas-picker", handleOpenCanvasPicker);
+    return () => window.removeEventListener("editor:open-canvas-picker", handleOpenCanvasPicker);
+  }, [editor, onCanvasSearch]);
 
   // Editor must exist
   if (!editor) return null;
@@ -543,6 +573,28 @@ export function RichTextEditor({
           </div>
         </>
       )}
+
+      {/* Floating Canvas Picker - triggered by slash command */}
+      {showCanvasPicker && onCanvasSearch && (
+        <>
+          <div
+            className="fixed inset-0 z-40"
+            onClick={() => setShowCanvasPicker(false)}
+          />
+          <div
+            className="fixed z-50"
+            style={{ top: floatingPopoverPos.top, left: floatingPopoverPos.left }}
+          >
+            <div className="p-3 bg-dark-surface border border-dark-border rounded-lg shadow-xl">
+              <CanvasPickerContent
+                editor={editor}
+                onSearch={onCanvasSearch}
+                onClose={() => setShowCanvasPicker(false)}
+              />
+            </div>
+          </div>
+        </>
+      )}
       </div>
 
       {/* Editor styles */}
@@ -678,12 +730,15 @@ export function RichTextEditor({
           max-width: 100%;
           height: auto;
           border-radius: 0.5em;
-          margin: 0.5em 0;
+          margin: 0.25em 0.25em 0.25em 0;
           cursor: pointer;
         }
         .ProseMirror img.ProseMirror-selectednode {
           outline: 2px solid #f59e0b;
           outline-offset: 2px;
+        }
+        .resizable-image-wrapper {
+          vertical-align: top;
         }
         .resizable-image-wrapper img {
           border-radius: 0.5em;
@@ -697,15 +752,16 @@ export function RichTextEditor({
         .resizable-image-handle {
           display: none;
           position: absolute;
-          right: -6px;
-          bottom: 4px;
           width: 14px;
           height: 14px;
           border-radius: 3px;
           background: #f59e0b;
           border: 2px solid #1a1a1a;
-          cursor: nwse-resize;
         }
+        .resizable-image-handle-nw { top: 4px; left: -6px; cursor: nwse-resize; }
+        .resizable-image-handle-ne { top: 4px; right: -6px; cursor: nesw-resize; }
+        .resizable-image-handle-sw { bottom: 4px; left: -6px; cursor: nesw-resize; }
+        .resizable-image-handle-se { bottom: 4px; right: -6px; cursor: nwse-resize; }
         .resizable-image-wrapper.ProseMirror-selectednode .resizable-image-handle {
           display: block;
         }

@@ -94,14 +94,14 @@ export function CardSidebar({
     }
   };
   return (
-    <aside className="hidden lg:block w-80 border-l border-dark-border bg-dark-surface p-6 overflow-y-auto">
-      <h2 className="text-sm font-medium text-dark-muted uppercase tracking-wide mb-4">
+    <aside className="hidden lg:block w-80 border-l-2 border-dark-border bg-dark-bg p-6 overflow-y-auto">
+      <h2 className="text-sm font-heading font-semibold text-dark-muted uppercase tracking-wide mb-4">
         Details
       </h2>
 
       {/* Status */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Status</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Status</label>
         {canEdit ? (
           <StatusSelect
             value={columnId}
@@ -115,13 +115,13 @@ export function CardSidebar({
 
       {/* Priority */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Priority</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Priority</label>
         {canEdit ? (
           <PrioritySelector value={priority} onChange={onPriorityChange} allowNone />
         ) : priority ? (
           <span
             className={clsx(
-              "inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded border capitalize",
+              "inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full capitalize",
               PRIORITY_CONFIG[priority].bg,
               PRIORITY_CONFIG[priority].text,
               PRIORITY_CONFIG[priority].border,
@@ -136,7 +136,7 @@ export function CardSidebar({
 
       {/* Type */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Type</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Type</label>
         {canEdit ? (
           <CardTypeSelector value={type} onChange={onTypeChange} />
         ) : (
@@ -146,7 +146,7 @@ export function CardSidebar({
 
       {/* Version */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Version</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Version</label>
         {canEdit ? (
           <VersionSelect value={versionId} onChange={onVersionChange} versions={versions} />
         ) : versionId ? (
@@ -159,7 +159,7 @@ export function CardSidebar({
       {/* Labels */}
       {cardId && boardId && (
         <div className="mb-4">
-          <label className="block text-xs text-dark-muted mb-1">Labels</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Labels</label>
           <LabelSelector
             boardId={boardId}
             cardId={cardId}
@@ -175,7 +175,7 @@ export function CardSidebar({
 
       {/* Assignee */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Assignee</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Assignee</label>
         {canEdit ? (
           <AssigneeSelect
             value={assigneeId}
@@ -203,7 +203,7 @@ export function CardSidebar({
 
       {/* Reporter */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">Reporter</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Reporter</label>
         <div className="flex items-center gap-2">
           {reporter ? (
             <>
@@ -224,7 +224,7 @@ export function CardSidebar({
       {/* Due Date */}
       {dueDate && (
         <div className="mb-4">
-          <label className="block text-xs text-dark-muted mb-1">Due Date</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Due Date</label>
           <div className="flex items-center gap-2 text-sm">
             <svg
               className="w-4 h-4 text-dark-muted"
@@ -246,7 +246,7 @@ export function CardSidebar({
 
       {/* Time Effort */}
       <div className="mb-4">
-        <label className="block text-xs text-dark-muted mb-1">
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">
           Time Effort
         </label>
         {canEdit ? (

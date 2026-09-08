@@ -17,6 +17,24 @@ interface KanbanColumnWithCards extends Column {
   cards: Card[];
 }
 
+// ponytail: columns have no real status field. Guess a stage from the column
+// name (prod/beta/progress/todo keywords) and fall back to a neutral accent
+// when nothing matches, rather than rotating through colors by position —
+// on boards with many custom-named columns, rotation produced arbitrary,
+// misleading colors. Upgrade to a stored column.color/status field if this
+// ever needs to be exact.
+const NEUTRAL_ACCENT = { border: "border-dark-border", dot: "bg-dark-muted" };
+const STATUS_ACCENTS: { match: RegExp; border: string; dot: string }[] = [
+  { match: /prod|live|done/i, border: "border-status-prod", dot: "bg-status-prod" },
+  { match: /test|qa|beta/i, border: "border-status-testing", dot: "bg-status-testing" },
+  { match: /progress|doing|review/i, border: "border-status-progress", dot: "bg-status-progress" },
+  { match: /todo|backlog|to do|new|open/i, border: "border-status-todo", dot: "bg-status-todo" },
+];
+
+function getColumnAccent(name: string) {
+  return STATUS_ACCENTS.find((a) => a.match.test(name)) ?? NEUTRAL_ACCENT;
+}
+
 interface CardViewer {
   userId: Id<"users">;
   userName: string;
@@ -126,6 +144,7 @@ export function KanbanColumn({
   };
 
   const cards = column.cards || [];
+  const accent = getColumnAccent(column.name);
 
   // Don't render content while dragging (show placeholder)
   if (isDragging && !isDraggingColumn) {
@@ -142,12 +161,12 @@ export function KanbanColumn({
     <div
       ref={setNodeRef}
       style={style}
-      className={`flex-shrink-0 snap-start w-[calc(100vw-1.5rem)] sm:w-80 lg:w-72 xl:w-80 bg-dark-surface rounded-lg flex flex-col max-h-full ${
-        isOver && !isDragging ? "ring-2 ring-accent" : ""
-      } ${isDragging ? "opacity-90 shadow-2xl ring-2 ring-accent" : ""}`}
+      className={`flex-shrink-0 snap-start w-[calc(100vw-1.5rem)] sm:w-80 lg:w-72 xl:w-80 rounded-xl flex flex-col max-h-full ${
+        isOver && !isDragging ? "ring-2 ring-accent bg-dark-surface/40" : ""
+      } ${isDragging ? "opacity-90 shadow-2xl ring-2 ring-accent bg-dark-surface/40" : ""}`}
     >
       {/* Column header */}
-      <div className="flex items-center justify-between p-3 border-b border-dark-border">
+      <div className={`group flex items-center justify-between gap-2 px-3 pt-3 pb-2.5 border-b-[3px] ${accent.border}`}>
         {/* Drag handle for admins */}
         {canManageColumns && !isMobileDevice && (
           <button
@@ -180,20 +199,25 @@ export function KanbanColumn({
             autoFocus
           />
         ) : (
-          <h3
+          <div
             onClick={() => canManageColumns && setIsEditing(true)}
-            className={`font-medium text-sm ${
-              canManageColumns ? "cursor-pointer hover:text-accent" : ""
+            className={`flex items-center gap-2 min-w-0 flex-1 ${
+              canManageColumns ? "cursor-pointer" : ""
             }`}
           >
-            {column.name}
-            <span className="ml-2 text-dark-muted">({cards.length})</span>
-          </h3>
+            <span className={`w-2 h-2 rounded-full flex-shrink-0 ${accent.dot}`} />
+            <h3 className="font-heading font-semibold text-sm truncate">
+              {column.name}
+            </h3>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-dark-bg text-dark-muted flex-shrink-0">
+              {cards.length}
+            </span>
+          </div>
         )}
         {canManageColumns && (
           <button
             onClick={handleDelete}
-            className="text-dark-muted hover:text-red-400 p-1"
+            className="text-dark-muted hover:text-red-400 p-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
           >
             <svg
               className="w-4 h-4"

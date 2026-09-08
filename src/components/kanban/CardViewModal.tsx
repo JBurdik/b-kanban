@@ -97,7 +97,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
               <span className="text-xs text-dark-muted font-mono bg-dark-bg px-2 py-0.5 rounded">{card.slug}</span>
               <PriorityBadge priority={card.priority} />
             </div>
-            <h2 className="text-xl font-semibold text-white leading-tight">{card.title}</h2>
+            <h2 className="text-xl font-heading font-semibold text-dark-text leading-tight">{card.title}</h2>
           </div>
           <div className="flex items-center gap-1 ml-4 flex-shrink-0">
             <Link

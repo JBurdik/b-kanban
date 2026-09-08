@@ -95,7 +95,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                     className={clsx(
                       "flex items-center gap-3 px-2 py-2 rounded-lg transition-colors",
                       isBoardActive(board._id)
-                        ? "bg-accent/20 text-accent"
+                        ? "bg-accent text-white"
                         : "text-dark-muted hover:bg-dark-hover hover:text-dark-text",
                     )}
                     title={isCollapsed ? board.name : undefined}

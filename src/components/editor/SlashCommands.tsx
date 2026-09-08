@@ -17,6 +17,7 @@ import {
   HighlightIcon,
   LinkIcon,
   ImageIcon,
+  CanvasIcon,
 } from "./CommandIcons";
 import { EDITOR_COLORS } from "./colors";
 
@@ -126,6 +127,16 @@ const commands: CommandItem[] = [
       // Dispatch custom event to trigger image upload in RichTextEditor
       editor.chain().focus().run();
       window.dispatchEvent(new CustomEvent("editor:open-image-upload"));
+    },
+  },
+  {
+    title: "Canvas",
+    description: "Link a canvas",
+    icon: <CanvasIcon />,
+    command: (editor) => {
+      // Dispatch custom event to open canvas picker in RichTextEditor
+      editor.chain().focus().run();
+      window.dispatchEvent(new CustomEvent("editor:open-canvas-picker"));
     },
   },
 ];

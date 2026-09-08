@@ -69,7 +69,7 @@ function AvatarPill({ info }: { info: UserInfo }) {
       <div className="ring-1 ring-green-500 rounded-full flex-shrink-0">
         <Avatar name={info.userName} id={info.userId} imageUrl={info.userImage} size="xs" />
       </div>
-      <span className="text-[10px] text-white whitespace-nowrap pr-0.5 max-w-[80px] truncate">
+      <span className="text-[10px] text-dark-text whitespace-nowrap pr-0.5 max-w-[80px] truncate">
         {info.userName.split(" ")[0]}
       </span>
     </div>
@@ -163,7 +163,7 @@ export function CursorOverlay({
                     size="xs"
                   />
                 </div>
-                <span className="text-[10px] text-white whitespace-nowrap">
+                <span className="text-[10px] text-dark-text whitespace-nowrap">
                   {info.userName.split(" ")[0]}
                 </span>
                 {/* Arrow pointing toward off-screen cursor */}

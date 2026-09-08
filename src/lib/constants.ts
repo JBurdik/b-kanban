@@ -19,25 +19,25 @@ export const PRIORITY_CONFIG: Record<Priority, {
   ring: string;
 }> = {
   low: {
-    bg: "bg-emerald-500/10",
-    text: "text-emerald-400",
-    border: "border-emerald-500/20",
-    dot: "bg-emerald-400",
-    ring: "ring-emerald-500",
+    bg: "bg-priority-low/10",
+    text: "text-priority-low",
+    border: "border-priority-low/20",
+    dot: "bg-priority-low",
+    ring: "ring-priority-low",
   },
   medium: {
-    bg: "bg-amber-500/10",
-    text: "text-amber-400",
-    border: "border-amber-500/20",
-    dot: "bg-amber-400",
-    ring: "ring-amber-500",
+    bg: "bg-priority-medium/10",
+    text: "text-priority-medium",
+    border: "border-priority-medium/20",
+    dot: "bg-priority-medium",
+    ring: "ring-priority-medium",
   },
   high: {
-    bg: "bg-rose-500/10",
-    text: "text-rose-400",
-    border: "border-rose-500/20",
-    dot: "bg-rose-400",
-    ring: "ring-rose-500",
+    bg: "bg-priority-high/10",
+    text: "text-priority-high",
+    border: "border-priority-high/20",
+    dot: "bg-priority-high",
+    ring: "ring-priority-high",
   },
 };
 

@@ -73,7 +73,7 @@ function PresenceAvatar({
         size="xs"
       />
       {showTooltip && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-1 text-xs text-white bg-dark-surface border border-dark-border rounded shadow-lg whitespace-nowrap z-50 pointer-events-none">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-1 text-xs text-dark-text bg-dark-surface border border-dark-border rounded shadow-lg whitespace-nowrap z-50 pointer-events-none">
           {tooltipText}
         </div>
       )}

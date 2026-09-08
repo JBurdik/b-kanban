@@ -173,6 +173,10 @@ export function CardSlidePanel({
     api.versions.list,
     session ? { boardId: board._id } : "skip"
   );
+  const boardCanvases = useQuery(
+    api.canvases.search,
+    session ? { boardId: board._id, query: "" } : "skip"
+  );
 
   const canEdit = checkCanEdit(board.userRole);
   const columns = board.columns || [];
@@ -319,6 +323,23 @@ export function CardSlidePanel({
         .slice(0, 5);
     },
     [searchMembers],
+  );
+
+  // Canvas search callback for the /canvas slash command
+  const handleCanvasSearch = useCallback(
+    async (query: string) => {
+      const allCanvases = boardCanvases || [];
+      const queryLower = query.toLowerCase();
+      return allCanvases
+        .filter((c) => c.name.toLowerCase().includes(queryLower))
+        .slice(0, 5)
+        .map((c) => ({
+          id: c._id,
+          name: c.name,
+          url: `/boards/${board._id}/canvas/${c._id}`,
+        }));
+    },
+    [boardCanvases, board._id],
   );
 
   // Get current assignee from members based on assigneeId state
@@ -675,6 +696,7 @@ export function CardSlidePanel({
                 onTitleChange={handleTitleChange}
                 onContentChange={handleContentChange}
                 onMentionSearch={handleMentionSearch}
+                onCanvasSearch={handleCanvasSearch}
                 onBlur={handleSave}
               />
               <CardSidebar

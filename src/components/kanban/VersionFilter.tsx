@@ -109,10 +109,10 @@ export function VersionFilter({ versions, selectedVersionId, onChange }: Props) 
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className={clsx(
-          "flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg transition-colors",
+          "flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-lg transition-colors",
           selectedVersionId
-            ? "bg-accent/20 text-accent border border-accent/30"
-            : "bg-dark-bg text-dark-muted hover:text-dark-text border border-dark-border",
+            ? "bg-accent/10 text-accent-dark"
+            : "text-dark-muted hover:text-dark-text hover:bg-dark-hover",
         )}
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

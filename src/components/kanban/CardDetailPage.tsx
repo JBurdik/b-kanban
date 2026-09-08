@@ -51,6 +51,10 @@ export function CardDetailPage({ card, board }: Props) {
     api.versions.list,
     session ? { boardId: board._id } : "skip"
   );
+  const boardCanvases = useQuery(
+    api.canvases.search,
+    session ? { boardId: board._id, query: "" } : "skip"
+  );
 
   const canEdit = checkCanEdit(board.userRole);
   const columns = board.columns || [];
@@ -124,6 +128,23 @@ export function CardDetailPage({ card, board }: Props) {
     [searchMembers],
   );
 
+  // Canvas search callback for the /canvas slash command
+  const handleCanvasSearch = useCallback(
+    async (query: string) => {
+      const allCanvases = boardCanvases || [];
+      const queryLower = query.toLowerCase();
+      return allCanvases
+        .filter((c) => c.name.toLowerCase().includes(queryLower))
+        .slice(0, 5)
+        .map((c) => ({
+          id: c._id,
+          name: c.name,
+          url: `/boards/${board._id}/canvas/${c._id}`,
+        }));
+    },
+    [boardCanvases, board._id],
+  );
+
   return (
     <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-dark-bg">
       <CardHeader
@@ -165,6 +186,7 @@ export function CardDetailPage({ card, board }: Props) {
           onTitleChange={(v) => setField("title", v)}
           onContentChange={(v) => setField("content", v)}
           onMentionSearch={handleMentionSearch}
+          onCanvasSearch={handleCanvasSearch}
           onRequestEdit={canEdit ? () => setIsEditing(true) : undefined}
         />
 

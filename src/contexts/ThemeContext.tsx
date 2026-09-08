@@ -8,6 +8,7 @@ import {
 
 export type ThemeMode = "light" | "dark" | "system";
 export type AccentColor =
+  | "indigo"
   | "amber"
   | "blue"
   | "green"
@@ -39,7 +40,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [accent, setAccentState] = useState<AccentColor>(() => {
     if (typeof window === "undefined") return "amber";
     const stored = localStorage.getItem(STORAGE_KEY_ACCENT);
-    return (stored as AccentColor) || "amber";
+    return (stored as AccentColor) || "indigo";
   });
 
   const [resolvedMode, setResolvedMode] = useState<"light" | "dark">(() => {

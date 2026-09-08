@@ -293,11 +293,11 @@ function BoardPage() {
   return (
     <div className="h-screen flex flex-col -mt-topbar">
       {/* Top bar with board name - replaces global top bar for this page */}
-      <div className="pt-safe border-b border-dark-border bg-dark-bg sticky top-0 z-30">
+      <div className="pt-safe bg-accent sticky top-0 z-30">
         <div className="h-14 flex items-center justify-between gap-2 px-3 sm:px-4">
         {/* Left: Back + Board icon + Board name */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-          <Link to="/boards" className="p-1.5 rounded-lg text-dark-muted hover:text-dark-text hover:bg-dark-hover transition-colors">
+          <Link to="/boards" className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors">
             <svg
               className="w-5 h-5"
               fill="none"
@@ -323,7 +323,7 @@ function BoardPage() {
               }}
               className={`p-1 rounded ${
                 board.userRole === "owner" || board.userRole === "admin"
-                  ? "hover:bg-dark-hover cursor-pointer"
+                  ? "hover:bg-white/10 cursor-pointer"
                   : ""
               }`}
               title={
@@ -365,10 +365,10 @@ function BoardPage() {
                   handleUpdateName(e.target.value);
                 }
               }}
-              className="bg-transparent border-none text-base sm:text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-accent rounded px-2 -mx-2 min-w-0 max-w-full truncate [field-sizing:content]"
+              className="bg-transparent border-none text-base sm:text-lg font-heading font-semibold text-white focus:outline-none focus:ring-2 focus:ring-white/40 rounded px-2 -mx-2 min-w-0 max-w-full truncate [field-sizing:content]"
             />
           ) : (
-            <h1 className="text-base sm:text-lg font-semibold truncate min-w-0">
+            <h1 className="text-base sm:text-lg font-heading font-semibold text-white truncate min-w-0">
               {board.name}
             </h1>
           )}
@@ -383,7 +383,7 @@ function BoardPage() {
                 {board.badgeText ? (
                   <BoardBadge text={board.badgeText} color={board.badgeColor} />
                 ) : (
-                  <span className="text-xs px-2 py-0.5 rounded-full border border-dashed border-dark-border text-dark-muted hover:text-dark-text">
+                  <span className="text-xs px-2 py-0.5 rounded-full border border-dashed border-white/40 text-white/70 hover:text-white">
                     + Badge
                   </span>
                 )}
@@ -402,14 +402,14 @@ function BoardPage() {
           )}
 
           {board.userRole && board.userRole !== "owner" && (
-            <span className="hidden sm:inline-block flex-shrink-0 text-xs px-2 py-1 bg-dark-surface text-dark-muted rounded">
+            <span className="hidden sm:inline-block flex-shrink-0 text-xs font-medium px-2.5 py-1 bg-white/15 text-white rounded-full">
               {board.userRole === "admin" ? "Admin" : "Member"}
             </span>
           )}
         </div>
 
         {/* Right: Notifications + User */}
-        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 [&_button]:!text-white [&_button:hover]:!bg-white/15 [&_svg]:!text-white">
           <div className="hidden sm:block">
             <PresenceBar
               onlineUsers={onlineUsers}
@@ -429,15 +429,15 @@ function BoardPage() {
       </div>
 
       {/* Secondary toolbar: View toggle, Filters, Members (desktop only — mobile uses bottom bar) */}
-      <div className="hidden sm:flex items-center gap-3 px-3 sm:px-4 py-2 border-b border-dark-border bg-dark-surface/50 overflow-x-auto no-scrollbar">
+      <div className="hidden sm:flex items-center gap-3 px-3 sm:px-4 py-2.5 border-b-2 border-dark-border bg-dark-surface overflow-x-auto no-scrollbar">
         <div className="flex items-center gap-3 flex-shrink-0">
           {/* View toggle */}
-          <div className="flex items-center bg-dark-bg rounded-lg p-1 border border-dark-border">
+          <div className="flex items-center gap-1">
             <button
               onClick={() => setViewMode("board")}
-              className={`flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
                 viewMode === "board"
-                  ? "bg-accent text-white shadow-sm"
+                  ? "bg-accent/10 text-accent-dark"
                   : "text-dark-muted hover:text-dark-text hover:bg-dark-hover"
               }`}
             >
@@ -458,9 +458,9 @@ function BoardPage() {
             </button>
             <button
               onClick={() => setViewMode("table")}
-              className={`flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
                 viewMode === "table"
-                  ? "bg-accent text-white shadow-sm"
+                  ? "bg-accent/10 text-accent-dark"
                   : "text-dark-muted hover:text-dark-text hover:bg-dark-hover"
               }`}
             >

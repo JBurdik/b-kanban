@@ -1,12 +1,25 @@
 import Image from "@tiptap/extension-image";
 import type { NodeViewRenderer } from "@tiptap/core";
 
+// Corner handles: which edge of the wrapper each sits on, and whether dragging
+// right (positive clientX delta) grows or shrinks the image from that corner.
+const CORNERS = [
+  { cls: "nw", growsRight: false },
+  { cls: "ne", growsRight: true },
+  { cls: "sw", growsRight: false },
+  { cls: "se", growsRight: true },
+] as const;
+
 /**
  * Image extension with width persisted as an inline style (survives
  * getHTML()/dangerouslySetInnerHTML round-trip without a custom renderer).
- * Drag handle added via a vanilla NodeView (no ReactNodeViewRenderer needed).
+ * Inline (not block) so multiple images can sit side by side in a paragraph.
+ * Drag handles on all 4 corners added via a vanilla NodeView (no ReactNodeViewRenderer needed).
  */
 export const ResizableImage = Image.extend({
+  inline: true,
+  group: "inline",
+
   addAttributes() {
     return {
       ...this.parent?.(),
@@ -46,43 +59,47 @@ export const ResizableImage = Image.extend({
       syncAttrs();
       wrapper.appendChild(img);
 
-      const handle = document.createElement("span");
-      handle.className = "resizable-image-handle";
-      handle.contentEditable = "false";
-      wrapper.appendChild(handle);
-
       let startX = 0;
       let startWidth = 0;
 
-      const onPointerMove = (e: PointerEvent) => {
-        const delta = e.clientX - startX;
-        const newWidth = Math.max(50, Math.round(startWidth + delta));
-        img.style.width = `${newWidth}px`;
+      const commitWidth = (newWidth: number) => {
+        if (typeof getPos !== "function") return;
+        const pos = getPos();
+        editor
+          .chain()
+          .setNodeSelection(pos)
+          .updateAttributes("image", { width: newWidth })
+          .run();
       };
 
-      const onPointerUp = (e: PointerEvent) => {
-        window.removeEventListener("pointermove", onPointerMove);
-        window.removeEventListener("pointerup", onPointerUp);
-        const delta = e.clientX - startX;
-        const newWidth = Math.max(50, Math.round(startWidth + delta));
-        if (typeof getPos === "function") {
-          const pos = getPos();
-          editor
-            .chain()
-            .setNodeSelection(pos)
-            .updateAttributes("image", { width: newWidth })
-            .run();
-        }
-      };
+      for (const { cls, growsRight } of CORNERS) {
+        const handle = document.createElement("span");
+        handle.className = `resizable-image-handle resizable-image-handle-${cls}`;
+        handle.contentEditable = "false";
+        wrapper.appendChild(handle);
 
-      handle.addEventListener("pointerdown", (e: PointerEvent) => {
-        e.preventDefault();
-        e.stopPropagation();
-        startX = e.clientX;
-        startWidth = img.getBoundingClientRect().width;
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", onPointerUp);
-      });
+        const onPointerMove = (e: PointerEvent) => {
+          const delta = (e.clientX - startX) * (growsRight ? 1 : -1);
+          const newWidth = Math.max(50, Math.round(startWidth + delta));
+          img.style.width = `${newWidth}px`;
+        };
+
+        const onPointerUp = (e: PointerEvent) => {
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+          const delta = (e.clientX - startX) * (growsRight ? 1 : -1);
+          commitWidth(Math.max(50, Math.round(startWidth + delta)));
+        };
+
+        handle.addEventListener("pointerdown", (e: PointerEvent) => {
+          e.preventDefault();
+          e.stopPropagation();
+          startX = e.clientX;
+          startWidth = img.getBoundingClientRect().width;
+          window.addEventListener("pointermove", onPointerMove);
+          window.addEventListener("pointerup", onPointerUp);
+        });
+      }
 
       return {
         dom: wrapper,

@@ -14,6 +14,12 @@ import type { Card } from "@/lib/types";
 import { VersionBadge } from "@/components/ui/VersionBadge";
 import clsx from "clsx";
 
+const PRIORITY_BAR_CLASS: Record<string, string> = {
+  low: "bg-priority-low",
+  medium: "bg-priority-medium",
+  high: "bg-priority-high",
+};
+
 interface CardViewer {
   userId: Id<"users">;
   userName: string;
@@ -138,7 +144,7 @@ export function KanbanCard({
           }
         }}
         className={clsx(
-          "group bg-dark-bg border rounded-lg p-3 cursor-pointer hover:border-dark-hover transition-colors card-focusable relative overflow-hidden",
+          "group bg-dark-surface border rounded-xl p-3 cursor-pointer shadow-sm hover:shadow-md hover:border-dark-hover transition-all card-focusable relative overflow-hidden",
           isDragging && "opacity-50",
           isOverlay && "shadow-xl ring-2 ring-accent",
           isFocused && !isOverlay && "ring-2 ring-accent",
@@ -154,10 +160,17 @@ export function KanbanCard({
           </div>
         )}
 
-        {/* Colored left accent for cards with applyToCardBg label */}
-        {bgLabel && (
+        {/* Colored left accent: label background takes priority, else priority color */}
+        {bgLabel ? (
           <div className={clsx("absolute left-0 top-0 bottom-0 w-1", bgLabel.color)} />
-        )}
+        ) : card.priority ? (
+          <div
+            className={clsx(
+              "absolute left-0 top-0 bottom-0 w-1",
+              PRIORITY_BAR_CLASS[card.priority],
+            )}
+          />
+        ) : null}
 
         {/* Viewer avatars — who has this card open */}
         {viewers && viewers.length > 0 && (
@@ -183,7 +196,7 @@ export function KanbanCard({
                 {card.slug}
               </span>
             </div>
-            <h4 className="text-sm font-medium">{card.title}</h4>
+            <h4 className="text-sm font-heading font-semibold">{card.title}</h4>
           </div>
           {!isOverlay && (
             <button
@@ -297,7 +310,7 @@ function ViewerBadge({ viewers }: { viewers: CardViewer[] }) {
         )}
       </div>
       {showTooltip && (
-        <div className="absolute top-full right-0 mt-1 px-2 py-1 text-xs text-white bg-dark-surface border border-dark-border rounded shadow-lg whitespace-nowrap z-50">
+        <div className="absolute top-full right-0 mt-1 px-2 py-1 text-xs text-dark-text bg-dark-surface border border-dark-border rounded shadow-lg whitespace-nowrap z-50">
           {viewers.map((v) => v.userName).join(", ")} viewing
         </div>
       )}

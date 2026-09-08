@@ -5,30 +5,62 @@
 /* Theme CSS Variables */
 :root {
   /* Light mode colors (default) - RGB format for opacity support */
-  --bg: 255 255 255;
-  --surface: 245 245 245;
-  --border: 229 229 229;
-  --hover: 235 235 235;
-  --text: 23 23 23;
-  --muted: 115 115 115;
+  --bg: 243 243 247;
+  --surface: 255 255 255;
+  --border: 230 230 236;
+  --hover: 238 238 244;
+  --text: 17 17 20;
+  --muted: 107 107 118;
 
-  /* Default accent (amber) */
-  --accent: 245 158 11;
-  --accent-hover: 217 119 6;
-  --accent-light: 251 191 36;
-  --accent-dark: 180 83 9;
+  /* Default accent (indigo, matches bProductive brand) */
+  --accent: 79 70 229;
+  --accent-hover: 67 56 202;
+  --accent-light: 129 140 248;
+  --accent-dark: 55 48 163;
+
+  --priority-high: 239 68 68;
+  --priority-medium: 245 158 11;
+  --priority-low: 100 116 139;
+
+  --status-todo: 100 116 139;
+  --status-progress: 37 99 235;
+  --status-testing: 124 58 237;
+  --status-prod: 5 150 105;
 }
 
 .dark {
-  --bg: 13 13 13;
-  --surface: 26 26 26;
-  --border: 42 42 42;
-  --hover: 51 51 51;
-  --text: 229 229 229;
-  --muted: 136 136 136;
+  --bg: 19 19 22;
+  --surface: 28 28 34;
+  --border: 46 46 54;
+  --hover: 40 40 48;
+  --text: 245 245 247;
+  --muted: 161 161 170;
+
+  --priority-high: 248 113 113;
+  --priority-medium: 251 191 36;
+  --priority-low: 148 163 184;
+
+  --status-todo: 148 163 184;
+  --status-progress: 96 165 250;
+  --status-testing: 167 139 250;
+  --status-prod: 52 211 153;
+}
+
+.dark[data-accent="indigo"] {
+  --accent: 129 140 248;
+  --accent-hover: 165 180 252;
+  --accent-light: 199 210 254;
+  --accent-dark: 199 210 254;
 }
 
 /* Accent color themes - RGB format for opacity support */
+[data-accent="indigo"] {
+  --accent: 79 70 229;
+  --accent-hover: 67 56 202;
+  --accent-light: 129 140 248;
+  --accent-dark: 55 48 163;
+}
+
 [data-accent="amber"] {
   --accent: 245 158 11;
   --accent-hover: 217 119 6;
@@ -132,7 +164,11 @@ html, body, #root {
   }
 
   .card {
-    @apply bg-dark-surface border border-dark-border rounded-lg p-4;
+    @apply bg-dark-surface border-2 border-dark-border rounded-2xl p-6;
+  }
+
+  .font-heading {
+    font-family: theme("fontFamily.heading");
   }
 
   .card-focusable {
@@ -177,15 +213,15 @@ html, body, #root {
 
 /* Headings */
 .rich-content h1 {
-  @apply text-xl font-bold mt-6 mb-3 text-white;
+  @apply text-xl font-bold mt-6 mb-3 text-dark-text;
 }
 
 .rich-content h2 {
-  @apply text-lg font-semibold mt-5 mb-2 text-white;
+  @apply text-lg font-semibold mt-5 mb-2 text-dark-text;
 }
 
 .rich-content h3 {
-  @apply text-base font-semibold mt-4 mb-2 text-white;
+  @apply text-base font-semibold mt-4 mb-2 text-dark-text;
 }
 
 /* Paragraphs */
@@ -204,7 +240,7 @@ html, body, #root {
 
 /* Bold, italic, strikethrough */
 .rich-content strong {
-  @apply font-semibold text-white;
+  @apply font-semibold text-dark-text;
 }
 
 .rich-content em {

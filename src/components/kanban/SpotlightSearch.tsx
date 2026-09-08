@@ -337,7 +337,7 @@ export function SpotlightSearch({
       <div className="flex items-center gap-1.5">
         <button
           onClick={open}
-          className="flex items-center gap-2 px-3 py-1.5 bg-dark-bg border border-dark-border rounded-lg text-sm text-dark-muted hover:text-dark-text hover:border-dark-hover transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 bg-dark-bg rounded-lg text-sm text-dark-muted hover:text-dark-text transition-colors"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -352,7 +352,7 @@ export function SpotlightSearch({
               {activeFilterCount}
             </span>
           )}
-          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium text-dark-muted bg-dark-surface border border-dark-border rounded ml-2">
+          <kbd className="hidden sm:inline-flex items-center text-[11px] font-semibold text-dark-muted ml-2">
             {modKey}K
           </kbd>
         </button>

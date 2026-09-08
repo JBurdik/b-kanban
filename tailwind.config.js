@@ -21,6 +21,22 @@ export default {
           light: "rgb(var(--accent-light) / <alpha-value>)",
           dark: "rgb(var(--accent-dark) / <alpha-value>)",
         },
+        priority: {
+          high: "rgb(var(--priority-high) / <alpha-value>)",
+          medium: "rgb(var(--priority-medium) / <alpha-value>)",
+          low: "rgb(var(--priority-low) / <alpha-value>)",
+        },
+        status: {
+          todo: "rgb(var(--status-todo) / <alpha-value>)",
+          progress: "rgb(var(--status-progress) / <alpha-value>)",
+          testing: "rgb(var(--status-testing) / <alpha-value>)",
+          prod: "rgb(var(--status-prod) / <alpha-value>)",
+        },
+      },
+      fontFamily: {
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["Sora", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       animation: {
         "slide-in-right": "slide-in-right 0.3s ease-out",

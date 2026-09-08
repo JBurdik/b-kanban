@@ -110,6 +110,7 @@ export function CardSlidePanel({
   const [isSaving, setIsSaving] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<"comments" | "history">("comments");
+  const [showDetails, setShowDetails] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Live cursors scoped to this card's panel
@@ -567,37 +568,52 @@ export function CardSlidePanel({
           </div>
         </div>
 
-        {/* Metadata Bar - always visible with status, assignee, priority */}
-        <div className="px-4 py-3 border-b border-dark-border bg-dark-bg/30 flex flex-nowrap overflow-x-auto sm:overflow-visible no-scrollbar sm:flex-wrap items-center gap-3 sm:gap-4 [&>div]:flex-shrink-0">
-          {/* Status */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-dark-muted uppercase font-medium">Status</span>
+        {/* Details toggle */}
+        <button
+          type="button"
+          onClick={() => setShowDetails((v) => !v)}
+          className="w-full flex items-center justify-between px-6 py-2.5 border-b-2 border-dark-border text-[11px] font-semibold text-dark-muted uppercase tracking-wider hover:bg-dark-hover transition-colors"
+        >
+          Details
+          <svg
+            className={`w-4 h-4 transition-transform ${showDetails ? "rotate-180" : ""}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        {showDetails && (
+          <>
+        {/* Metadata grid - status, assignee, priority, etc. */}
+        <div className="px-6 py-5 border-b-2 border-dark-border grid grid-cols-2 gap-x-4 gap-y-4">
+          <FieldBlock label="Status">
             {canEdit ? (
-              <StatusSelect
-                value={columnId}
-                onChange={handleColumnChange}
-                columns={columns}
-                size="sm"
-              />
+              <StatusSelect value={columnId} onChange={handleColumnChange} columns={columns} />
             ) : (
               <span className="text-sm text-dark-text px-2 py-0.5 bg-dark-hover rounded">
                 {currentColumnName}
               </span>
             )}
-          </div>
+          </FieldBlock>
 
-          {/* Assignee */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-dark-muted uppercase font-medium">Assignee</span>
+          <FieldBlock label="Priority">
             {canEdit ? (
-              <AssigneeSelect
-                value={assigneeId}
-                onChange={handleAssigneeChange}
-                members={members}
-                size="sm"
-              />
+              <PrioritySelector value={priority} onChange={handlePriorityChange} allowNone />
+            ) : priority ? (
+              <PriorityBadge priority={priority} size="sm" />
+            ) : (
+              <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
+            )}
+          </FieldBlock>
+
+          <FieldBlock label="Assignee">
+            {canEdit ? (
+              <AssigneeSelect value={assigneeId} onChange={handleAssigneeChange} members={members} />
             ) : currentAssignee ? (
-              <div className="flex items-center gap-1.5 px-2 py-0.5 bg-dark-hover rounded">
+              <div className="flex items-center gap-1.5 px-2 py-0.5 bg-dark-hover rounded w-fit">
                 <Avatar
                   name={currentAssignee.name}
                   id={currentAssignee.id}
@@ -609,79 +625,94 @@ export function CardSlidePanel({
             ) : (
               <span className="text-sm text-dark-muted px-2 py-0.5">Unassigned</span>
             )}
-          </div>
+          </FieldBlock>
 
-          {/* Priority */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-dark-muted uppercase font-medium">Priority</span>
+          <FieldBlock label="Type">
             {canEdit ? (
-              <PrioritySelector
-                value={priority}
-                onChange={handlePriorityChange}
-                size="sm"
-                allowNone
-              />
-            ) : priority ? (
-              <PriorityBadge priority={priority} size="sm" />
-            ) : (
-              <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
-            )}
-          </div>
-
-          {/* Type */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-dark-muted uppercase font-medium">Type</span>
-            {canEdit ? (
-              <CardTypeSelector
-                value={type}
-                onChange={handleTypeChange}
-                size="sm"
-              />
+              <CardTypeSelector value={type} onChange={handleTypeChange} />
             ) : (
               <CardTypeBadge type={type} size="sm" />
             )}
-          </div>
+          </FieldBlock>
 
-          {/* Version */}
           {(card.version || canEdit) && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-dark-muted uppercase font-medium">Version</span>
+            <FieldBlock label="Version">
               {canEdit && boardVersions ? (
-                <VersionSelect
-                  value={versionId}
-                  onChange={handleVersionChange}
-                  versions={boardVersions}
-                  size="sm"
-                />
+                <VersionSelect value={versionId} onChange={handleVersionChange} versions={boardVersions} />
               ) : card.version ? (
                 <VersionBadge version={card.version} size="sm" />
               ) : (
                 <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
               )}
-            </div>
+            </FieldBlock>
           )}
 
-          {/* Labels */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-dark-muted uppercase font-medium">Labels</span>
+          {card.dueDate && (
+            <FieldBlock label="Due Date">
+              <div className="flex items-center gap-2 text-sm text-dark-text">
+                <svg className="w-4 h-4 text-dark-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                {new Date(card.dueDate).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+              </div>
+            </FieldBlock>
+          )}
+
+          {card.reporter && (
+            <FieldBlock label="Reporter">
+              <div className="flex items-center gap-1.5">
+                <Avatar
+                  name={card.reporter.name}
+                  id={card.reporter.id}
+                  imageUrl={card.reporter.image}
+                  size="xs"
+                />
+                <span className="text-sm text-dark-text">{card.reporter.name}</span>
+              </div>
+            </FieldBlock>
+          )}
+
+          <FieldBlock label="Effort">
             {canEdit ? (
-              <LabelSelector
-                boardId={board._id}
-                cardId={card._id}
-                currentLabels={card.labels || []}
-                onOpenManager={() => setShowLabelManager(true)}
-              />
-            ) : card.labels && card.labels.length > 0 ? (
-              <div className="flex items-center gap-1">
-                {card.labels.map((label) => (
-                  <LabelBadge key={label._id} label={label} size="sm" />
-                ))}
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value={effort ?? ""}
+                  onChange={(e) => handleEffortChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                  className="input w-20 text-sm py-1.5"
+                  placeholder="0"
+                />
+                <span className="text-sm text-dark-muted">hours</span>
               </div>
             ) : (
-              <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
+              <span className="text-sm text-dark-text">{effort ?? 0}h</span>
             )}
-          </div>
+          </FieldBlock>
         </div>
+
+        {/* Labels */}
+        <div className="px-6 py-4 border-b-2 border-dark-border flex items-center gap-2 flex-wrap">
+          {canEdit ? (
+            <LabelSelector
+              boardId={board._id}
+              cardId={card._id}
+              currentLabels={card.labels || []}
+              onOpenManager={() => setShowLabelManager(true)}
+            />
+          ) : card.labels && card.labels.length > 0 ? (
+            <div className="flex items-center gap-1.5">
+              {card.labels.map((label) => (
+                <LabelBadge key={label._id} label={label} size="sm" />
+              ))}
+            </div>
+          ) : (
+            <span className="text-sm text-dark-muted">No labels</span>
+          )}
+        </div>
+          </>
+        )}
 
         {/* Content */}
         <div className="flex-1 flex overflow-hidden">
@@ -737,41 +768,7 @@ export function CardSlidePanel({
               {/* Main content area */}
               <div className={`p-6 ${isExpanded ? "flex-1" : ""}`}>
                 {/* Read-only view */}
-                <h1 className="text-2xl font-semibold mb-4">{title}</h1>
-
-                {/* Status bar - compact when not expanded */}
-                {!isExpanded && (
-                  <div className="flex flex-wrap gap-4 mb-6 text-sm">
-                    <div>
-                      <span className="text-dark-muted">Status: </span>
-                      <span className="text-dark-text">
-                        {currentColumnName}
-                      </span>
-                    </div>
-                    {currentAssignee && (
-                      <div>
-                        <span className="text-dark-muted">Assignee: </span>
-                        <span className="text-dark-text">
-                          {currentAssignee.name}
-                        </span>
-                      </div>
-                    )}
-                    {effort && (
-                      <div>
-                        <span className="text-dark-muted">Effort: </span>
-                        <span className="text-dark-text">{effort}h</span>
-                      </div>
-                    )}
-                    {card.reporter && (
-                      <div>
-                        <span className="text-dark-muted">Reporter: </span>
-                        <span className="text-dark-text">
-                          {card.reporter.name}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
+                <h1 className="text-2xl font-heading font-bold mb-4">{title}</h1>
 
                 {/* Description */}
                 {content ? (
@@ -780,7 +777,7 @@ export function CardSlidePanel({
                     onDoubleClick={() => setIsEditing(true)}
                     title="Double-click to edit"
                   >
-                    <h2 className="text-sm font-medium text-dark-muted uppercase tracking-wide mb-3">
+                    <h2 className="text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-3">
                       Description
                     </h2>
                     <div
@@ -800,7 +797,7 @@ export function CardSlidePanel({
 
                 {/* Attachments */}
                 <div className="mb-6">
-                  <h2 className="text-sm font-medium text-dark-muted uppercase tracking-wide mb-3 flex items-center gap-2">
+                  <h2 className="text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-3 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                     </svg>
@@ -845,173 +842,6 @@ export function CardSlidePanel({
                 </div>
 
               </div>
-
-              {/* Side panel with details - only in expanded view */}
-              {isExpanded && (
-                <div className="w-full lg:w-80 border-t lg:border-t-0 lg:border-l border-dark-border p-6 space-y-6 bg-dark-bg/50">
-                  {/* Status */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Status
-                    </h3>
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-accent" />
-                      <span className="text-dark-text">
-                        {currentColumnName}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Priority */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Priority
-                    </h3>
-                    <PriorityBadge priority={priority} />
-                  </div>
-
-                  {/* Labels */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Labels
-                    </h3>
-                    {canEdit ? (
-                      <LabelSelector
-                        boardId={board._id}
-                        cardId={card._id}
-                        currentLabels={card.labels || []}
-                        onOpenManager={() => setShowLabelManager(true)}
-                      />
-                    ) : card.labels && card.labels.length > 0 ? (
-                      <div className="flex flex-wrap gap-1">
-                        {card.labels.map((label) => (
-                          <LabelBadge key={label._id} label={label} size="sm" />
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-dark-muted italic">No labels</p>
-                    )}
-                  </div>
-
-                  {/* Assignee */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Assignee
-                    </h3>
-                    {currentAssignee ? (
-                      <div className="flex items-center gap-3 p-3 bg-dark-surface rounded-lg">
-                        <Avatar
-                          name={currentAssignee.name}
-                          id={currentAssignee.id}
-                          imageUrl={currentAssignee.image}
-                          size="md"
-                        />
-                        <div>
-                          <p className="text-sm font-medium text-dark-text">
-                            {currentAssignee.name}
-                          </p>
-                          <p className="text-xs text-dark-muted">
-                            {currentAssignee.email}
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-dark-muted italic">
-                        Unassigned
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Reporter */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Reporter
-                    </h3>
-                    {card.reporter ? (
-                      <div className="flex items-center gap-3 p-3 bg-dark-surface rounded-lg">
-                        <Avatar
-                          name={card.reporter.name}
-                          id={card.reporter.id}
-                          imageUrl={card.reporter.image}
-                          size="md"
-                        />
-                        <div>
-                          <p className="text-sm font-medium text-dark-text">
-                            {card.reporter.name}
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-dark-muted italic">
-                        Unknown
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Effort */}
-                  <div>
-                    <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                      Effort
-                    </h3>
-                    {effort ? (
-                      <div className="flex items-center gap-2">
-                        <svg
-                          className="w-4 h-4 text-dark-muted"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                          />
-                        </svg>
-                        <span className="text-dark-text">{effort} hours</span>
-                      </div>
-                    ) : (
-                      <p className="text-sm text-dark-muted italic">
-                        Not estimated
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Due Date */}
-                  {card.dueDate && (
-                    <div>
-                      <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wide mb-2">
-                        Due Date
-                      </h3>
-                      <div className="flex items-center gap-2">
-                        <svg
-                          className="w-4 h-4 text-dark-muted"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                          />
-                        </svg>
-                        <span className="text-dark-text">
-                          {new Date(card.dueDate).toLocaleDateString()}
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Created info */}
-                  <div className="pt-4 border-t border-dark-border">
-                    <p className="text-xs text-dark-muted">
-                      Card ID: {card.slug}
-                    </p>
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>
@@ -1024,5 +854,16 @@ export function CardSlidePanel({
         )}
       </div>
     </>
+  );
+}
+
+function FieldBlock({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5 min-w-0">
+      <span className="text-[11px] font-semibold text-dark-muted uppercase tracking-wider">
+        {label}
+      </span>
+      {children}
+    </div>
   );
 }

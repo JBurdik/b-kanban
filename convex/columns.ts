@@ -47,6 +47,7 @@ export const update = mutation({
     columnId: v.id("columns"),
     name: v.optional(v.string()),
     position: v.optional(v.number()),
+    color: v.optional(v.union(v.string(), v.null())),
   },
   handler: async (ctx, args) => {
     const user = await requireAuth(ctx);
@@ -60,6 +61,7 @@ export const update = mutation({
     const updates: Record<string, unknown> = { updatedAt: Date.now() };
     if (args.name !== undefined) updates.name = args.name;
     if (args.position !== undefined) updates.position = args.position;
+    if (args.color !== undefined) updates.color = args.color === null ? undefined : args.color;
 
     await ctx.db.patch(args.columnId, updates);
 

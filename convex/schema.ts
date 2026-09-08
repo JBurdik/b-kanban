@@ -69,6 +69,7 @@ export default defineSchema({
     boardId: v.id("boards"),
     name: v.string(),
     position: v.number(),
+    color: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
   })

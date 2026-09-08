@@ -83,6 +83,7 @@ export interface Column {
   boardId: Id<"boards">;
   name: string;
   position: number;
+  color?: string;
 }
 
 export interface ColumnWithCards extends Column {

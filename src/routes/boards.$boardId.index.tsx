@@ -409,7 +409,7 @@ function BoardPage() {
         </div>
 
         {/* Right: Notifications + User */}
-        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 [&_button]:!text-white [&_button:hover]:!bg-white/15 [&_svg]:!text-white">
+        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0 bg-white/10 rounded-full px-1 py-0.5 [&>button]:text-white [&>button>svg]:text-white">
           <div className="hidden sm:block">
             <PresenceBar
               onlineUsers={onlineUsers}

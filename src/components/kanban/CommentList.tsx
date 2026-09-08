@@ -141,11 +141,11 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
       {comments.length === 0 ? (
         <p className="text-dark-muted text-sm text-center py-4">No comments yet</p>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {comments.map((comment) => (
             <div
               key={comment._id}
-              className="bg-dark-bg rounded-lg p-3"
+              className="group"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -155,18 +155,17 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                     imageUrl={comment.author?.image}
                     size="sm"
                   />
-                  <div>
-                    <span className="text-sm font-medium">
-                      {comment.author?.name || "Unknown"}
-                    </span>
-                    <span className="text-xs text-dark-muted ml-2">
-                      {formatTimeAgo(comment.createdAt)}
-                      {comment.updatedAt > comment.createdAt && " (edited)"}
-                    </span>
-                  </div>
+                  <span className="text-sm font-semibold">
+                    {comment.author?.name || "Unknown"}
+                  </span>
+                  <span className="w-1 h-1 rounded-full bg-dark-muted flex-shrink-0" />
+                  <span className="text-xs text-dark-muted">
+                    {formatTimeAgo(comment.createdAt)}
+                    {comment.updatedAt > comment.createdAt && " (edited)"}
+                  </span>
                 </div>
                 {!readOnly && comment.author?.email === userEmail && (
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={() => startEditing(comment._id, comment.content)}
                       className="text-dark-muted hover:text-dark-text p-1"
@@ -190,7 +189,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
               </div>
 
               {editingId === comment._id ? (
-                <div className="mt-2 space-y-2">
+                <div className="mt-2 pl-9 space-y-2">
                   <CommentEditor
                     content={editContent}
                     onChange={setEditContent}
@@ -217,16 +216,16 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                   </div>
                 </div>
               ) : (
-                <>
-                  <div className="mt-2">
+                <div className="pl-9">
+                  <div className="mt-1">
                     {isHtmlContent(comment.content) ? (
                       <div
-                        className="comment-content text-sm text-dark-text"
+                        className="comment-content text-sm text-dark-muted"
                         dangerouslySetInnerHTML={{ __html: comment.content }}
                       />
                     ) : (
                       <div
-                        className="comment-content text-sm text-dark-text"
+                        className="comment-content text-sm text-dark-muted"
                         dangerouslySetInnerHTML={{ __html: renderMarkdown(comment.content) }}
                       />
                     )}
@@ -235,7 +234,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                     commentId={comment._id}
                     currentUserId={currentUser?.id}
                   />
-                </>
+                </div>
               )}
             </div>
           ))}
@@ -272,9 +271,9 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
         .comment-content p:last-child { margin-bottom: 0; }
         .comment-content ul, .comment-content ol { padding-left: 1.5em; margin: 0.25em 0; }
         .comment-content li { margin: 0.15em 0; }
-        .comment-content code { background: #2a2a2a; padding: 0.1em 0.3em; border-radius: 0.2em; font-size: 0.85em; }
-        .comment-content pre { background: #2a2a2a; padding: 0.5em 0.75em; border-radius: 0.4em; margin: 0.25em 0; overflow-x: auto; font-size: 0.85em; }
-        .comment-content pre code { background: none; padding: 0; }
+        .comment-content code { background: #2a2a2a; color: #e5e5e5; padding: 0.1em 0.3em; border-radius: 0.2em; font-size: 0.85em; }
+        .comment-content pre { background: #2a2a2a; color: #e5e5e5; padding: 0.5em 0.75em; border-radius: 0.4em; margin: 0.25em 0; overflow-x: auto; font-size: 0.85em; }
+        .comment-content pre code { background: none; color: inherit; padding: 0; }
         .comment-content blockquote { border-left: 2px solid #3b82f6; padding-left: 0.75em; margin: 0.25em 0; color: #888; }
         .comment-content .mention {
           color: #3b82f6;

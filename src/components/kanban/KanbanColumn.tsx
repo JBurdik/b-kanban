@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -31,8 +31,27 @@ const STATUS_ACCENTS: { match: RegExp; border: string; dot: string }[] = [
   { match: /todo|backlog|to do|new|open/i, border: "border-status-todo", dot: "bg-status-todo" },
 ];
 
-function getColumnAccent(name: string) {
-  return STATUS_ACCENTS.find((a) => a.match.test(name)) ?? NEUTRAL_ACCENT;
+const COLUMN_COLOR_OPTIONS: { key: string; label: string; border: string; dot: string }[] = [
+  { key: "todo", label: "Slate", border: "border-status-todo", dot: "bg-status-todo" },
+  { key: "progress", label: "Blue", border: "border-status-progress", dot: "bg-status-progress" },
+  { key: "testing", label: "Purple", border: "border-status-testing", dot: "bg-status-testing" },
+  { key: "prod", label: "Green", border: "border-status-prod", dot: "bg-status-prod" },
+  { key: "high", label: "Red", border: "border-priority-high", dot: "bg-priority-high" },
+  { key: "brand", label: "Indigo", border: "border-accent", dot: "bg-accent" },
+  { key: "amber", label: "Amber", border: "border-amber-500", dot: "bg-amber-500" },
+  { key: "orange", label: "Orange", border: "border-orange-500", dot: "bg-orange-500" },
+  { key: "pink", label: "Pink", border: "border-pink-500", dot: "bg-pink-500" },
+  { key: "teal", label: "Teal", border: "border-teal-500", dot: "bg-teal-500" },
+  { key: "cyan", label: "Cyan", border: "border-cyan-500", dot: "bg-cyan-500" },
+  { key: "violet", label: "Violet", border: "border-violet-500", dot: "bg-violet-500" },
+];
+
+function getColumnAccent(column: { name: string; color?: string }) {
+  if (column.color) {
+    const explicit = COLUMN_COLOR_OPTIONS.find((o) => o.key === column.color);
+    if (explicit) return explicit;
+  }
+  return STATUS_ACCENTS.find((a) => a.match.test(column.name)) ?? NEUTRAL_ACCENT;
 }
 
 interface CardViewer {
@@ -144,7 +163,26 @@ export function KanbanColumn({
   };
 
   const cards = column.cards || [];
-  const accent = getColumnAccent(column.name);
+  const accent = getColumnAccent(column);
+
+  const [showColorPicker, setShowColorPicker] = useState(false);
+  const colorPickerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showColorPicker) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (colorPickerRef.current && !colorPickerRef.current.contains(e.target as Node)) {
+        setShowColorPicker(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showColorPicker]);
+
+  const handleColorChange = async (color: string | null) => {
+    await updateColumn({ columnId: column._id, color });
+    setShowColorPicker(false);
+  };
 
   // Don't render content while dragging (show placeholder)
   if (isDragging && !isDraggingColumn) {
@@ -199,19 +237,52 @@ export function KanbanColumn({
             autoFocus
           />
         ) : (
-          <div
-            onClick={() => canManageColumns && setIsEditing(true)}
-            className={`flex items-center gap-2 min-w-0 flex-1 ${
-              canManageColumns ? "cursor-pointer" : ""
-            }`}
-          >
-            <span className={`w-2 h-2 rounded-full flex-shrink-0 ${accent.dot}`} />
-            <h3 className="font-heading font-semibold text-sm truncate">
-              {column.name}
-            </h3>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-dark-bg text-dark-muted flex-shrink-0">
-              {cards.length}
-            </span>
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            {canManageColumns ? (
+              <div className="relative flex-shrink-0" ref={colorPickerRef}>
+                <button
+                  onClick={() => setShowColorPicker((v) => !v)}
+                  className={`w-2.5 h-2.5 rounded-full ring-2 ring-transparent hover:ring-dark-border transition-all ${accent.dot}`}
+                  title="Column color"
+                />
+                {showColorPicker && (
+                  <div className="absolute top-full left-0 mt-2 z-20 flex flex-wrap items-center gap-1.5 p-2 w-40 bg-dark-surface border border-dark-border rounded-lg shadow-xl">
+                    {COLUMN_COLOR_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.key}
+                        onClick={() => handleColorChange(opt.key)}
+                        title={opt.label}
+                        className={`w-5 h-5 rounded-full ${opt.dot} ${
+                          column.color === opt.key ? "ring-2 ring-offset-2 ring-offset-dark-surface ring-dark-text" : ""
+                        }`}
+                      />
+                    ))}
+                    <button
+                      onClick={() => handleColorChange(null)}
+                      title="Auto"
+                      className={`w-5 h-5 rounded-full border-2 border-dashed border-dark-border ${
+                        !column.color ? "ring-2 ring-offset-2 ring-offset-dark-surface ring-dark-text" : ""
+                      }`}
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <span className={`w-2 h-2 rounded-full flex-shrink-0 ${accent.dot}`} />
+            )}
+            <div
+              onClick={() => canManageColumns && setIsEditing(true)}
+              className={`flex items-center gap-2 min-w-0 flex-1 ${
+                canManageColumns ? "cursor-pointer" : ""
+              }`}
+            >
+              <h3 className="font-heading font-semibold text-sm truncate">
+                {column.name}
+              </h3>
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-dark-bg text-dark-muted flex-shrink-0">
+                {cards.length}
+              </span>
+            </div>
           </div>
         )}
         {canManageColumns && (

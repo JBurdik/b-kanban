@@ -1,7 +1,7 @@
 services:
   # Self-hosted Convex backend
   convex-backend:
-    image: ghcr.io/get-convex/convex-backend:latest
+    image: ghcr.io/convex/convex-backend:latest
     ports:
       - "3210:3210"
       - "3211:3211"
@@ -23,7 +23,7 @@ services:
 
   # Convex Dashboard
   convex-dashboard:
-    image: ghcr.io/get-convex/convex-dashboard:latest
+    image: ghcr.io/convex/convex-dashboard:latest
     ports:
       - "6791:6791"
     environment:

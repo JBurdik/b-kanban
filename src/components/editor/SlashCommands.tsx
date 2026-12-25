@@ -1,3 +1,5 @@
+import { translate, type Key, type Lang } from "@/i18n/translate";
+import { useT } from "@/i18n/LanguageContext";
 import { Extension } from "@tiptap/core";
 import Suggestion from "@tiptap/suggestion";
 import { ReactRenderer } from "@tiptap/react";
@@ -22,96 +24,101 @@ import {
 import { EDITOR_COLORS } from "./colors";
 
 interface CommandItem {
-  title: string;
-  description: string;
+  title: Key;
+  description: Key;
+  color?: string;
   icon: React.ReactNode;
   command: (editor: any) => void;
 }
 
+const label = (lang: Lang, key: Key, color?: string) =>
+  translate(lang, key, color ? { color: translate(lang, `editorColor.${color}` as Key) } : undefined);
+
 const commands: CommandItem[] = [
   {
-    title: "Heading 1",
-    description: "Large section heading",
+    title: "slash.h1",
+    description: "slash.h1Hint",
     icon: <HeadingIcon level={1} />,
     command: (editor) => editor.chain().focus().toggleHeading({ level: 1 }).run(),
   },
   {
-    title: "Heading 2",
-    description: "Medium section heading",
+    title: "slash.h2",
+    description: "slash.h2Hint",
     icon: <HeadingIcon level={2} />,
     command: (editor) => editor.chain().focus().toggleHeading({ level: 2 }).run(),
   },
   {
-    title: "Heading 3",
-    description: "Small section heading",
+    title: "slash.h3",
+    description: "slash.h3Hint",
     icon: <HeadingIcon level={3} />,
     command: (editor) => editor.chain().focus().toggleHeading({ level: 3 }).run(),
   },
   {
-    title: "Bullet List",
-    description: "Create a simple bullet list",
+    title: "slash.bullet",
+    description: "slash.bulletHint",
     icon: <BulletListIcon />,
     command: (editor) => editor.chain().focus().toggleBulletList().run(),
   },
   {
-    title: "Numbered List",
-    description: "Create a numbered list",
+    title: "slash.numbered",
+    description: "slash.numberedHint",
     icon: <NumberedListIcon />,
     command: (editor) => editor.chain().focus().toggleOrderedList().run(),
   },
   {
-    title: "To-do List",
-    description: "Create a checklist with tasks",
+    title: "slash.todo",
+    description: "slash.todoHint",
     icon: <CheckboxIcon />,
     command: (editor) => editor.chain().focus().toggleTaskList().run(),
   },
   {
-    title: "Code Block",
-    description: "Add a code snippet",
+    title: "slash.code",
+    description: "slash.codeHint",
     icon: <CodeIcon />,
     command: (editor) => editor.chain().focus().toggleCodeBlock().run(),
   },
   {
-    title: "Quote",
-    description: "Add a blockquote",
+    title: "slash.quote",
+    description: "slash.quoteHint",
     icon: <QuoteIcon />,
     command: (editor) => editor.chain().focus().toggleBlockquote().run(),
   },
   {
-    title: "Divider",
-    description: "Add a horizontal divider",
+    title: "slash.divider",
+    description: "slash.dividerHint",
     icon: <DividerIcon />,
     command: (editor) => editor.chain().focus().setHorizontalRule().run(),
   },
   {
-    title: "Table",
-    description: "Insert a 3x3 table",
+    title: "slash.table",
+    description: "slash.tableHint",
     icon: <TableIcon />,
     command: (editor) =>
       editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
   },
   {
-    title: "Callout",
-    description: "Highlight important information",
+    title: "slash.callout",
+    description: "slash.calloutHint",
     icon: <CalloutIcon />,
     command: (editor) => editor.chain().focus().setCallout({ type: "info" }).run(),
   },
   {
-    title: "Highlight",
-    description: "Highlight selected text",
+    title: "slash.highlight",
+    description: "slash.highlightHint",
     icon: <HighlightIcon />,
     command: (editor) => editor.chain().focus().toggleHighlight().run(),
   },
   ...EDITOR_COLORS.map((color) => ({
-    title: `Highlight: ${color.name}`,
-    description: `Highlight selected text ${color.name.toLowerCase()}`,
+    title: "slash.highlightColor" as const,
+    color: color.name,
+    description: "slash.highlightHint" as const,
     icon: <span style={{ color: color.value }}><HighlightIcon /></span>,
     command: (editor: any) =>
       editor.chain().focus().setHighlight({ color: color.value }).run(),
   })),
   {
-    title: "Link",
-    description: "Add a hyperlink",
+    title: "slash.link",
+    description: "slash.linkHint",
     icon: <LinkIcon />,
     command: (editor) => {
       // Dispatch custom event to open link popover in RichTextEditor
@@ -120,8 +127,8 @@ const commands: CommandItem[] = [
     },
   },
   {
-    title: "Image",
-    description: "Upload an image",
+    title: "slash.image",
+    description: "slash.imageHint",
     icon: <ImageIcon />,
     command: (editor) => {
       // Dispatch custom event to trigger image upload in RichTextEditor
@@ -130,8 +137,8 @@ const commands: CommandItem[] = [
     },
   },
   {
-    title: "Canvas",
-    description: "Link a canvas",
+    title: "slash.canvas",
+    description: "slash.canvasHint",
     icon: <CanvasIcon />,
     command: (editor) => {
       // Dispatch custom event to open canvas picker in RichTextEditor
@@ -153,6 +160,7 @@ interface CommandListRef {
 const CommandList = forwardRef<CommandListRef, CommandListProps>(
   ({ items, command }, ref) => {
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const { t, lang } = useT();
 
     const selectItem = (index: number) => {
       const item = items[index];
@@ -186,7 +194,7 @@ const CommandList = forwardRef<CommandListRef, CommandListProps>(
     if (items.length === 0) {
       return (
         <div className="bg-dark-surface border border-dark-border rounded-lg shadow-xl p-3 w-72">
-          <p className="text-dark-muted text-sm">No results</p>
+          <p className="text-dark-muted text-sm">{t("common.noResults")}</p>
         </div>
       );
     }
@@ -195,7 +203,7 @@ const CommandList = forwardRef<CommandListRef, CommandListProps>(
       <div className="bg-dark-surface border border-dark-border rounded-lg shadow-xl overflow-hidden w-72 max-h-80 overflow-y-auto">
         {items.map((item, index) => (
           <button
-            key={item.title}
+            key={item.title + (item.color ?? "")}
             onClick={() => selectItem(index)}
             className={clsx(
               "w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors",
@@ -208,8 +216,8 @@ const CommandList = forwardRef<CommandListRef, CommandListProps>(
               {item.icon}
             </span>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium">{item.title}</p>
-              <p className="text-xs text-dark-muted truncate">{item.description}</p>
+              <p className="text-sm font-medium">{label(lang, item.title, item.color)}</p>
+              <p className="text-xs text-dark-muted truncate">{t(item.description)}</p>
             </div>
           </button>
         ))}
@@ -242,7 +250,9 @@ export const SlashCommands = Extension.create({
         ...this.options.suggestion,
         items: ({ query }: { query: string }) => {
           return commands.filter((item) =>
-            item.title.toLowerCase().includes(query.toLowerCase())
+            (["en", "cs"] as const).some((l) =>
+              label(l, item.title, item.color).toLowerCase().includes(query.toLowerCase()),
+            )
           );
         },
         render: () => {

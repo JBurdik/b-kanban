@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Excalidraw, CaptureUpdateAction, hashElementsVersion } from "@excalidraw/excalidraw";
 import type {
@@ -292,6 +293,7 @@ export function CanvasEditor({ canvas }: { canvas: CanvasData }) {
 }
 
 function SaveIndicator({ status }: { status: SaveStatus }) {
+  const { t } = useT();
   if (status.kind === "idle") return null;
 
   const isError = status.kind === "error";
@@ -304,7 +306,7 @@ function SaveIndicator({ status }: { status: SaveStatus }) {
           : "bg-neutral-900/70 text-neutral-100 dark:bg-neutral-100/80 dark:text-neutral-900"
       }`}
     >
-      {isError ? status.message : status.kind === "saving" ? "Saving…" : "Saved"}
+      {isError ? status.message : status.kind === "saving" ? t("common.saving") : t("common.saved")}
     </div>
   );
 }

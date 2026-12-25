@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/boards/$boardId/docs/$docId")({
 });
 
 function DocumentEditorPage() {
+  const { t } = useT();
   const { boardId, docId } = Route.useParams();
   const { userEmail, isLoading, session } = useConvexUser();
   const [title, setTitle] = useState("");
@@ -59,7 +61,7 @@ function DocumentEditorPage() {
   });
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this document?"))
+    if (!window.confirm(t("docs.deleteConfirm")))
       return;
 
     try {
@@ -88,14 +90,14 @@ function DocumentEditorPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
         <h1 className="text-xl font-medium text-dark-muted mb-4">
-          Document not found
+          {t("docs.notFound")}
         </h1>
         <Link
           to="/boards/$boardId/docs"
           params={{ boardId }}
           className="text-accent hover:underline"
         >
-          Back to Documents
+          {t("docs.back")}
         </Link>
       </div>
     );
@@ -137,12 +139,12 @@ function DocumentEditorPage() {
             {isSaving ? (
               <>
                 <div className="animate-spin w-4 h-4 border-2 border-accent border-t-transparent rounded-full" />
-                <span>Saving...</span>
+                <span>{t("common.saving")}</span>
               </>
             ) : hasChanges ? (
               <>
                 <div className="w-2 h-2 bg-amber-500 rounded-full" />
-                <span>Unsaved changes</span>
+                <span>{t("common.unsaved")}</span>
               </>
             ) : (
               <>
@@ -159,7 +161,7 @@ function DocumentEditorPage() {
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                <span>Saved</span>
+                <span>{t("common.saved")}</span>
               </>
             )}
           </div>
@@ -168,7 +170,7 @@ function DocumentEditorPage() {
           <button
             onClick={handleDelete}
             className="p-2 text-dark-muted hover:text-red-500 transition-colors"
-            title="Delete document"
+            title={t("docs.delete")}
           >
             <svg
               className="w-5 h-5"
@@ -195,7 +197,7 @@ function DocumentEditorPage() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Untitled"
+            placeholder={t("common.untitled")}
             className="w-full text-3xl font-bold bg-transparent border-none outline-none placeholder-dark-muted mb-6"
           />
 
@@ -203,7 +205,7 @@ function DocumentEditorPage() {
           <RichTextEditor
             content={content}
             onChange={setContent}
-            placeholder="Start writing..."
+            placeholder={t("docs.startWriting")}
             onImageUpload={onImageUpload}
           />
 
@@ -212,7 +214,7 @@ function DocumentEditorPage() {
             document.linkedCards.filter(Boolean).length > 0 && (
               <div className="mt-8 pt-6 border-t border-dark-border">
                 <h3 className="text-sm font-medium text-dark-muted mb-3">
-                  Linked Cards
+                  {t("docs.linkedCards")}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {document.linkedCards

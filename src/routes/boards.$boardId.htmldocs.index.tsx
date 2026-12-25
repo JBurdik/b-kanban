@@ -12,7 +12,7 @@ export const Route = createFileRoute("/boards/$boardId/htmldocs/")({
 });
 
 function HtmlDocsListPage() {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -68,7 +68,7 @@ function HtmlDocsListPage() {
         });
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed");
+      setError(e instanceof Error ? e.message : t("upload.failed"));
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -112,7 +112,7 @@ function HtmlDocsListPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
           )}
-          Upload HTML
+          {t("htmlDocs.upload")}
         </button>
       </div>
 
@@ -134,7 +134,7 @@ function HtmlDocsListPage() {
           </svg>
           <h2 className="text-lg font-medium text-dark-muted mb-2">No HTML docs yet</h2>
           <p className="text-dark-muted text-sm mb-4">
-            Upload an HTML file as board documentation, or push one via the MCP server.
+            {t("htmlDocs.hint")}
           </p>
           <button
             onClick={() => fileInputRef.current?.click()}
@@ -143,7 +143,7 @@ function HtmlDocsListPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            Upload HTML
+            {t("htmlDocs.upload")}
           </button>
         </div>
       ) : (
@@ -169,7 +169,7 @@ function HtmlDocsListPage() {
                     {doc.fileName}
                   </p>
                   <p className="text-xs text-dark-muted mt-0.5">
-                    {formatSize(doc.fileSize)} · updated {formatDate(doc.updatedAt, lang)}
+                    {formatSize(doc.fileSize)} · {t("common.updatedLower")} {formatDate(doc.updatedAt, lang)}
                   </p>
                 </div>
               </div>

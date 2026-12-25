@@ -11,7 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/canvas/")({
 });
 
 function CanvasListPage() {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const navigate = useNavigate();
   const { isLoading, session } = useConvexUser();
@@ -75,7 +75,7 @@ function CanvasListPage() {
             onClick={() => setIsCreating(true)}
             className="px-3 py-1.5 text-sm rounded-md bg-accent text-white hover:opacity-90"
           >
-            New canvas
+            {t("canvas.new")}
           </button>
         )}
       </div>
@@ -90,20 +90,20 @@ function CanvasListPage() {
               if (e.key === "Enter") void handleCreate();
               if (e.key === "Escape") setIsCreating(false);
             }}
-            placeholder="Canvas name"
+            placeholder={t("canvas.name")}
             className="flex-1 px-3 py-1.5 text-sm rounded-md border border-border bg-background"
           />
           <button
             onClick={() => void handleCreate()}
             className="px-3 py-1.5 text-sm rounded-md bg-accent text-white hover:opacity-90"
           >
-            Create
+            {t("common.create")}
           </button>
           <button
             onClick={() => setIsCreating(false)}
             className="px-3 py-1.5 text-sm rounded-md hover:bg-muted"
           >
-            Cancel
+            {t("common.cancel")}
           </button>
         </div>
       )}
@@ -112,7 +112,7 @@ function CanvasListPage() {
         <div className="text-sm text-muted-foreground">Loading…</div>
       ) : canvases.length === 0 ? (
         <div className="text-sm text-muted-foreground py-12 text-center">
-          No canvases yet. Create one to start drawing.
+          {t("canvas.empty")}
         </div>
       ) : (
         <ul className="divide-y divide-border rounded-md border border-border">

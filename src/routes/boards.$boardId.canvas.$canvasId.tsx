@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link, useNavigate } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/canvas/$canvasId")({
 });
 
 function CanvasEditorPage() {
+  const { t } = useT();
   const { boardId, canvasId } = Route.useParams();
   const navigate = useNavigate();
   const { isLoading, session } = useConvexUser();
@@ -39,7 +41,7 @@ function CanvasEditorPage() {
   if (canvas === undefined) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-3.5rem)] text-sm text-muted-foreground">
-        Loading…
+        {t("common.loading")}
       </div>
     );
   }
@@ -47,13 +49,13 @@ function CanvasEditorPage() {
   if (canvas === null) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-3.5rem)] text-sm text-muted-foreground">
-        Canvas not found.
+        {t("canvas.notFound")}
       </div>
     );
   }
 
   const handleDelete = async () => {
-    if (!confirm(`Delete "${canvas.name}"? This cannot be undone.`)) return;
+    if (!confirm(t("canvas.deleteConfirm", { name: canvas.name }))) return;
     await deleteCanvas({ canvasId: canvas._id });
     await navigate({ to: "/boards/$boardId/canvas", params: { boardId } });
   };
@@ -90,7 +92,7 @@ function CanvasEditorPage() {
           onClick={() => void handleDelete()}
           className="text-xs text-muted-foreground hover:text-red-500"
         >
-          Delete
+          {t("common.delete")}
         </button>
       </div>
 

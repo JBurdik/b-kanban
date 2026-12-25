@@ -12,7 +12,7 @@ export const Route = createFileRoute("/boards/$boardId/docs/")({
 });
 
 function DocumentsListPage() {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const [isCreating, setIsCreating] = useState(false);
@@ -77,7 +77,7 @@ function DocumentsListPage() {
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
-          New Document
+          {t("docs.new")}
         </button>
       </div>
 
@@ -90,7 +90,7 @@ function DocumentsListPage() {
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Document title..."
+              placeholder={t("docs.titlePlaceholder")}
               className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder-dark-muted focus:outline-none focus:ring-2 focus:ring-accent mb-4"
               autoFocus
               onKeyDown={(e) => {
@@ -103,14 +103,14 @@ function DocumentsListPage() {
                 onClick={() => setIsCreating(false)}
                 className="px-4 py-2 text-dark-muted hover:text-dark-text transition-colors"
               >
-                Cancel
+                {t("common.cancel")}
               </button>
               <button
                 onClick={handleCreate}
                 disabled={!newTitle.trim()}
                 className="px-4 py-2 bg-accent hover:bg-accent/80 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
               >
-                Create
+                {t("common.create")}
               </button>
             </div>
           </div>
@@ -136,7 +136,7 @@ function DocumentsListPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
-            Create Document
+            {t("docs.create")}
           </button>
         </div>
       ) : (
@@ -159,7 +159,7 @@ function DocumentsListPage() {
                     {doc.title}
                   </h3>
                   <p className="text-xs text-dark-muted mt-1">
-                    Updated {formatDate(doc.updatedAt, lang)}
+                    {t("common.updated")} {formatDate(doc.updatedAt, lang)}
                   </p>
                   {doc.creator && (
                     <p className="text-xs text-dark-muted mt-0.5">

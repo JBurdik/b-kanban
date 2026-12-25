@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import type { Editor } from "@tiptap/react";
 
@@ -8,6 +9,7 @@ interface Props {
 
 // Content-only component for use in different containers
 export function LinkPopoverContent({ editor, onClose }: Props) {
+  const { t } = useT();
   const { from, to } = editor.state.selection;
   const selectedText = editor.state.doc.textBetween(from, to, " ");
   const hasSelection = selectedText.length > 0;
@@ -87,7 +89,7 @@ export function LinkPopoverContent({ editor, onClose }: Props) {
             type="text"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
-            placeholder="Link text"
+            placeholder={t("editor.linkText")}
             className="w-full px-2.5 py-1.5 text-sm bg-dark-bg border border-dark-border rounded focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
@@ -110,7 +112,7 @@ export function LinkPopoverContent({ editor, onClose }: Props) {
           }}
           className="text-xs text-dark-muted hover:text-red-500 transition-colors"
         >
-          Remove link
+          {t("editor.removeLink")}
         </button>
         <div className="flex items-center gap-2">
           <button
@@ -118,13 +120,13 @@ export function LinkPopoverContent({ editor, onClose }: Props) {
             onClick={onClose}
             className="px-3 py-1.5 text-xs text-dark-muted hover:text-dark-text transition-colors"
           >
-            Cancel
+            {t("common.cancel")}
           </button>
           <button
             type="submit"
             className="px-3 py-1.5 text-xs bg-accent text-white rounded hover:bg-accent/90 transition-colors"
           >
-            Apply
+            {t("common.apply")}
           </button>
         </div>
       </div>

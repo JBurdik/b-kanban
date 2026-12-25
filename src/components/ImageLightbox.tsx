@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import {
   createContext,
   useCallback,
@@ -96,6 +97,7 @@ interface LightboxProps {
 }
 
 function Lightbox({ images, index, setIndex, onClose }: LightboxProps) {
+  const { t } = useT();
   const [scale, setScale] = useState(1);
   const [rotation, setRotation] = useState(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -205,19 +207,19 @@ function Lightbox({ images, index, setIndex, onClose }: LightboxProps) {
         className="absolute top-3 right-3 flex items-center gap-1 z-10"
         onClick={(e) => e.stopPropagation()}
       >
-        <ToolbarButton title="Zoom out (-)" onClick={() => zoomBy(1 / ZOOM_STEP)}>
+        <ToolbarButton title={t("image.zoomOut")} onClick={() => zoomBy(1 / ZOOM_STEP)}>
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 8v6m-3-3h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z" transform="translate(0 0)" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 11h6" /></svg>
         </ToolbarButton>
         <span className="text-white/80 text-xs tabular-nums w-12 text-center">
           {Math.round(scale * 100)}%
         </span>
-        <ToolbarButton title="Zoom in (+)" onClick={() => zoomBy(ZOOM_STEP)}>
+        <ToolbarButton title={t("image.zoomIn")} onClick={() => zoomBy(ZOOM_STEP)}>
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M11 8v6m-3-3h6M19 11a8 8 0 11-16 0 8 8 0 0116 0z" /></svg>
         </ToolbarButton>
-        <ToolbarButton title="Rotate (R)" onClick={() => setRotation((r) => r + 90)}>
+        <ToolbarButton title={t("image.rotate")} onClick={() => setRotation((r) => r + 90)}>
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
         </ToolbarButton>
-        <ToolbarButton title="Reset (0)" onClick={reset}>
+        <ToolbarButton title={t("image.reset")} onClick={reset}>
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
         </ToolbarButton>
         <a
@@ -225,12 +227,12 @@ function Lightbox({ images, index, setIndex, onClose }: LightboxProps) {
           target="_blank"
           rel="noopener noreferrer"
           download
-          title="Download"
+          title={t("image.download")}
           className="text-white/80 hover:text-white p-2 rounded hover:bg-white/10 transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
         </a>
-        <ToolbarButton title="Close (Esc)" onClick={onClose}>
+        <ToolbarButton title={t("image.close")} onClick={onClose}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
         </ToolbarButton>
       </div>

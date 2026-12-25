@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 
@@ -15,6 +16,7 @@ interface Props {
 
 // Content-only component - insert a link to the selected canvas at the cursor
 export function CanvasPickerContent({ editor, onSearch, onClose }: Props) {
+  const { t } = useT();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<CanvasSearchResult[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,12 +58,12 @@ export function CanvasPickerContent({ editor, onSearch, onClose }: Props) {
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search canvases..."
+        placeholder={t("canvas.search")}
         className="w-full px-2.5 py-1.5 text-sm bg-dark-bg border border-dark-border rounded focus:outline-none focus:ring-1 focus:ring-accent"
       />
       <div className="max-h-56 overflow-y-auto">
         {results.length === 0 ? (
-          <p className="text-xs text-dark-muted px-1 py-2">No canvases found</p>
+          <p className="text-xs text-dark-muted px-1 py-2">{t("canvas.none")}</p>
         ) : (
           results.map((canvas) => (
             <button

@@ -53,7 +53,7 @@ The user can specify:
 `;
 
 export function McpKeysSettings({ email }: { email?: string }) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { session } = useConvexUser();
   const keys = useQuery(api.mcpKeys.list, session ? {} : "skip");
   const generate = useMutation(api.mcpKeys.generate);
@@ -111,11 +111,11 @@ export function McpKeysSettings({ email }: { email?: string }) {
               onClick={() => copy(newKey)}
               className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
             >
-              Copy
+              {t("common.copy")}
             </button>
           </div>
           <p className="text-xs font-medium text-dark-text mb-1">
-            Install command:
+            {t("mcp.installCommand")}
           </p>
           <div className="flex items-center gap-2">
             <code className="flex-1 text-[11px] bg-dark-bg border border-dark-border rounded px-2 py-1.5 break-all">
@@ -125,14 +125,14 @@ export function McpKeysSettings({ email }: { email?: string }) {
               onClick={() => copy(installCommand(newKey))}
               className="text-xs px-3 py-1.5 bg-accent text-white rounded-lg hover:opacity-90 transition-opacity"
             >
-              Copy
+              {t("common.copy")}
             </button>
           </div>
           <button
             onClick={() => setNewKey(null)}
             className="text-[11px] text-dark-muted mt-2 hover:text-dark-text"
           >
-            Done
+            {t("common.done")}
           </button>
         </div>
       )}
@@ -142,7 +142,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Key name (e.g. laptop)"
+          placeholder={t("mcp.keyName")}
           className="flex-1 text-sm bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-dark-text placeholder:text-dark-muted"
           onKeyDown={(e) => e.key === "Enter" && handleCreate()}
         />
@@ -151,7 +151,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
           disabled={busy}
           className="text-sm px-4 py-2 bg-accent text-white rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40"
         >
-          {busy ? "Creating…" : "Create key"}
+          {t(busy ? "mcp.creating" : "mcp.create")}
         </button>
       </div>
 
@@ -181,7 +181,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
               onClick={() => email && void revoke({ keyId: k._id })}
               className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-red-400 hover:bg-red-500/10 transition-colors"
             >
-              Revoke
+              {t("mcp.revoke")}
             </button>
           </div>
         ))}
@@ -200,7 +200,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
             onClick={() => copy(SKILL_BODY)}
             className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
           >
-            Copy
+            {t("common.copy")}
           </button>
         </div>
         <p className="text-xs text-dark-muted mb-2">

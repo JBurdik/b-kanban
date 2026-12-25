@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/boards/$boardId/secrets/")({
 });
 
 function SecretsPage() {
+  const { t } = useT();
   const { boardId } = Route.useParams();
   const { userEmail, isLoading: userLoading, session } = useConvexUser();
 
@@ -48,7 +50,7 @@ function SecretsPage() {
       <div className="flex flex-col items-center justify-center h-screen">
         <p className="text-dark-muted mb-4">Board not found</p>
         <Link to="/boards" className="btn-primary">
-          Back to boards
+          {t("board.backToBoards")}
         </Link>
       </div>
     );

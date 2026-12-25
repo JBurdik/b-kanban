@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -17,6 +18,7 @@ export function TaskSelector({
   onChange,
   compact = false,
 }: TaskSelectorProps) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -132,7 +134,7 @@ export function TaskSelector({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search tasks..."
+              placeholder={t("time.searchTasks")}
               className="w-full px-2 py-1.5 text-sm bg-dark-bg border border-dark-border rounded text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-1 focus:ring-accent"
               autoFocus
             />
@@ -200,7 +202,7 @@ export function TaskSelector({
 
             {filteredTasks?.length === 0 && (
               <p className="px-3 py-4 text-sm text-dark-muted text-center">
-                No tasks found
+                {t("table.empty")}
               </p>
             )}
           </div>

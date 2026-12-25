@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -22,6 +23,7 @@ export function PassphraseModal({
   isValidating = false,
   error,
 }: PassphraseModalProps) {
+  const { t } = useT();
   const [passphrase, setPassphrase] = useState("");
   const [showPassphrase, setShowPassphrase] = useState(false);
 
@@ -52,11 +54,11 @@ export function PassphraseModal({
     <Modal
       open={open}
       onClose={handleClose}
-      title={mode === "unlock" ? "Unlock Secrets" : "Set Passphrase"}
+      title={t(mode === "unlock" ? "secrets.unlockTitle" : "secrets.setPassphrase")}
       description={
         mode === "unlock"
-          ? "Enter the passphrase to decrypt and view secrets"
-          : "Create a strong passphrase to encrypt your secrets. Share it securely with team members."
+          ? t("secrets.unlockDesc")
+          : t("secrets.createDesc")
       }
       size="sm"
       zIndex={60}
@@ -65,12 +67,12 @@ export function PassphraseModal({
         <div className="space-y-4">
           <div className="relative">
             <Input
-              label="Passphrase"
+              label={t("secrets.passphrase")}
               type={showPassphrase ? "text" : "password"}
               value={passphrase}
               onChange={(e) => setPassphrase(e.target.value)}
               placeholder={
-                mode === "unlock" ? "Enter passphrase" : "Create a strong passphrase"
+                t(mode === "unlock" ? "secrets.enterPassphrase" : "secrets.strongPassphrase")
               }
               error={error}
               autoFocus
@@ -137,8 +139,7 @@ export function PassphraseModal({
                 />
               </svg>
               <span>
-                This passphrase cannot be recovered. If lost, encrypted secrets will be
-                inaccessible. Store it safely!
+                {t("secrets.noRecovery")}
               </span>
             </p>
           )}
@@ -146,14 +147,14 @@ export function PassphraseModal({
 
         <ModalFooter>
           <Button type="button" variant="secondary" onClick={handleClose}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button
             type="submit"
             disabled={!passphrase.trim() || (mode === "create" && (strength?.score ?? 0) < 2)}
             loading={isValidating}
           >
-            {mode === "unlock" ? "Unlock" : "Set Passphrase"}
+            {t(mode === "unlock" ? "secrets.unlock" : "secrets.setPassphrase")}
           </Button>
         </ModalFooter>
       </form>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -62,6 +63,7 @@ export function SecretFormModal({
   mode,
   groups = [],
 }: SecretFormModalProps) {
+  const { t } = useT();
   const [name, setName] = useState("");
   const [value, setValue] = useState("");
   const [visibility, setVisibility] = useState<"public" | "hidden">("hidden");
@@ -116,13 +118,13 @@ export function SecretFormModal({
 
     // Name validation: uppercase letters, numbers, underscores
     if (!name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("secrets.nameRequired");
     } else if (!/^[A-Z][A-Z0-9_]*$/.test(name)) {
-      newErrors.name = "Use UPPERCASE_WITH_UNDERSCORES format";
+      newErrors.name = t("secrets.nameFormat");
     }
 
     if (!value.trim() && mode === "create") {
-      newErrors.value = "Value is required";
+      newErrors.value = t("secrets.valueRequired");
     }
 
     setErrors(newErrors);
@@ -155,11 +157,11 @@ export function SecretFormModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={mode === "create" ? "Add Secret" : "Edit Secret"}
+      title={t(mode === "create" ? "secrets.add" : "secrets.edit")}
       description={
         mode === "create"
-          ? "Create a new encrypted secret for this board"
-          : "Update the secret details"
+          ? t("secrets.createHint")
+          : t("secrets.updateHint")
       }
       size="md"
     >
@@ -186,7 +188,7 @@ export function SecretFormModal({
                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
                   />
                 </svg>
-                {showPasteMode ? "Hide paste area" : "Paste from .env file"}
+                {t(showPasteMode ? "secrets.hidePaste" : "secrets.paste")}
               </button>
 
               {showPasteMode && (
@@ -194,14 +196,14 @@ export function SecretFormModal({
                   <textarea
                     value={pasteInput}
                     onChange={(e) => setPasteInput(e.target.value)}
-                    placeholder="Paste your .env content here...&#10;&#10;Example:&#10;API_KEY=sk-xxxxx&#10;DATABASE_URL=postgres://..."
+                    placeholder={`${t("secrets.pastePlaceholder")}\n\nAPI_KEY=sk-xxxxx\nDATABASE_URL=postgres://...`}
                     className="w-full h-28 px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-sm text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent font-mono resize-none"
                   />
 
                   {parsedEnvVars.length > 0 && (
                     <div className="space-y-1">
                       <p className="text-xs text-dark-muted">
-                        Found {parsedEnvVars.length} secret{parsedEnvVars.length !== 1 ? "s" : ""}. Click to select:
+                        {t("secrets.found", { count: parsedEnvVars.length })}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {parsedEnvVars.map((env, idx) => (
@@ -230,22 +232,22 @@ export function SecretFormModal({
 
           {/* Name */}
           <Input
-            label="Name"
+            label={t("table.name")}
             value={name}
             onChange={handleNameChange}
             placeholder="API_KEY"
             error={errors.name}
-            helperText="Use UPPERCASE_WITH_UNDERSCORES format"
+            helperText={t("secrets.nameFormat")}
           />
 
           {/* Value */}
           <div className="relative">
             <Input
-              label="Value"
+              label={t("secrets.value")}
               type={showValue ? "text" : "password"}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder={mode === "edit" ? "Leave empty to keep current value" : "Enter secret value"}
+              placeholder={t(mode === "edit" ? "secrets.keepValue" : "secrets.enterValue")}
               error={errors.value}
             />
             <button
@@ -303,7 +305,7 @@ export function SecretFormModal({
                     d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
                   />
                 </svg>
-                Hidden
+                {t("secrets.hidden")}
               </button>
               <button
                 type="button"
@@ -329,13 +331,13 @@ export function SecretFormModal({
                     d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                   />
                 </svg>
-                Public
+                {t("secrets.public")}
               </button>
             </div>
             <p className="text-xs text-dark-muted">
               {visibility === "hidden"
-                ? "Value is masked by default, click to reveal"
-                : "Value is shown by default when unlocked"}
+                ? t("secrets.masked")
+                : t("secrets.shown")}
             </p>
           </div>
 
@@ -348,7 +350,7 @@ export function SecretFormModal({
                 onChange={(e) => setGroupId(e.target.value || null)}
                 className="px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text focus:outline-none focus:ring-2 focus:ring-accent"
               >
-                <option value="">No group</option>
+                <option value="">{t("secrets.noGroup")}</option>
                 {groups.map((g) => (
                   <option key={g._id} value={g._id}>
                     {g.name}
@@ -356,27 +358,27 @@ export function SecretFormModal({
                 ))}
               </select>
               <p className="text-xs text-dark-muted">
-                Organize secrets by app or service
+                {t("secrets.organize")}
               </p>
             </div>
           )}
 
           {/* Description */}
           <Textarea
-            label="Description (optional)"
+            label={t("secrets.description")}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What is this secret used for?"
+            placeholder={t("secrets.descPlaceholder")}
             rows={2}
           />
         </div>
 
         <ModalFooter>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" loading={isSubmitting}>
-            {mode === "create" ? "Create Secret" : "Save Changes"}
+            {t(mode === "create" ? "secrets.create" : "common.saveChanges")}
           </Button>
         </ModalFooter>
       </form>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function LabelManager({ boardId, onClose }: Props) {
+  const { t } = useT();
   const [editingLabel, setEditingLabel] = useState<Label | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [labelToDelete, setLabelToDelete] = useState<Label | null>(null);
@@ -89,7 +91,7 @@ export function LabelManager({ boardId, onClose }: Props) {
 
   return (
     <>
-      <Modal open={true} onClose={onClose} title="Manage Labels" size="md">
+      <Modal open={true} onClose={onClose} title={t("labels.manage")} size="md">
         <div className="space-y-4">
           {/* Labels list */}
           {!isFormOpen && (
@@ -97,7 +99,7 @@ export function LabelManager({ boardId, onClose }: Props) {
               <div className="space-y-2">
                 {!labels || labels.length === 0 ? (
                   <p className="text-sm text-dark-muted text-center py-8">
-                    No labels created yet. Create your first label to get started.
+                    {t("labels.emptyHint")}
                   </p>
                 ) : (
                   labels.map((label) => (
@@ -142,7 +144,7 @@ export function LabelManager({ boardId, onClose }: Props) {
                 <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
-                Create new label
+                {t("labels.createNew")}
               </Button>
             </>
           )}
@@ -152,13 +154,13 @@ export function LabelManager({ boardId, onClose }: Props) {
             <div className="space-y-4">
               <div>
                 <label className="block text-sm text-dark-muted mb-2">
-                  Label name
+                  {t("labels.name")}
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Bug, Feature, Urgent"
+                  placeholder={t("labels.placeholder")}
                   className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   autoFocus
                 />
@@ -166,7 +168,7 @@ export function LabelManager({ boardId, onClose }: Props) {
 
               <div>
                 <label className="block text-sm text-dark-muted mb-2">
-                  Color
+                  {t("labels.color")}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {LABEL_COLORS.map((color, index) => (
@@ -186,12 +188,12 @@ export function LabelManager({ boardId, onClose }: Props) {
 
               <div>
                 <label className="block text-sm text-dark-muted mb-2">
-                  Preview
+                  {t("common.preview")}
                 </label>
                 <span
                   className={`inline-block px-3 py-1.5 rounded font-medium text-sm ${LABEL_COLORS[selectedColorIndex].bg} ${LABEL_COLORS[selectedColorIndex].text}`}
                 >
-                  {name || "Label preview"}
+                  {name || t("labels.preview")}
                 </span>
               </div>
 
@@ -204,16 +206,16 @@ export function LabelManager({ boardId, onClose }: Props) {
                   className="w-4 h-4 rounded border-dark-border bg-dark-bg text-accent focus:ring-accent focus:ring-offset-dark-surface"
                 />
                 <label htmlFor="applyToCardBg" className="text-sm text-dark-text">
-                  Apply color as card background
+                  {t("labels.asBackground")}
                 </label>
               </div>
 
               <div className="flex gap-2 pt-2">
                 <Button onClick={handleSave} disabled={!name.trim()}>
-                  {editingLabel ? "Save changes" : "Create label"}
+                  {t(editingLabel ? "common.saveChanges" : "labels.create")}
                 </Button>
                 <Button variant="secondary" onClick={resetForm}>
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
               </div>
             </div>
@@ -222,7 +224,7 @@ export function LabelManager({ boardId, onClose }: Props) {
 
         <ModalFooter>
           <Button variant="secondary" onClick={onClose}>
-            Close
+            {t("common.close")}
           </Button>
         </ModalFooter>
       </Modal>
@@ -231,9 +233,9 @@ export function LabelManager({ boardId, onClose }: Props) {
         open={labelToDelete !== null}
         onClose={() => setLabelToDelete(null)}
         onConfirm={handleDelete}
-        title="Delete Label"
-        message={`Are you sure you want to delete "${labelToDelete?.name}"? This will remove the label from all cards.`}
-        confirmText="Delete"
+        title={t("labels.delete")}
+        message={t("labels.deleteConfirm", { name: labelToDelete?.name ?? "" })}
+        confirmText={t("common.delete")}
         variant="danger"
       />
     </>

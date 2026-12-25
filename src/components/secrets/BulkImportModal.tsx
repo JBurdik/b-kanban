@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -36,6 +37,7 @@ export function BulkImportModal({
   existingSecretNames = [],
   groups = [],
 }: BulkImportModalProps) {
+  const { t } = useT();
   const [pasteInput, setPasteInput] = useState("");
   const [parsedEnvVars, setParsedEnvVars] = useState<Array<{ name: string; value: string }>>([]);
   const [selectedNames, setSelectedNames] = useState<Set<string>>(new Set());
@@ -114,15 +116,15 @@ export function BulkImportModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Bulk Import Secrets"
-      description="Paste your .env file content to import multiple secrets at once"
+      title={t("secrets.bulkTitle")}
+      description={t("secrets.bulkDesc")}
       size="lg"
     >
       <div className="space-y-4">
         {/* Paste area */}
         <div>
           <label className="block text-sm font-medium text-dark-text mb-1">
-            Paste .env content
+            {t("secrets.pasteContent")}
           </label>
           <textarea
             value={pasteInput}
@@ -152,7 +154,7 @@ export function BulkImportModal({
                   onClick={selectAll}
                   className="text-xs text-dark-muted hover:text-accent transition-colors"
                 >
-                  Select all
+                  {t("common.selectAll")}
                 </button>
                 <span className="text-dark-border">|</span>
                 <button
@@ -160,7 +162,7 @@ export function BulkImportModal({
                   onClick={selectNone}
                   className="text-xs text-dark-muted hover:text-accent transition-colors"
                 >
-                  Select none
+                  {t("common.selectNone")}
                 </button>
               </div>
             </div>
@@ -234,7 +236,7 @@ export function BulkImportModal({
                       d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
                     />
                   </svg>
-                  Hidden
+                  {t("secrets.hidden")}
                 </button>
                 <button
                   type="button"
@@ -260,7 +262,7 @@ export function BulkImportModal({
                       d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                     />
                   </svg>
-                  Public
+                  {t("secrets.public")}
                 </button>
               </div>
             </div>
@@ -274,7 +276,7 @@ export function BulkImportModal({
                   onChange={(e) => setSelectedGroupId(e.target.value || null)}
                   className="px-2 py-1 text-sm bg-dark-bg border border-dark-border rounded-lg text-dark-text focus:outline-none focus:ring-2 focus:ring-accent"
                 >
-                  <option value="">No group</option>
+                  <option value="">{t("secrets.noGroup")}</option>
                   {groups.map((g) => (
                     <option key={g._id} value={g._id}>
                       {g.name}
@@ -303,14 +305,14 @@ export function BulkImportModal({
 
       <ModalFooter>
         <Button type="button" variant="secondary" onClick={onClose}>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button
           onClick={handleImport}
           disabled={selectedNames.size === 0}
           loading={isImporting}
         >
-          Import {selectedNames.size > 0 ? `${selectedNames.size} Secret${selectedNames.size !== 1 ? "s" : ""}` : "Secrets"}
+          {selectedNames.size > 0 ? t("secrets.importCount", { count: selectedNames.size }) : t("secrets.import")}
         </Button>
       </ModalFooter>
     </Modal>

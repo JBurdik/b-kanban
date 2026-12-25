@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { formatTimerDisplay } from "@/lib/timeUtils";
 import { TaskSelector } from "./TaskSelector";
@@ -24,6 +25,7 @@ export function TimerDisplay({
   onStop,
   onDiscard,
 }: TimerDisplayProps) {
+  const { t } = useT();
   const [inputDescription, setInputDescription] = useState("");
   const [selectedCardId, setSelectedCardId] = useState<Id<"cards"> | null>(null);
 
@@ -50,7 +52,7 @@ export function TimerDisplay({
             {formatTimerDisplay(elapsedMs)}
           </div>
           <p className="text-dark-muted text-sm truncate">
-            {description || "Working..."}
+            {description || t("time.working")}
           </p>
           {cardInfo && (
             <p className="text-xs text-dark-muted mt-1">
@@ -68,12 +70,12 @@ export function TimerDisplay({
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <rect x="6" y="6" width="12" height="12" rx="1" />
             </svg>
-            Stop
+            {t("timer.stopShort")}
           </button>
           <button
             onClick={onDiscard}
             className="px-4 py-2 bg-dark-hover hover:bg-dark-border text-dark-muted rounded-lg transition-colors"
-            title="Discard timer"
+            title={t("timer.discard")}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -92,7 +94,7 @@ export function TimerDisplay({
         value={inputDescription}
         onChange={(e) => setInputDescription(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="What are you working on?"
+        placeholder={t("time.whatNow")}
         className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
       />
 
@@ -112,7 +114,7 @@ export function TimerDisplay({
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M8 5v14l11-7z" />
         </svg>
-        Start Timer
+        {t("timer.start")}
       </button>
     </div>
   );

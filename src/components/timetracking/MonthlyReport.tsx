@@ -10,7 +10,7 @@ interface MonthlyReportProps {
 }
 
 export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
@@ -84,11 +84,11 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
               {formatDuration(summary.totalMs)}
             </p>
             <p className="text-dark-muted text-sm mt-1">
-              Total time logged
+              {t("time.total")}
             </p>
             {(summary.entryCount ?? 0) > 0 && (
               <p className="text-dark-muted text-xs mt-2">
-                {summary.entryCount} {summary.entryCount === 1 ? "entry" : "entries"}
+                {t("time.entries", { count: summary.entryCount ?? 0 })}
               </p>
             )}
           </div>
@@ -124,7 +124,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
             </div>
           ) : (
             <p className="text-dark-muted text-sm text-center py-4">
-              No time logged this month
+              {t("time.noneMonth")}
             </p>
           )}
         </>

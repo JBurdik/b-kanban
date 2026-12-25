@@ -34,7 +34,7 @@ export function SecretItem({
   onEdit,
   onDelete,
 }: SecretItemProps) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const [isRevealed, setIsRevealed] = useState(false);
   const [revealedValue, setRevealedValue] = useState<string | null>(null);
   const [isRevealing, setIsRevealing] = useState(false);
@@ -112,7 +112,7 @@ export function SecretItem({
                 onClick={handleReveal}
                 disabled={isRevealing}
                 className="text-dark-muted hover:text-dark-text transition-colors p-1"
-                title={isRevealed ? "Hide" : "Reveal"}
+                title={t(isRevealed ? "common.hide" : "common.reveal")}
               >
                 {isRevealing ? (
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -181,7 +181,7 @@ export function SecretItem({
       {/* Created By */}
       <td className="px-4 py-3">
         <span className="text-sm text-dark-muted" title={new Date(createdAt).toLocaleDateString(lang)}>
-          {createdBy?.name || "Unknown"}
+          {createdBy?.name || t("common.unknown")}
         </span>
       </td>
 
@@ -193,7 +193,7 @@ export function SecretItem({
               variant="ghost"
               size="sm"
               onClick={handleCopy}
-              title="Copy to clipboard"
+              title={t("common.copyClipboard")}
             >
               {copied ? (
                 <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -213,7 +213,7 @@ export function SecretItem({
           )}
           {canManage && (
             <>
-              <Button variant="ghost" size="sm" onClick={onEdit} title="Edit">
+              <Button variant="ghost" size="sm" onClick={onEdit} title={t("common.edit")}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -223,7 +223,7 @@ export function SecretItem({
                   />
                 </svg>
               </Button>
-              <Button variant="ghost" size="sm" onClick={onDelete} title="Delete">
+              <Button variant="ghost" size="sm" onClick={onDelete} title={t("common.delete")}>
                 <svg className="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"

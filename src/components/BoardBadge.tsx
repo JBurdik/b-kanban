@@ -104,7 +104,7 @@ export function BoardBadgeEditor({
   const form = (
     <>
       <div className="p-3 border-b border-dark-border">
-        <p className="text-sm text-dark-text font-medium mb-2">Board badge</p>
+        <p className="text-sm text-dark-text font-medium mb-2">{t("badge.title")}</p>
         <input
           type="text"
           value={text}
@@ -126,7 +126,7 @@ export function BoardBadgeEditor({
 
       {/* Color palette */}
       <div className="p-3 border-b border-dark-border">
-        <p className="text-xs text-dark-muted mb-2 font-medium">Color</p>
+        <p className="text-xs text-dark-muted mb-2 font-medium">{t("labels.color")}</p>
         <div className="grid grid-cols-5 gap-2">
           {Object.entries(BADGE_COLORS).map(([key, classes]) => (
             <button

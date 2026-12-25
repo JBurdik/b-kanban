@@ -52,16 +52,14 @@ export function IntegrationsSettings({ email }: { email?: string }) {
 
   return (
     <div className="card">
-      <h2 className="font-semibold mb-1">Assistant integrations</h2>
+      <h2 className="font-semibold mb-1">{t("integrations.title")}</h2>
       <p className="text-sm text-dark-muted mb-4">
-        Wire your board into external AI assistants. They get tools to read and
-        edit cards, and can see the task you currently have open.
+        {t("integrations.intro")}
       </p>
 
       {!status.node_path && (
         <p className="text-xs text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 rounded-lg px-3 py-2 mb-4">
-          Node.js not found. Install Node (e.g. <code>brew install node</code>),
-          then reopen this page.
+          {t("integrations.noNode")}
         </p>
       )}
       {!email && (

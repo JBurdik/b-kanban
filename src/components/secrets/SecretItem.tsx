@@ -96,7 +96,7 @@ export function SecretItem({
       {/* Value */}
       <td className="px-4 py-3">
         {isLocked ? (
-          <span className="text-dark-muted text-sm italic">Locked</span>
+          <span className="text-dark-muted text-sm italic">{t("secrets.locked")}</span>
         ) : (
           <div className="flex items-center gap-2">
             <code
@@ -173,7 +173,7 @@ export function SecretItem({
               <span className="text-dark-muted">{group.name}</span>
             </span>
           ) : (
-            <span className="text-sm text-dark-muted/50">Ungrouped</span>
+            <span className="text-sm text-dark-muted/50">{t("secrets.ungrouped")}</span>
           )}
         </td>
       )}

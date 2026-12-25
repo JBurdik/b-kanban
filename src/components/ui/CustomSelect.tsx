@@ -136,7 +136,7 @@ export function CustomSelect<T extends string>({
           )}
         >
           {options.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-dark-muted">No options</div>
+            <div className="px-3 py-2 text-sm text-dark-muted">{t("common.noOptions")}</div>
           ) : (
             options.map((option) => {
               const isSelected = option.value === value;

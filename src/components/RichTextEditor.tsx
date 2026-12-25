@@ -343,7 +343,7 @@ export function RichTextEditor({
               <svg className="w-4 h-4 text-dark-muted" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 15V9h2l2 2.5L13 9h2v6h-2v-2.5l-2 2.5-2-2.5V15H7z"/>
               </svg>
-              <span className="text-sm text-dark-muted">Markdown Mode</span>
+              <span className="text-sm text-dark-muted">{t("editor.markdownMode")}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -366,7 +366,7 @@ export function RichTextEditor({
             {/* Markdown editor */}
             <div className="flex-1 min-w-0">
               <div className="px-3 py-1.5 bg-dark-bg/50 border-b border-dark-border">
-                <span className="text-xs text-dark-muted uppercase font-medium">Edit</span>
+                <span className="text-xs text-dark-muted uppercase font-medium">{t("common.edit")}</span>
               </div>
               <textarea
                 value={markdownContent}
@@ -381,7 +381,7 @@ export function RichTextEditor({
             {/* Preview */}
             <div className="flex-1 min-w-0">
               <div className="px-3 py-1.5 bg-dark-bg/50 border-b border-dark-border">
-                <span className="text-xs text-dark-muted uppercase font-medium">Preview</span>
+                <span className="text-xs text-dark-muted uppercase font-medium">{t("common.preview")}</span>
               </div>
               <div
                 className="h-64 p-3 overflow-y-auto prose prose-invert prose-sm max-w-none"

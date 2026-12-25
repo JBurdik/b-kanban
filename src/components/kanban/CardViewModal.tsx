@@ -231,7 +231,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                       d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                     />
                   </svg>
-                  <span className="text-dark-muted">Unassigned</span>
+                  <span className="text-dark-muted">{t("common.unassigned")}</span>
                 </>
               )}
             </div>
@@ -295,7 +295,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                   d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
                 />
               </svg>
-              <span className="text-sm font-medium text-dark-muted uppercase tracking-wide">Attachments</span>
+              <span className="text-sm font-medium text-dark-muted uppercase tracking-wide">{t("card.attachments")}</span>
             </div>
             <AttachmentList cardId={card._id} readOnly={!canEdit} />
           </div>

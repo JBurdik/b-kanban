@@ -134,7 +134,7 @@ export function NotificationPanel({ onClose }: Props) {
               onClick={handleViewAll}
               className="text-xs text-dark-muted hover:text-dark-text transition-colors"
             >
-              View all
+              {t("common.viewAll")}
             </button>
             <button
               onClick={handleClose}

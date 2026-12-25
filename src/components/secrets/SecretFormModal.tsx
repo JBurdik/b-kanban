@@ -285,7 +285,7 @@ export function SecretFormModal({
 
           {/* Visibility */}
           <div className="flex flex-col gap-1">
-            <label className="text-sm font-medium text-dark-text">Visibility</label>
+            <label className="text-sm font-medium text-dark-text">{t("secrets.visibility")}</label>
             <div className="flex gap-2">
               <button
                 type="button"

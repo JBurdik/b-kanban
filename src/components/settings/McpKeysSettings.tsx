@@ -85,10 +85,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
     <div className="card">
       <h2 className="font-semibold mb-1">Remote MCP (Claude Code)</h2>
       <p className="text-sm text-dark-muted mb-4">
-        Connect Claude Code to your board over HTTP. Create a key, then run the
-        command below in any terminal. The key authenticates as you — keep it
-        secret. Tools: read/list/create/update tasks, change status, comments,
-        labels, search.
+        {t("mcp.intro")}
       </p>
 
       {error && (
@@ -101,7 +98,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
       {newKey && (
         <div className="mb-4 rounded-lg border border-accent/40 bg-accent/10 px-3 py-3">
           <p className="text-xs font-medium text-dark-text mb-1">
-            New key — copy it now, it won't be shown again:
+            {t("mcp.newKey")}
           </p>
           <div className="flex items-center gap-2 mb-3">
             <code className="flex-1 text-xs bg-dark-bg border border-dark-border rounded px-2 py-1.5 break-all">
@@ -158,10 +155,10 @@ export function McpKeysSettings({ email }: { email?: string }) {
       {/* Existing keys */}
       <div className="space-y-2">
         {keys === undefined && (
-          <p className="text-xs text-dark-muted">Loading…</p>
+          <p className="text-xs text-dark-muted">{t("common.loading")}</p>
         )}
         {keys && keys.length === 0 && (
-          <p className="text-xs text-dark-muted">No keys yet.</p>
+          <p className="text-xs text-dark-muted">{t("mcp.none")}</p>
         )}
         {keys?.map((k) => (
           <div
@@ -173,8 +170,8 @@ export function McpKeysSettings({ email }: { email?: string }) {
               <span className="text-xs text-dark-muted ml-2">{k.prefix}…</span>
               <span className="text-[11px] text-dark-muted block">
                 {k.lastUsedAt
-                  ? `last used ${new Date(k.lastUsedAt).toLocaleDateString(lang)}`
-                  : "never used"}
+                  ? t("mcp.lastUsed", { date: new Date(k.lastUsedAt).toLocaleDateString(lang) })
+                  : t("mcp.neverUsed")}
               </span>
             </div>
             <button
@@ -188,8 +185,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
       </div>
 
       <p className="text-[11px] text-dark-muted mt-3">
-        Endpoint: <code>{MCP_URL}</code> · After adding, run <code>/mcp</code> in
-        Claude Code to confirm the tools loaded.
+        Endpoint: <code>{MCP_URL}</code> {t("mcp.verify")}
       </p>
 
       {/* Copyable /bprod skill */}
@@ -204,9 +200,9 @@ export function McpKeysSettings({ email }: { email?: string }) {
           </button>
         </div>
         <p className="text-xs text-dark-muted mb-2">
-          Optional slash command for Claude Code. Save to{" "}
-          <code>~/.claude/skills/bprod/SKILL.md</code>, then run{" "}
-          <code>/bprod</code> — e.g. "<code>/bprod move PROJ-12 to Done</code>",
+          {t("mcp.skillSave")}{" "}
+          <code>~/.claude/skills/bprod/SKILL.md</code>, {t("mcp.thenRun")}{" "}
+          <code>/bprod</code> — {t("common.eg")} "<code>/bprod move PROJ-12 to Done</code>",
           "<code>/bprod show my tasks</code>", "
           <code>/bprod comment on STAT-7</code>".
         </p>

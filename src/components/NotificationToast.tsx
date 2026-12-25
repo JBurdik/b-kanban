@@ -114,7 +114,7 @@ export function NotificationToast({ userEmail: _userEmail }: Props) {
                   onClick={() => dismissToast(toast.id)}
                   className="text-xs text-accent hover:text-accent/80 mt-1 inline-block"
                 >
-                  View card
+                  {t("notifications.viewCard")}
                 </Link>
               )}
             </div>

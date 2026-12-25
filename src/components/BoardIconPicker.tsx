@@ -162,7 +162,7 @@ export function BoardIconPicker({
           size="lg"
         />
         <div className="flex-1">
-          <p className="text-sm text-dark-text font-medium">Board Icon</p>
+          <p className="text-sm text-dark-text font-medium">{t("icon.title")}</p>
           <p className="text-xs text-dark-muted">
             {t(hasIcon ? "icon.change" : "icon.add")}
           </p>
@@ -240,7 +240,7 @@ export function BoardIconPicker({
 
       {/* Emoji grid */}
       <div className="p-3">
-        <p className="text-xs text-dark-muted mb-2 font-medium">Or pick an emoji</p>
+        <p className="text-xs text-dark-muted mb-2 font-medium">{t("icon.emoji")}</p>
         <div className="grid grid-cols-8 gap-1">
           {EMOJI_OPTIONS.map((emoji) => (
             <button

@@ -133,7 +133,7 @@ export function StatusSelect({
         )}
       >
           {columns.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-dark-muted">No columns</div>
+            <div className="px-3 py-2 text-sm text-dark-muted">{t("status.noColumns")}</div>
           ) : (
             columns.map((column) => {
               const isSelected = column._id === value;

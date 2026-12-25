@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 import { exportToSvg } from "@excalidraw/excalidraw";
 import type { BinaryFileData, BinaryFiles } from "@excalidraw/excalidraw/types";
@@ -18,6 +19,7 @@ async function urlToDataUrl(url: string): Promise<string> {
 
 /** Static, non-interactive render of a canvas scene, for the card drawer. */
 export function CanvasPreview({ canvas }: { canvas: CanvasData }) {
+  const { t } = useT();
   const { resolvedMode } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "empty" | "ready" | "error">("loading");
@@ -78,8 +80,8 @@ export function CanvasPreview({ canvas }: { canvas: CanvasData }) {
     <div className="relative w-full h-40 rounded border border-dark-border bg-dark-bg overflow-hidden flex items-center justify-center">
       <div ref={containerRef} className="w-full h-full flex items-center justify-center" />
       {status === "loading" && <p className="absolute text-xs text-dark-muted">Loading preview…</p>}
-      {status === "empty" && <p className="absolute text-xs text-dark-muted">Empty canvas</p>}
-      {status === "error" && <p className="absolute text-xs text-dark-muted">Preview unavailable</p>}
+      {status === "empty" && <p className="absolute text-xs text-dark-muted">{t("canvas.emptyPreview")}</p>}
+      {status === "error" && <p className="absolute text-xs text-dark-muted">{t("canvas.noPreview")}</p>}
     </div>
   );
 }

@@ -265,7 +265,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 h-14 border-b border-dark-border flex-shrink-0">
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-dark-text">Assistant</h2>
+            <h2 className="text-sm font-semibold text-dark-text">{t("assistant.title")}</h2>
             {board && (
               <p className="text-xs text-dark-muted truncate">{board.name}</p>
             )}
@@ -288,7 +288,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
           </div>
         ) : !available ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 px-6 text-center">
-            <p className="text-sm font-medium text-dark-text">Desktop app only</p>
+            <p className="text-sm font-medium text-dark-text">{t("assistant.desktopTitle")}</p>
             <p className="text-xs text-dark-muted">
               {t("assistant.desktopOnly")}
             </p>
@@ -536,7 +536,7 @@ function ConnectState({
   const { t } = useT();
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-sm font-medium text-dark-text">Connect your ChatGPT account</p>
+      <p className="text-sm font-medium text-dark-text">{t("assistant.connectTitle")}</p>
       <p className="text-xs text-dark-muted">
         {t("assistant.connectHint")}
       </p>

@@ -139,7 +139,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
       {/* Invite Form */}
       {canManageMembers && (
         <div className="mt-4 pt-4 border-t border-dark-border">
-          <h3 className="text-sm font-medium mb-3">Invite Member</h3>
+          <h3 className="text-sm font-medium mb-3">{t("members.inviteTitle")}</h3>
           <form onSubmit={handleInvite} className="space-y-3">
             <Input
               type="email"

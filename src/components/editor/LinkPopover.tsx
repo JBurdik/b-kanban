@@ -83,7 +83,7 @@ export function LinkPopoverContent({ editor, onClose }: Props) {
       {!hasSelection && (
         <div>
           <label className="block text-xs text-dark-muted mb-1">
-            Label <span className="text-dark-muted/60">(optional)</span>
+            {t("ui.label")} <span className="text-dark-muted/60">{t("ui.optional_paren")}</span>
           </label>
           <input
             type="text"
@@ -98,7 +98,7 @@ export function LinkPopoverContent({ editor, onClose }: Props) {
       {/* Selected text preview */}
       {hasSelection && (
         <div className="text-xs text-dark-muted">
-          Link text: <span className="text-dark-text">"{selectedText}"</span>
+          {t("ui.link_text")} <span className="text-dark-text">"{selectedText}"</span>
         </div>
       )}
 

@@ -174,7 +174,7 @@ export function TableView({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-sm text-dark-muted">Unassigned</span>
+                      <span className="text-sm text-dark-muted">{t("ui.unassigned")}</span>
                     )}
                   </td>
                   <td className="px-4 py-3">
@@ -195,9 +195,9 @@ export function TableView({
 
       {/* Summary footer */}
       <div className="mt-4 flex items-center justify-between text-sm text-dark-muted">
-        <span>{sortedCards.length} tasks</span>
+        <span>{t("common.tasks", { count: sortedCards.length })}</span>
         <span>
-          Total effort:{" "}
+          {t("ui.total_effort")}{" "}
           {sortedCards.reduce((acc, card) => acc + (card.effort || 0), 0)}h
         </span>
       </div>

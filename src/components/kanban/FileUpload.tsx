@@ -107,7 +107,7 @@ export function FileUpload({ cardId }: Props) {
       {isUploading ? (
         <div className="flex items-center justify-center gap-2 text-dark-muted">
           <div className="animate-spin w-4 h-4 border-2 border-accent border-t-transparent rounded-full" />
-          <span className="text-sm">Uploading...</span>
+          <span className="text-sm">{t("ui.uploading")}</span>
         </div>
       ) : (
         <div className="text-dark-muted">

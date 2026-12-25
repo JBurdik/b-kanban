@@ -229,7 +229,7 @@ export function BulkActionBar({
                 </button>
               ))}
               {(!labels || labels.length === 0) && (
-                <div className="px-3 py-2 text-sm text-dark-muted">No labels</div>
+                <div className="px-3 py-2 text-sm text-dark-muted">{t("ui.no_labels")}</div>
               )}
             </div>
           )}
@@ -264,7 +264,7 @@ export function BulkActionBar({
                 </button>
               ))}
               {(!board?.columns || board.columns.length === 0) && (
-                <div className="px-3 py-2 text-sm text-dark-muted">No columns</div>
+                <div className="px-3 py-2 text-sm text-dark-muted">{t("ui.no_columns")}</div>
               )}
             </div>
           )}
@@ -301,7 +301,7 @@ export function BulkActionBar({
                   onClick={() => handleAssignee(member.userId)}
                   className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors"
                 >
-                  {member.user?.name || member.user?.email || "Unknown"}
+                  {member.user?.name || member.user?.email || t("ui.unknown")}
                 </button>
               ))}
             </div>

@@ -246,7 +246,7 @@ function ProfilePage() {
             </div>
           </div>
           <div className="flex-1">
-            <h2 className="font-heading font-semibold text-lg mb-4">Account Information</h2>
+            <h2 className="font-heading font-semibold text-lg mb-4">{t("ui.account_information")}</h2>
 
             {/* Name */}
             <div className="mb-4">

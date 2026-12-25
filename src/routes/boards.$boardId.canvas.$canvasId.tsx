@@ -69,7 +69,7 @@ function CanvasEditorPage() {
             params={{ boardId }}
             className="text-sm text-muted-foreground hover:text-foreground shrink-0"
           >
-            ← Canvases
+            {t("ui.canvases")}
           </Link>
           <h1 className="text-sm font-medium truncate">{canvas.name}</h1>
           {linkedCards && linkedCards.length > 0 && (

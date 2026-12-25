@@ -4,7 +4,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
 import { SlashCommands } from "../editor/SlashCommands";
 import { createMentionExtension } from "../editor/MentionExtension";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
 
@@ -45,9 +45,7 @@ export function CommentEditor({
         horizontalRule: false,
       }),
       Placeholder.configure({
-        placeholder:
-          placeholder ||
-          "Write a comment... (use '/' for formatting, '@' for mentions)",
+        placeholder: () => placeholderRef.current,
       }),
       SlashCommands,
     ];
@@ -56,6 +54,9 @@ export function CommentEditor({
     }
     return exts;
   }, [placeholder, mentionExtension]);
+
+  const placeholderRef = useRef("");
+  placeholderRef.current = placeholder || t("ui.write_a_comment_use_for_formatting_for_m");
 
   const editor = useEditor({
     extensions,
@@ -160,7 +161,7 @@ export function CommentEditor({
         </ToolbarButton>
 
         <span className="ml-auto text-xs text-dark-muted">
-          Cmd+Enter to post
+          {t("ui.cmd_enter_to_post")}
         </span>
       </div>
 

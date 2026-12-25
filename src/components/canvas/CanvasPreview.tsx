@@ -79,7 +79,7 @@ export function CanvasPreview({ canvas }: { canvas: CanvasData }) {
   return (
     <div className="relative w-full h-40 rounded border border-dark-border bg-dark-bg overflow-hidden flex items-center justify-center">
       <div ref={containerRef} className="w-full h-full flex items-center justify-center" />
-      {status === "loading" && <p className="absolute text-xs text-dark-muted">Loading preview…</p>}
+      {status === "loading" && <p className="absolute text-xs text-dark-muted">{t("ui.loading_preview")}</p>}
       {status === "empty" && <p className="absolute text-xs text-dark-muted">{t("canvas.emptyPreview")}</p>}
       {status === "error" && <p className="absolute text-xs text-dark-muted">{t("canvas.noPreview")}</p>}
     </div>

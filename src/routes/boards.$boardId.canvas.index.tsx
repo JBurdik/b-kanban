@@ -65,9 +65,9 @@ function CanvasListPage() {
             params={{ boardId }}
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            ← Back to board
+            {t("ui.back_to_board")}
           </Link>
-          <h1 className="text-2xl font-semibold">Canvases</h1>
+          <h1 className="text-2xl font-semibold">{t("ui.canvases")}</h1>
         </div>
 
         {!isCreating && (
@@ -109,7 +109,7 @@ function CanvasListPage() {
       )}
 
       {canvases === undefined ? (
-        <div className="text-sm text-muted-foreground">Loading…</div>
+        <div className="text-sm text-muted-foreground">{t("ui.loading")}</div>
       ) : canvases.length === 0 ? (
         <div className="text-sm text-muted-foreground py-12 text-center">
           {t("canvas.empty")}

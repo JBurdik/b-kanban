@@ -68,7 +68,7 @@ export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) 
       {/* Time inputs */}
       <div className="flex gap-3">
         <div className="flex-1">
-          <label className="block text-xs text-dark-muted mb-1">Hours</label>
+          <label className="block text-xs text-dark-muted mb-1">{t("ui.hours")}</label>
           <input
             type="number"
             min="0"
@@ -80,7 +80,7 @@ export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) 
           />
         </div>
         <div className="flex-1">
-          <label className="block text-xs text-dark-muted mb-1">Minutes</label>
+          <label className="block text-xs text-dark-muted mb-1">{t("ui.minutes")}</label>
           <input
             type="number"
             min="0"

@@ -80,7 +80,7 @@ export function LinkedCanvases({ cardId, boardId, canEdit }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-xs text-dark-muted">No linked canvases</p>
+        <p className="text-xs text-dark-muted">{t("ui.no_linked_canvases")}</p>
       )}
 
       {canEdit && (
@@ -134,7 +134,7 @@ export function LinkedCanvases({ cardId, boardId, canEdit }: Props) {
                   ))}
                 </div>
               ) : searchQuery.length > 0 ? (
-                <p className="text-xs text-dark-muted px-2">No canvases found</p>
+                <p className="text-xs text-dark-muted px-2">{t("ui.no_canvases_found")}</p>
               ) : null}
             </div>
           ) : (

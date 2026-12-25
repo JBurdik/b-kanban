@@ -583,7 +583,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: group?.color || "#6b7280" }}
                         />
-                        <span className="font-medium text-dark-text">{groupName === "Ungrouped" ? t("secrets.ungrouped") : groupName}</span>
+                        <span className="font-medium text-dark-text">{groupName === "Ungrouped" && !group ? t("secrets.ungrouped") : groupName}</span>
                         <span className="text-xs text-dark-muted">
                           {t("secrets.count", { count: groupSecrets.length })}
                         </span>

@@ -347,7 +347,7 @@ export function SpotlightSearch({
           {externalSearchQuery ? (
             <span className="hidden sm:inline text-dark-text truncate max-w-[120px]">{externalSearchQuery}</span>
           ) : (
-            <span className="hidden sm:inline">Search...</span>
+            <span className="hidden sm:inline">{t("ui.search")}</span>
           )}
           {activeFilterCount > 0 && (
             <span className="inline-flex items-center justify-center w-4 h-4 text-[10px] font-medium bg-accent text-white rounded-full">
@@ -402,7 +402,7 @@ export function SpotlightSearch({
         {/* Active filters banner */}
         {activeFilterCount > 0 && !isCommandMode && (
           <div className="px-4 py-2 border-b border-dark-border bg-dark-bg/50 flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-dark-muted">Active:</span>
+            <span className="text-xs text-dark-muted">{t("ui.active")}</span>
             {currentFilter !== "all" && (
               <button
                 onClick={() => onFilterChange?.("all")}
@@ -419,7 +419,7 @@ export function SpotlightSearch({
                 onClick={() => onVersionChange?.(null)}
                 className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-accent/20 text-accent rounded-full hover:bg-accent/30 transition-colors"
               >
-                {versions.find((v) => v._id === selectedVersionId)?.name || "Version"}
+                {versions.find((v) => v._id === selectedVersionId)?.name || t("ui.version")}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -433,7 +433,7 @@ export function SpotlightSearch({
                 }}
                 className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-accent/20 text-accent rounded-full hover:bg-accent/30 transition-colors"
               >
-                Search: {externalSearchQuery}
+                {t("ui.search")} {externalSearchQuery}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -565,7 +565,7 @@ export function SpotlightSearch({
         <div className="px-4 py-2 border-t border-dark-border flex items-center gap-4 text-[11px] text-dark-muted">
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">↑↓</kbd>
-            navigate
+            {t("ui.navigate")}
           </span>
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">↵</kbd>
@@ -573,12 +573,12 @@ export function SpotlightSearch({
           </span>
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">esc</kbd>
-            close
+            {t("ui.close")}
           </span>
           {!isCommandMode && (
             <span className="flex items-center gap-1 ml-auto">
               <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">!</kbd>
-              filters
+              {t("ui.filters")}
             </span>
           )}
         </div>

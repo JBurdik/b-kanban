@@ -103,7 +103,7 @@ export function CardSidebar({
 
       {/* Status */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Status</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.status")}</label>
         {canEdit ? (
           <StatusSelect
             value={columnId}
@@ -117,7 +117,7 @@ export function CardSidebar({
 
       {/* Priority */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Priority</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.priority")}</label>
         {canEdit ? (
           <PrioritySelector value={priority} onChange={onPriorityChange} allowNone />
         ) : priority ? (
@@ -132,13 +132,13 @@ export function CardSidebar({
             {priority}
           </span>
         ) : (
-          <span className="text-sm text-dark-muted">None</span>
+          <span className="text-sm text-dark-muted">{t("ui.none")}</span>
         )}
       </div>
 
       {/* Type */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Type</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.type")}</label>
         {canEdit ? (
           <CardTypeSelector value={type} onChange={onTypeChange} />
         ) : (
@@ -148,20 +148,20 @@ export function CardSidebar({
 
       {/* Version */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Version</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.version")}</label>
         {canEdit ? (
           <VersionSelect value={versionId} onChange={onVersionChange} versions={versions} />
         ) : versionId ? (
-          <span className="text-sm">{versions.find((v) => v._id === versionId)?.name || "Unknown"}</span>
+          <span className="text-sm">{versions.find((v) => v._id === versionId)?.name || t("ui.unknown")}</span>
         ) : (
-          <span className="text-sm text-dark-muted">None</span>
+          <span className="text-sm text-dark-muted">{t("ui.none")}</span>
         )}
       </div>
 
       {/* Labels */}
       {cardId && boardId && (
         <div className="mb-4">
-          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Labels</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.labels")}</label>
           <LabelSelector
             boardId={boardId}
             cardId={cardId}
@@ -177,7 +177,7 @@ export function CardSidebar({
 
       {/* Assignee */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Assignee</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.assignee")}</label>
         {canEdit ? (
           <AssigneeSelect
             value={assigneeId}
@@ -197,7 +197,7 @@ export function CardSidebar({
                 <span className="text-sm">{currentAssignee.name}</span>
               </>
             ) : (
-              <span className="text-sm text-dark-muted">Unassigned</span>
+              <span className="text-sm text-dark-muted">{t("ui.unassigned")}</span>
             )}
           </div>
         )}
@@ -205,7 +205,7 @@ export function CardSidebar({
 
       {/* Reporter */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Reporter</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.reporter")}</label>
         <div className="flex items-center gap-2">
           {reporter ? (
             <>
@@ -218,7 +218,7 @@ export function CardSidebar({
               <span className="text-sm">{reporter.name}</span>
             </>
           ) : (
-            <span className="text-sm text-dark-muted">Unknown</span>
+            <span className="text-sm text-dark-muted">{t("ui.unknown")}</span>
           )}
         </div>
       </div>
@@ -226,7 +226,7 @@ export function CardSidebar({
       {/* Due Date */}
       {dueDate && (
         <div className="mb-4">
-          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Due Date</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.due_date")}</label>
           <div className="flex items-center gap-2 text-sm">
             <svg
               className="w-4 h-4 text-dark-muted"
@@ -266,7 +266,7 @@ export function CardSidebar({
               className="input w-20 text-sm"
               placeholder="0"
             />
-            <span className="text-sm text-dark-muted">hours</span>
+            <span className="text-sm text-dark-muted">{t("ui.hours")}</span>
           </div>
         ) : (
           <div className="flex items-center gap-2 text-sm">

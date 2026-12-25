@@ -141,10 +141,10 @@ export function BulkImportModal({
             {/* Summary and actions */}
             <div className="flex items-center justify-between">
               <div className="text-sm text-dark-muted">
-                Found <span className="text-dark-text font-medium">{parsedEnvVars.length}</span> secrets
+                {t("import.found", { count: parsedEnvVars.length })}
                 {duplicateCount > 0 && (
                   <span className="text-amber-400 ml-1">
-                    ({duplicateCount} already exist)
+                    ({duplicateCount} {t("ui.already_exist")}
                   </span>
                 )}
               </div>
@@ -199,7 +199,7 @@ export function BulkImportModal({
                         </span>
                         {isDuplicate && (
                           <span className="text-[10px] px-1.5 py-0.5 bg-amber-500/20 text-amber-400 rounded">
-                            exists
+                            {t("ui.exists")}
                           </span>
                         )}
                       </div>
@@ -216,7 +216,7 @@ export function BulkImportModal({
 
             {/* Default visibility */}
             <div className="flex items-center gap-4">
-              <span className="text-sm text-dark-muted">Default visibility:</span>
+              <span className="text-sm text-dark-muted">{t("ui.default_visibility")}</span>
               <div className="flex gap-2">
                 <button
                   type="button"
@@ -270,7 +270,7 @@ export function BulkImportModal({
             {/* Group selector */}
             {groups.length > 0 && (
               <div className="flex items-center gap-4">
-                <span className="text-sm text-dark-muted">Import to group:</span>
+                <span className="text-sm text-dark-muted">{t("ui.import_to_group")}</span>
                 <select
                   value={selectedGroupId || ""}
                   onChange={(e) => setSelectedGroupId(e.target.value || null)}
@@ -298,7 +298,7 @@ export function BulkImportModal({
                 d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
               />
             </svg>
-            No valid KEY=value pairs found. Keys must be UPPERCASE_WITH_UNDERSCORES.
+            {t("ui.no_valid_key_value_pairs_found_keys_must")}
           </p>
         )}
       </div>

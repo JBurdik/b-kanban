@@ -119,7 +119,7 @@ export function BoardBadgeEditor({
         />
         {/* Preview */}
         <div className="mt-2 flex items-center gap-2">
-          <span className="text-xs text-dark-muted">Preview:</span>
+          <span className="text-xs text-dark-muted">{t("ui.preview")}</span>
           <BoardBadge text={text.trim() || t("badge.default")} color={color} />
         </div>
       </div>

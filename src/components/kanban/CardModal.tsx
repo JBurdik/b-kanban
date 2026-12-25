@@ -117,7 +117,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Status (column) selector */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Status</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.status")}</label>
           <select
             value={values.columnId}
             onChange={(e) => setField("columnId", e.target.value as Id<"columns">)}
@@ -133,13 +133,13 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Priority selector */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Priority</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.priority")}</label>
           <PrioritySelector value={values.priority} onChange={(p) => setField("priority", p)} />
         </div>
 
         {/* Labels */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Labels</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.labels")}</label>
           <LabelSelector
             boardId={boardId}
             cardId={card._id}
@@ -154,7 +154,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Assignee selector */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Assignee</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.assignee")}</label>
           <select
             value={values.assigneeId || ""}
             onChange={(e) => setField("assigneeId", e.target.value ? (e.target.value as Id<"users">) : undefined)}
@@ -174,7 +174,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Time effort */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Time Effort (hours)</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.time_effort_hours")}</label>
           <input
             type="number"
             min="0"
@@ -188,7 +188,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Description with rich text editor */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Description</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.description")}</label>
           <RichTextEditor
             content={values.content}
             onChange={(c) => setField("content", c)}
@@ -199,7 +199,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
         {/* Attachments */}
         <div>
-          <label className="block text-sm text-dark-muted mb-2">Attachments</label>
+          <label className="block text-sm text-dark-muted mb-2">{t("ui.attachments")}</label>
           <AttachmentList cardId={card._id} />
         </div>
       </div>
@@ -209,7 +209,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
           {t("card.archive")}
         </Button>
         <div className="flex items-center gap-2">
-          {isSaving && <span className="text-dark-muted text-sm">Saving...</span>}
+          {isSaving && <span className="text-dark-muted text-sm">{t("ui.saving")}</span>}
           <Button variant="secondary" onClick={onClose}>
             {t("common.close")}
           </Button>

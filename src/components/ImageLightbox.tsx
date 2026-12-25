@@ -254,7 +254,7 @@ function Lightbox({ images, index, setIndex, onClose }: LightboxProps) {
       {/* Image */}
       <img
         src={current.src}
-        alt={current.alt || "Image"}
+        alt={current.alt || t("ui.image")}
         draggable={false}
         onClick={(e) => e.stopPropagation()}
         onDoubleClick={(e) => {

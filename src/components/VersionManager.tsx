@@ -164,7 +164,7 @@ export function VersionManager({ boardId, onClose }: Props) {
               </div>
             ))}
             {versions?.length === 0 && (
-              <p className="text-sm text-dark-muted text-center py-4">No versions yet. Create one above.</p>
+              <p className="text-sm text-dark-muted text-center py-4">{t("ui.no_versions_yet_create_one_above")}</p>
             )}
           </div>
         </div>

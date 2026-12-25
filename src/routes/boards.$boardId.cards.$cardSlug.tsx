@@ -44,7 +44,7 @@ function CardDetailRoute() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
           {t("board.backToBoards")}
         </Link>
@@ -55,7 +55,7 @@ function CardDetailRoute() {
   if (!card) {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
-        <p className="text-dark-muted mb-4">Card not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.card_not_found")}</p>
         <Link
           to="/boards/$boardId"
           params={{ boardId }}

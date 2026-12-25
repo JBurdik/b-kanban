@@ -144,8 +144,7 @@ export function RichTextEditor({
         heading: { levels: [1, 2, 3] },
       }),
       Placeholder.configure({
-        placeholder:
-          placeholder || "Type '/' for commands, '@' for mentions...",
+        placeholder: () => placeholderRef.current,
       }),
       TaskList,
       TaskItem.configure({
@@ -215,6 +214,9 @@ export function RichTextEditor({
     setIsMarkdownMode(false);
     onBlur?.();
   }, [markdownContent, onChange, onBlur]);
+
+  const placeholderRef = useRef("");
+  placeholderRef.current = placeholder || t("ui.type_for_commands_for_mentions");
 
   const editor = useEditor({
     extensions,

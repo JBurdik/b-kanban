@@ -64,7 +64,7 @@ export function AttachmentList({ cardId, readOnly = false }: Props) {
       )}
 
       {attachments.length === 0 && readOnly && (
-        <p className="text-dark-muted text-sm italic">No attachments</p>
+        <p className="text-dark-muted text-sm italic">{t("ui.no_attachments")}</p>
       )}
 
       {/* Image previews */}

@@ -96,7 +96,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
           {/* Breakdown by board */}
           {summary.byBoard.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-dark-muted">By Project</h4>
+              <h4 className="text-sm font-medium text-dark-muted">{t("ui.by_project")}</h4>
               <div className="space-y-2">
                 {summary.byBoard.map((item) => {
                   const percentage = summary.totalMs > 0

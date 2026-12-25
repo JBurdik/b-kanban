@@ -98,7 +98,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-xs text-dark-muted">No linked documents</p>
+        <p className="text-xs text-dark-muted">{t("ui.no_linked_documents")}</p>
       )}
 
       {/* Link document button/search */}
@@ -161,7 +161,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
                   ))}
                 </div>
               ) : searchQuery.length > 0 ? (
-                <p className="text-xs text-dark-muted px-2">No documents found</p>
+                <p className="text-xs text-dark-muted px-2">{t("ui.no_documents_found")}</p>
               ) : null}
             </div>
           ) : (

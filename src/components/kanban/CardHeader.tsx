@@ -54,7 +54,7 @@ export function CardHeader({
       </div>
       <div className="flex items-center gap-3">
         {isSaving && (
-          <span className="text-dark-muted text-sm">Saving...</span>
+          <span className="text-dark-muted text-sm">{t("ui.saving")}</span>
         )}
         <PriorityBadge priority={priority} />
         {canEdit && onToggleEdit && !isEditing && (

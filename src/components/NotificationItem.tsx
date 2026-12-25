@@ -163,7 +163,11 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <NotificationMessage message={notificationText(notification, t)} />
+        {notification.type === "card_updated" ? (
+          <NotificationMessage message={notificationText(notification, t)} />
+        ) : (
+          <p className="text-sm leading-snug text-dark-text">{notificationText(notification, t)}</p>
+        )}
 
         <div className="flex items-center gap-2 mt-1">
           {notification.card && (

@@ -84,7 +84,7 @@ function WebhooksPage() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
           {t("board.backToBoards")}
         </Link>
@@ -175,12 +175,12 @@ function WebhooksPage() {
 
   const getStatusBadge = (status?: number) => {
     if (status === undefined || status === null) {
-      return <span className="text-xs px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400">Never</span>;
+      return <span className="text-xs px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400">{t("ui.never")}</span>;
     }
     if (status >= 200 && status < 300) {
       return <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">{status}</span>;
     }
-    return <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">{status || "Error"}</span>;
+    return <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">{status || t("ui.error")}</span>;
   };
 
   return (
@@ -200,7 +200,7 @@ function WebhooksPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-semibold">{board.name}</h1>
             <span className="text-dark-muted">/</span>
-            <span className="text-lg text-dark-muted">Webhooks</span>
+            <span className="text-lg text-dark-muted">{t("ui.webhooks")}</span>
           </div>
         </div>
 
@@ -221,7 +221,7 @@ function WebhooksPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-semibold">Webhooks</h2>
+              <h2 className="text-xl font-semibold">{t("ui.webhooks")}</h2>
               <p className="text-sm text-dark-muted mt-1">
                 {t("webhooks.hint")}
               </p>
@@ -249,7 +249,7 @@ function WebhooksPage() {
               <div className="space-y-4">
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-1">Name</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-1">{t("ui.name")}</label>
                   <input
                     type="text"
                     value={formData.name}
@@ -273,7 +273,7 @@ function WebhooksPage() {
 
                 {/* Type */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-1">Type</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-1">{t("ui.type")}</label>
                   <div className="flex gap-2">
                     {(["generic", "slack", "discord"] as const).map((t) => (
                       <button
@@ -293,7 +293,7 @@ function WebhooksPage() {
 
                 {/* Events */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-2">Events</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-2">{t("ui.events")}</label>
                   <div className="flex flex-wrap gap-2">
                     {AVAILABLE_EVENTS.map((event) => (
                       <button
@@ -315,7 +315,7 @@ function WebhooksPage() {
                 {formData.type === "generic" && (
                   <div>
                     <label className="block text-sm font-medium text-dark-muted mb-1">
-                      Secret {editingId && <span className="text-dark-muted/50">(leave empty to keep current)</span>}
+                      {t("ui.secret")} {editingId && <span className="text-dark-muted/50">{t("ui.leave_empty_to_keep_current")}</span>}
                     </label>
                     <input
                       type="password"
@@ -357,7 +357,7 @@ function WebhooksPage() {
               <svg className="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
-              <p className="text-lg font-medium mb-1">No webhooks configured</p>
+              <p className="text-lg font-medium mb-1">{t("ui.no_webhooks_configured")}</p>
               <p className="text-sm">{t("webhooks.emptyHint")}</p>
             </div>
           ) : (
@@ -375,7 +375,7 @@ function WebhooksPage() {
                           {webhook.type.charAt(0).toUpperCase() + webhook.type.slice(1)}
                         </span>
                         {!webhook.isActive && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400">Inactive</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400">{t("ui.inactive")}</span>
                         )}
                       </div>
                       <p className="text-sm text-dark-muted truncate mb-2">{webhook.url}</p>

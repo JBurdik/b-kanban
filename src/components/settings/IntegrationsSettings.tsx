@@ -121,7 +121,7 @@ export function IntegrationsSettings({ email }: { email?: string }) {
       </Section>
 
       <p className="text-[11px] text-dark-muted mt-3">
-        Restart Claude/Codex after installing so it picks up the changes.
+        {t("ui.restart_claude_codex_after_installing_so")}
       </p>
     </div>
   );
@@ -169,7 +169,7 @@ function Row({
         <span className="text-sm text-dark-text">{name}</span>
         {installed && (
           <span className="text-[10px] text-green-400 bg-green-500/10 border border-green-500/30 rounded px-1.5 py-0.5">
-            installed
+            {t("ui.installed")}
           </span>
         )}
       </div>

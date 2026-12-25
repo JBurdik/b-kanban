@@ -98,7 +98,7 @@ function HtmlDocsListPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </Link>
-          <h1 className="text-2xl font-bold">HTML Docs</h1>
+          <h1 className="text-2xl font-bold">{t("ui.html_docs")}</h1>
         </div>
         <button
           onClick={() => fileInputRef.current?.click()}
@@ -132,7 +132,7 @@ function HtmlDocsListPage() {
           <svg className="w-16 h-16 mx-auto text-dark-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
-          <h2 className="text-lg font-medium text-dark-muted mb-2">No HTML docs yet</h2>
+          <h2 className="text-lg font-medium text-dark-muted mb-2">{t("ui.no_html_docs_yet")}</h2>
           <p className="text-dark-muted text-sm mb-4">
             {t("htmlDocs.hint")}
           </p>

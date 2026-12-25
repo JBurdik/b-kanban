@@ -51,7 +51,7 @@ export function UserDropdown({ userName, userEmail, userImage, userId }: Props) 
         className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-dark-hover transition-colors"
       >
         <Avatar
-          name={userName ?? "User"}
+          name={userName ?? t("ui.user")}
           id={userId}
           imageUrl={userImage}
           size="sm"

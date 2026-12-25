@@ -83,7 +83,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
 
   return (
     <div className="card">
-      <h2 className="font-semibold mb-1">Remote MCP (Claude Code)</h2>
+      <h2 className="font-semibold mb-1">{t("ui.remote_mcp_claude_code")}</h2>
       <p className="text-sm text-dark-muted mb-4">
         {t("mcp.intro")}
       </p>

@@ -48,7 +48,7 @@ function SecretsPage() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
           {t("board.backToBoards")}
         </Link>
@@ -86,7 +86,7 @@ function SecretsPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-semibold">{board.name}</h1>
             <span className="text-dark-muted">/</span>
-            <span className="text-lg text-dark-muted">Secrets</span>
+            <span className="text-lg text-dark-muted">{t("ui.secrets")}</span>
           </div>
         </div>
 

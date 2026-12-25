@@ -84,7 +84,7 @@ export function SecretItem({
           <span className="font-mono text-sm font-medium text-dark-text">{name}</span>
           {visibility === "hidden" && (
             <span className="text-xs text-dark-muted bg-dark-surface px-1.5 py-0.5 rounded">
-              hidden
+              {t("ui.hidden")}
             </span>
           )}
         </div>

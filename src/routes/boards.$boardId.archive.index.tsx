@@ -48,7 +48,7 @@ function ArchivePage() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
           {t("board.backToBoards")}
         </Link>
@@ -83,7 +83,7 @@ function ArchivePage() {
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-semibold">{board.name}</h1>
             <span className="text-dark-muted">/</span>
-            <span className="text-lg text-dark-muted">Archive</span>
+            <span className="text-lg text-dark-muted">{t("ui.archive")}</span>
           </div>
         </div>
 
@@ -102,7 +102,7 @@ function ArchivePage() {
       <div className="flex-1 overflow-y-auto p-6">
         <div className="max-w-4xl mx-auto">
           <div className="mb-6">
-            <h2 className="text-xl font-semibold text-dark-text mb-2">Archived Cards</h2>
+            <h2 className="text-xl font-semibold text-dark-text mb-2">{t("ui.archived_cards")}</h2>
             <p className="text-dark-muted">
               {t("archive.pageHint")}
             </p>

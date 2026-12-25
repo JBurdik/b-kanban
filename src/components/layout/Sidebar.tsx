@@ -340,7 +340,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
         {!isCollapsed ? (
           <div className="text-xs text-dark-muted">
             <p className="font-medium text-dark-muted/70">bProductive</p>
-            <p>Kanban Board v{APP_VERSION}</p>
+            <p>{t("nav.appVersion")}{APP_VERSION}</p>
           </div>
         ) : (
           <p className="text-[10px] text-dark-muted/50">v{APP_VERSION}</p>

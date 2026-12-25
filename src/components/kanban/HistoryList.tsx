@@ -54,7 +54,7 @@ function describe(e: Event, t: (key: Key, vars?: Vars) => string): React.ReactNo
         f === "dueDate" ? t("history.field.dueDate") : f === "assignee" ? t("history.field.assignee") : f ?? t("history.field.other");
       return (
         <>
-          {t("history.changed")} {label}: {q(e.oldValue) ?? t("history.none")} → {q(e.newValue) ?? t("history.none")}
+          {t("history.changed")} {label} {t("history.from")} {q(e.oldValue) ?? t("history.none")} {t("history.changedTo")} {q(e.newValue) ?? t("history.none")}
         </>
       );
     }
@@ -88,7 +88,7 @@ export function HistoryList({ cardId }: Props) {
             />
             <div className="flex-1 min-w-0">
               <p className="text-dark-muted">
-                <span className="font-medium text-dark-text">{name}</span> {describe(e, t)}
+                <span className="font-medium text-dark-text">{name}{t("history.nameSuffix")}</span> {describe(e, t)}
               </p>
               <p className="text-xs text-dark-muted/70">{formatTimeAgo(e.createdAt, lang)}</p>
             </div>

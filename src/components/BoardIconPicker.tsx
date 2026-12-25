@@ -234,7 +234,7 @@ export function BoardIconPicker({
           )}
         </button>
         <p className="text-xs text-dark-muted mt-1 text-center">
-          Max 2MB, JPG/PNG/GIF
+          {t("ui.max_2mb_jpg_png_gif")}
         </p>
       </div>
 

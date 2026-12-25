@@ -196,7 +196,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                   ))}
                 </select>
               ) : (
-                <span className="text-sm font-medium">{currentColumn?.name || "Unknown"}</span>
+                <span className="text-sm font-medium">{currentColumn?.name || t("ui.unknown")}</span>
               )}
             </div>
 
@@ -247,7 +247,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
                   />
                 </svg>
-                <span className="text-dark-muted">by</span>
+                <span className="text-dark-muted">{t("ui.by")}</span>
                 <Avatar name={card.reporter.name} id={card.reporter.id} size="sm" />
                 <span className="text-dark-text">{card.reporter.name}</span>
               </div>

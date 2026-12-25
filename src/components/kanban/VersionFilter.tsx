@@ -126,7 +126,7 @@ export function VersionFilter({ versions, selectedVersionId, onChange }: Props) 
             {selected.name}
           </>
         ) : (
-          "Version"
+          t("ui.version")
         )}
         {selectedVersionId && (
           <span

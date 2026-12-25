@@ -175,7 +175,7 @@ function BoardsPage() {
           {/* Time Tracker Widget */}
           <div className="card">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold">Time Today</h3>
+              <h3 className="font-semibold">{t("ui.time_today")}</h3>
               <Link to="/time" className="text-xs text-accent hover:text-accent/80">
                 {t("common.viewAll")}
               </Link>
@@ -186,7 +186,7 @@ function BoardsPage() {
           {/* Recent Tasks */}
           {myTasksData.tasks.length > 0 && (
             <div className="card">
-              <h3 className="font-semibold mb-4">My Recent Tasks</h3>
+              <h3 className="font-semibold mb-4">{t("ui.my_recent_tasks")}</h3>
               <div className="space-y-3">
                 {myTasksData.tasks.map((task) => (
                   <Link

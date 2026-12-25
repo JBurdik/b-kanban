@@ -607,7 +607,7 @@ export function CardSlidePanel({
             ) : priority ? (
               <PriorityBadge priority={priority} size="sm" />
             ) : (
-              <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
+              <span className="text-sm text-dark-muted px-2 py-0.5">{t("ui.none")}</span>
             )}
           </FieldBlock>
 
@@ -625,7 +625,7 @@ export function CardSlidePanel({
                 <span className="text-sm text-dark-text">{currentAssignee.name}</span>
               </div>
             ) : (
-              <span className="text-sm text-dark-muted px-2 py-0.5">Unassigned</span>
+              <span className="text-sm text-dark-muted px-2 py-0.5">{t("ui.unassigned")}</span>
             )}
           </FieldBlock>
 
@@ -644,7 +644,7 @@ export function CardSlidePanel({
               ) : card.version ? (
                 <VersionBadge version={card.version} size="sm" />
               ) : (
-                <span className="text-sm text-dark-muted px-2 py-0.5">None</span>
+                <span className="text-sm text-dark-muted px-2 py-0.5">{t("ui.none")}</span>
               )}
             </FieldBlock>
           )}
@@ -686,7 +686,7 @@ export function CardSlidePanel({
                   className="input w-20 text-sm py-1.5"
                   placeholder="0"
                 />
-                <span className="text-sm text-dark-muted">hours</span>
+                <span className="text-sm text-dark-muted">{t("ui.hours")}</span>
               </div>
             ) : (
               <span className="text-sm text-dark-text">{effort ?? 0}h</span>
@@ -710,7 +710,7 @@ export function CardSlidePanel({
               ))}
             </div>
           ) : (
-            <span className="text-sm text-dark-muted">No labels</span>
+            <span className="text-sm text-dark-muted">{t("ui.no_labels")}</span>
           )}
         </div>
           </>

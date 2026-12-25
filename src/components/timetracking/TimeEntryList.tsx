@@ -39,7 +39,7 @@ export function TimeEntryList({
         <h3 className="font-semibold text-dark-text">{title ?? t("time.entriesTitle")}</h3>
         {totalMs > 0 && (
           <span className="text-sm font-mono text-accent">
-            Total: {formatDuration(totalMs)}
+            {t("ui.total")} {formatDuration(totalMs)}
           </span>
         )}
       </div>

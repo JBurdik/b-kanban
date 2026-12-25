@@ -84,7 +84,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
           >
             <div className="max-h-64 overflow-y-auto py-1">
               {(savedFilters ?? []).length === 0 && !isNaming && (
-                <div className="px-3 py-2 text-sm text-dark-muted">No saved views yet</div>
+                <div className="px-3 py-2 text-sm text-dark-muted">{t("ui.no_saved_views_yet")}</div>
               )}
               {(savedFilters ?? []).map((sf) => (
                 <div

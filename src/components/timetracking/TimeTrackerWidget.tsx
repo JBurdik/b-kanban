@@ -87,7 +87,7 @@ export function TimeTrackerWidget() {
       {/* Today's total */}
       {todayData && (
         <div className="flex items-center justify-between text-sm">
-          <span className="text-dark-muted">Today</span>
+          <span className="text-dark-muted">{t("ui.today")}</span>
           <span className="font-mono text-accent">
             {formatDuration(todayData.totalMs)}
           </span>

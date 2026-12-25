@@ -128,7 +128,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
     <div className="space-y-4">
       {/* Comment list */}
       {comments.length === 0 ? (
-        <p className="text-dark-muted text-sm text-center py-4">No comments yet</p>
+        <p className="text-dark-muted text-sm text-center py-4">{t("ui.no_comments_yet")}</p>
       ) : (
         <div className="space-y-4">
           {comments.map((comment) => (
@@ -139,13 +139,13 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Avatar
-                    name={comment.author?.name || "Unknown"}
+                    name={comment.author?.name || t("ui.unknown")}
                     id={comment.author?.id}
                     imageUrl={comment.author?.image}
                     size="sm"
                   />
                   <span className="text-sm font-semibold">
-                    {comment.author?.name || "Unknown"}
+                    {comment.author?.name || t("ui.unknown")}
                   </span>
                   <span className="w-1 h-1 rounded-full bg-dark-muted flex-shrink-0" />
                   <span className="text-xs text-dark-muted">

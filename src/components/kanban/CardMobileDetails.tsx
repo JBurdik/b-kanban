@@ -65,7 +65,7 @@ export function CardMobileDetails({
               {priority}
             </span>
           ) : (
-            <span className="text-xs text-dark-muted px-2 py-0.5">No priority</span>
+            <span className="text-xs text-dark-muted px-2 py-0.5">{t("ui.no_priority")}</span>
           )}
           <span className="text-dark-muted">{currentColumn.name}</span>
           {currentAssignee && (
@@ -105,7 +105,7 @@ export function CardMobileDetails({
         <div className="px-4 pb-4 space-y-4">
           {/* Status */}
           <div>
-            <label className="block text-xs text-dark-muted mb-1">Status</label>
+            <label className="block text-xs text-dark-muted mb-1">{t("ui.status")}</label>
             {canEdit ? (
               <StatusSelect
                 value={columnId}
@@ -136,7 +136,7 @@ export function CardMobileDetails({
                 {priority}
               </span>
             ) : (
-              <span className="text-sm text-dark-muted">None</span>
+              <span className="text-sm text-dark-muted">{t("ui.none")}</span>
             )}
           </div>
 
@@ -164,7 +164,7 @@ export function CardMobileDetails({
                     <span className="text-sm">{currentAssignee.name}</span>
                   </>
                 ) : (
-                  <span className="text-sm text-dark-muted">Unassigned</span>
+                  <span className="text-sm text-dark-muted">{t("ui.unassigned")}</span>
                 )}
               </div>
             )}
@@ -187,7 +187,7 @@ export function CardMobileDetails({
                   <span className="text-sm">{reporter.name}</span>
                 </>
               ) : (
-                <span className="text-sm text-dark-muted">Unknown</span>
+                <span className="text-sm text-dark-muted">{t("ui.unknown")}</span>
               )}
             </div>
           </div>
@@ -212,7 +212,7 @@ export function CardMobileDetails({
                   className="input w-20 text-sm"
                   placeholder="0"
                 />
-                <span className="text-sm text-dark-muted">hours</span>
+                <span className="text-sm text-dark-muted">{t("ui.hours")}</span>
               </div>
             ) : (
               <div className="flex items-center gap-2 text-sm">

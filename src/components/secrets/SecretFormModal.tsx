@@ -222,7 +222,7 @@ export function SecretFormModal({
 
                   {pasteInput && parsedEnvVars.length === 0 && (
                     <p className="text-xs text-amber-400">
-                      No valid KEY=value pairs found. Make sure keys are UPPERCASE_WITH_UNDERSCORES.
+                      {t("ui.no_valid_key_value_pairs_found_make_sure")}
                     </p>
                   )}
                 </div>
@@ -344,7 +344,7 @@ export function SecretFormModal({
           {/* Group selector */}
           {groups.length > 0 && (
             <div className="flex flex-col gap-1">
-              <label className="text-sm font-medium text-dark-text">Group (optional)</label>
+              <label className="text-sm font-medium text-dark-text">{t("ui.group_optional")}</label>
               <select
                 value={groupId || ""}
                 onChange={(e) => setGroupId(e.target.value || null)}

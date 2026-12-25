@@ -34,7 +34,7 @@ function LoginPage() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-3.5rem)] px-4">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-6">Sign in</h1>
+        <h1 className="text-2xl font-bold text-center mb-6">{t("ui.sign_in")}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (

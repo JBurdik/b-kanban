@@ -104,7 +104,7 @@ export function TaskSelector({
               />
             </svg>
             {!compact && (
-              <span className="text-sm text-dark-muted">Link to task (optional)</span>
+              <span className="text-sm text-dark-muted">{t("ui.link_to_task_optional")}</span>
             )}
           </>
         )}
@@ -167,7 +167,7 @@ export function TaskSelector({
                   d="M6 18L18 6M6 6l12 12"
                 />
               </svg>
-              <span className="text-sm">No task (standalone)</span>
+              <span className="text-sm">{t("ui.no_task_standalone")}</span>
             </button>
 
             {/* Tasks grouped by board */}

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -18,6 +19,7 @@ interface GroupedReaction {
 }
 
 export function CommentReactions({ commentId, currentUserId }: Props) {
+  const { t } = useT();
   const [pickerOpen, setPickerOpen] = useState(false);
   const pickerRef = useRef<HTMLDivElement>(null);
 
@@ -98,7 +100,7 @@ export function CommentReactions({ commentId, currentUserId }: Props) {
           <button
             onClick={() => setPickerOpen(!pickerOpen)}
             className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-dark-border bg-dark-surface text-dark-muted hover:bg-dark-hover text-xs transition-colors"
-            title="Add reaction"
+            title={t("comments.react")}
           >
             +
           </button>

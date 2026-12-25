@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useQuery, useMutation } from "convex/react";
 import { useState } from "react";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/boards/")({
 });
 
 function BoardsPage() {
+  const { t, lang } = useT();
   const { isLoading: userLoading, session } = useConvexUser();
   const [showCreate, setShowCreate] = useState(false);
   const [newBoardName, setNewBoardName] = useState("");
@@ -74,9 +76,9 @@ function BoardsPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-bold">{t("boards.dashboard")}</h1>
         <button onClick={() => setShowCreate(true)} className="btn-primary">
-          + New Board
+          {t("boards.new")}
         </button>
       </div>
 
@@ -87,12 +89,12 @@ function BoardsPage() {
               type="text"
               value={newBoardName}
               onChange={(e) => setNewBoardName(e.target.value)}
-              placeholder="Board name"
+              placeholder={t("boards.namePlaceholder")}
               className="input flex-1"
               autoFocus
             />
             <button type="submit" className="btn-primary">
-              Create
+              {t("common.create")}
             </button>
             <button
               type="button"
@@ -102,7 +104,7 @@ function BoardsPage() {
               }}
               className="btn-secondary"
             >
-              Cancel
+              {t("common.cancel")}
             </button>
           </form>
         </div>
@@ -121,7 +123,7 @@ function BoardsPage() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-dark-muted text-sm">Total Tasks</p>
+                  <p className="text-dark-muted text-sm">{t("boards.totalTasks")}</p>
                   <p className="text-2xl font-bold">{myTasksData.stats.total}</p>
                 </div>
               </div>
@@ -135,7 +137,7 @@ function BoardsPage() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-dark-muted text-sm">My Tasks</p>
+                  <p className="text-dark-muted text-sm">{t("boards.myTasks")}</p>
                   <p className="text-2xl font-bold">{myTasksData.stats.myTasks}</p>
                 </div>
               </div>
@@ -149,7 +151,7 @@ function BoardsPage() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-dark-muted text-sm">Unassigned</p>
+                  <p className="text-dark-muted text-sm">{t("common.unassigned")}</p>
                   <p className="text-2xl font-bold">{myTasksData.stats.unassigned}</p>
                 </div>
               </div>
@@ -163,7 +165,7 @@ function BoardsPage() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-dark-muted text-sm">High Priority</p>
+                  <p className="text-dark-muted text-sm">{t("boards.highPriority")}</p>
                   <p className="text-2xl font-bold">{myTasksData.stats.highPriority}</p>
                 </div>
               </div>
@@ -173,9 +175,9 @@ function BoardsPage() {
           {/* Time Tracker Widget */}
           <div className="card">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold">Time Today</h3>
+              <h3 className="font-semibold">{t("ui.time_today")}</h3>
               <Link to="/time" className="text-xs text-accent hover:text-accent/80">
-                View all
+                {t("common.viewAll")}
               </Link>
             </div>
             <TimeTrackerWidget />
@@ -184,7 +186,7 @@ function BoardsPage() {
           {/* Recent Tasks */}
           {myTasksData.tasks.length > 0 && (
             <div className="card">
-              <h3 className="font-semibold mb-4">My Recent Tasks</h3>
+              <h3 className="font-semibold mb-4">{t("ui.my_recent_tasks")}</h3>
               <div className="space-y-3">
                 {myTasksData.tasks.map((task) => (
                   <Link
@@ -210,7 +212,7 @@ function BoardsPage() {
                         <span className={`text-xs ${
                           task.dueDate < Date.now() ? 'text-red-400' : 'text-dark-muted'
                         }`}>
-                          {new Date(task.dueDate).toLocaleDateString()}
+                          {new Date(task.dueDate).toLocaleDateString(lang)}
                         </span>
                       )}
                     </div>
@@ -223,7 +225,7 @@ function BoardsPage() {
       )}
 
       {/* Boards Section Header */}
-      <h2 className="text-lg font-semibold mb-4">Your Boards</h2>
+      <h2 className="text-lg font-semibold mb-4">{t("boards.yours")}</h2>
 
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -237,7 +239,7 @@ function BoardsPage() {
       ) : boards.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-dark-muted mb-4">
-            No boards yet. Create your first board to get started!
+            {t("boards.empty")}
           </p>
         </div>
       ) : (
@@ -295,7 +297,7 @@ function BoardsPage() {
                 </button>
               </div>
               <p className="text-dark-muted text-xs mt-3">
-                {board.columnCount || 0} columns
+                {t("common.columns", { count: board.columnCount || 0 })}
               </p>
             </Link>
           ))}
@@ -306,9 +308,9 @@ function BoardsPage() {
         open={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
         onConfirm={handleDelete}
-        title="Delete Board"
-        message={`Are you sure you want to delete "${deleteTarget?.name}"? This will permanently delete all columns, cards, and attachments. This action cannot be undone.`}
-        confirmText="Delete Board"
+        title={t("boards.delete")}
+        message={t("boards.deleteConfirm", { name: deleteTarget?.name ?? "" })}
+        confirmText={t("boards.delete")}
         variant="danger"
         loading={isDeleting}
       />

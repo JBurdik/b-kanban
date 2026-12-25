@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -10,6 +11,7 @@ interface ManualEntryFormProps {
 }
 
 export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) {
+  const { t } = useT();
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
   const [minutes, setMinutes] = useState("");
@@ -59,14 +61,14 @@ export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) 
         type="text"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        placeholder="What did you work on?"
+        placeholder={t("time.whatDid")}
         className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
       />
 
       {/* Time inputs */}
       <div className="flex gap-3">
         <div className="flex-1">
-          <label className="block text-xs text-dark-muted mb-1">Hours</label>
+          <label className="block text-xs text-dark-muted mb-1">{t("ui.hours")}</label>
           <input
             type="number"
             min="0"
@@ -78,7 +80,7 @@ export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) 
           />
         </div>
         <div className="flex-1">
-          <label className="block text-xs text-dark-muted mb-1">Minutes</label>
+          <label className="block text-xs text-dark-muted mb-1">{t("ui.minutes")}</label>
           <input
             type="number"
             min="0"
@@ -107,7 +109,7 @@ export function ManualEntryForm({ userEmail, onSuccess }: ManualEntryFormProps) 
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
         </svg>
-        {isSubmitting ? "Adding..." : "Add Entry"}
+        {t(isSubmitting ? "common.adding" : "time.addEntry")}
       </button>
     </form>
   );

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { Link } from "@tanstack/react-router";
 import type { Id } from "convex/_generated/dataModel";
 import { PriorityBadge } from "@/components/ui/PriorityBadge";
@@ -24,6 +25,7 @@ export function CardHeader({
   isEditing,
   onToggleEdit,
 }: Props) {
+  const { t } = useT();
   return (
     <div className="flex items-center justify-between px-6 py-4 border-b border-dark-border bg-dark-surface">
       <div className="flex items-center gap-3">
@@ -52,7 +54,7 @@ export function CardHeader({
       </div>
       <div className="flex items-center gap-3">
         {isSaving && (
-          <span className="text-dark-muted text-sm">Saving...</span>
+          <span className="text-dark-muted text-sm">{t("ui.saving")}</span>
         )}
         <PriorityBadge priority={priority} />
         {canEdit && onToggleEdit && !isEditing && (
@@ -68,7 +70,7 @@ export function CardHeader({
                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
               />
             </svg>
-            Edit
+            {t("common.edit")}
           </button>
         )}
       </div>

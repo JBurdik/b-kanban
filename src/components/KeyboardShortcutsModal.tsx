@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import { useEffect } from "react";
 
 interface Props {
@@ -6,52 +8,53 @@ interface Props {
 }
 
 interface ShortcutEntry {
-  label: string;
+  label: Key;
   keys: string[];
 }
 
 interface ShortcutSection {
-  title: string;
+  title: Key;
   shortcuts: ShortcutEntry[];
 }
 
 const sections: ShortcutSection[] = [
   {
-    title: "Board Navigation",
+    title: "shortcuts.board_navigation" as const,
     shortcuts: [
-      { label: "Move up / down between cards", keys: ["\u2191", "\u2193"] },
-      { label: "Move left / right between columns", keys: ["\u2190", "\u2192"] },
-      { label: "Open selected card", keys: ["Enter"] },
-      { label: "Clear selection", keys: ["Escape"] },
+      { label: "shortcuts.move_up_down_between_cards", keys: ["\u2191", "\u2193"] },
+      { label: "shortcuts.move_left_right_between_columns", keys: ["\u2190", "\u2192"] },
+      { label: "shortcuts.open_selected_card", keys: ["Enter"] },
+      { label: "shortcuts.clear_selection", keys: ["Escape"] },
     ],
   },
   {
-    title: "Board Actions",
+    title: "shortcuts.board_actions" as const,
     shortcuts: [
-      { label: "New card in current column", keys: ["N"] },
-      { label: "Edit selected card", keys: ["E"] },
-      { label: "Archive selected card", keys: ["A"] },
+      { label: "shortcuts.new_card_in_current_column", keys: ["N"] },
+      { label: "shortcuts.edit_selected_card", keys: ["E"] },
+      { label: "shortcuts.archive_selected_card", keys: ["A"] },
     ],
   },
   {
-    title: "Card Detail",
+    title: "shortcuts.card_detail" as const,
     shortcuts: [
-      { label: "Set priority: Low", keys: ["1"] },
-      { label: "Set priority: Medium", keys: ["2"] },
-      { label: "Set priority: High", keys: ["3"] },
+      { label: "shortcuts.set_priority_low", keys: ["1"] },
+      { label: "shortcuts.set_priority_medium", keys: ["2"] },
+      { label: "shortcuts.set_priority_high", keys: ["3"] },
     ],
   },
   {
-    title: "Global",
+    title: "shortcuts.global" as const,
     shortcuts: [
-      { label: "Go to boards", keys: ["B"] },
-      { label: "Show keyboard shortcuts", keys: ["?"] },
-      { label: "Open spotlight search", keys: ["\u2318K"] },
+      { label: "shortcuts.go_to_boards", keys: ["B"] },
+      { label: "shortcuts.show_keyboard_shortcuts", keys: ["?"] },
+      { label: "shortcuts.open_spotlight_search", keys: ["\u2318K"] },
     ],
   },
 ];
 
 export function KeyboardShortcutsModal({ isOpen, onClose }: Props) {
+  const { t } = useT();
   useEffect(() => {
     if (!isOpen) return;
 
@@ -77,7 +80,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-dark-border">
           <h2 className="text-lg font-semibold text-dark-text">
-            Keyboard Shortcuts
+            {t("shortcuts.heading")}
           </h2>
           <button
             onClick={onClose}
@@ -104,7 +107,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: Props) {
           {sections.map((section) => (
             <div key={section.title}>
               <h3 className="text-sm font-medium text-dark-muted uppercase tracking-wide mb-3">
-                {section.title}
+                {t(section.title)}
               </h3>
               <div className="space-y-2">
                 {section.shortcuts.map((shortcut) => (
@@ -113,7 +116,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: Props) {
                     className="flex items-center justify-between gap-4"
                   >
                     <span className="text-sm text-dark-text">
-                      {shortcut.label}
+                      {t(shortcut.label)}
                     </span>
                     <div className="flex items-center gap-1 flex-shrink-0">
                       {shortcut.keys.map((key) => (

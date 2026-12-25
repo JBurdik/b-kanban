@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
 import type { Card, Column } from "@/lib/types";
@@ -70,6 +71,7 @@ export function SpotlightSearch({
   onOpenVersionManager,
   openToken,
 }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -95,7 +97,7 @@ export function SpotlightSearch({
           id: "clear-version",
           type: "command",
           icon: "clear",
-          label: "Clear version filter",
+          label: t("search.clearVersion"),
           action: () => onVersionChange(null),
         };
         if (!searchLower || "clear version".includes(searchLower) || "verze".includes(searchLower)) {
@@ -109,8 +111,8 @@ export function SpotlightSearch({
           id: `version-${version._id}`,
           type: "command",
           icon: "version",
-          label: `Version: ${version.name}`,
-          description: version._id === selectedVersionId ? "Active" : undefined,
+          label: t("search.version", { name: version.name }),
+          description: version._id === selectedVersionId ? t("versions.active") : undefined,
           active: version._id === selectedVersionId,
           action: () => {
             if (version._id === selectedVersionId) {
@@ -130,9 +132,9 @@ export function SpotlightSearch({
     // Task filter commands
     if (onFilterChange) {
       const filterOptions: { value: FilterOption; label: string; keywords: string }[] = [
-        { value: "all", label: "All Tasks", keywords: "all tasks všechny filter filtr" },
-        { value: "my-tasks", label: "My Tasks", keywords: "my tasks moje úkoly filter filtr assigned" },
-        { value: "unassigned", label: "Unassigned", keywords: "unassigned nepřiřazené filter filtr" },
+        { value: "all", label: t("filter.all"), keywords: "all tasks všechny filter filtr" },
+        { value: "my-tasks", label: t("boards.myTasks"), keywords: "my tasks moje úkoly filter filtr assigned" },
+        { value: "unassigned", label: t("common.unassigned"), keywords: "unassigned nepřiřazené filter filtr" },
       ];
 
       for (const opt of filterOptions) {
@@ -140,9 +142,9 @@ export function SpotlightSearch({
           id: `filter-${opt.value}`,
           type: "command",
           icon: "filter",
-          label: `Filter: ${opt.label}`,
+          label: t("search.filter", { name: opt.label }),
           active: currentFilter === opt.value,
-          description: currentFilter === opt.value ? "Active" : undefined,
+          description: currentFilter === opt.value ? t("versions.active") : undefined,
           action: () => onFilterChange(opt.value),
         };
         if (!searchLower || opt.keywords.includes(searchLower) || opt.label.toLowerCase().includes(searchLower)) {
@@ -157,8 +159,8 @@ export function SpotlightSearch({
         id: "manage-labels",
         type: "command",
         icon: "label",
-        label: "Manage Labels",
-        description: "Create and edit labels",
+        label: t("labels.manage"),
+        description: t("labels.manageHint"),
         action: () => onOpenLabelManager(),
       };
       const keywords = "label labels štítek štítky create vytvořit manage spravovat";
@@ -172,8 +174,8 @@ export function SpotlightSearch({
         id: "manage-versions",
         type: "command",
         icon: "add",
-        label: "Manage Versions",
-        description: "Create and edit versions",
+        label: t("versions.title"),
+        description: t("versions.manageHint"),
         action: () => onOpenVersionManager(),
       };
       const keywords = "version versions verze create vytvořit manage spravovat milestone";
@@ -183,7 +185,7 @@ export function SpotlightSearch({
     }
 
     return items;
-  }, [query, isCommandMode, versions, selectedVersionId, onVersionChange, currentFilter, onFilterChange, onOpenLabelManager, onOpenVersionManager]);
+  }, [query, isCommandMode, versions, selectedVersionId, onVersionChange, currentFilter, onFilterChange, onOpenLabelManager, onOpenVersionManager, t]);
 
   // Card results (only when not in command mode)
   const cardResults = useMemo(() => {
@@ -345,7 +347,7 @@ export function SpotlightSearch({
           {externalSearchQuery ? (
             <span className="hidden sm:inline text-dark-text truncate max-w-[120px]">{externalSearchQuery}</span>
           ) : (
-            <span className="hidden sm:inline">Search...</span>
+            <span className="hidden sm:inline">{t("ui.search")}</span>
           )}
           {activeFilterCount > 0 && (
             <span className="inline-flex items-center justify-center w-4 h-4 text-[10px] font-medium bg-accent text-white rounded-full">
@@ -360,7 +362,7 @@ export function SpotlightSearch({
           <button
             onClick={() => onSearchChange("")}
             className="flex items-center justify-center w-6 h-6 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded transition-colors"
-            title="Clear search"
+            title={t("search.clear")}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -389,7 +391,7 @@ export function SpotlightSearch({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={isCommandMode ? "Filter commands..." : "Search cards... (type ! for filters)"}
+            placeholder={t(isCommandMode ? "search.commands" : "search.cards")}
             className="flex-1 bg-transparent text-base text-dark-text placeholder:text-dark-muted focus:outline-none"
           />
           <kbd className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium text-dark-muted bg-dark-bg border border-dark-border rounded">
@@ -400,13 +402,13 @@ export function SpotlightSearch({
         {/* Active filters banner */}
         {activeFilterCount > 0 && !isCommandMode && (
           <div className="px-4 py-2 border-b border-dark-border bg-dark-bg/50 flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-dark-muted">Active:</span>
+            <span className="text-xs text-dark-muted">{t("ui.active")}</span>
             {currentFilter !== "all" && (
               <button
                 onClick={() => onFilterChange?.("all")}
                 className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-accent/20 text-accent rounded-full hover:bg-accent/30 transition-colors"
               >
-                {currentFilter === "my-tasks" ? "My Tasks" : "Unassigned"}
+                {t(currentFilter === "my-tasks" ? "boards.myTasks" : "common.unassigned")}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -417,7 +419,7 @@ export function SpotlightSearch({
                 onClick={() => onVersionChange?.(null)}
                 className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-accent/20 text-accent rounded-full hover:bg-accent/30 transition-colors"
               >
-                {versions.find((v) => v._id === selectedVersionId)?.name || "Version"}
+                {versions.find((v) => v._id === selectedVersionId)?.name || t("ui.version")}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -431,7 +433,7 @@ export function SpotlightSearch({
                 }}
                 className="inline-flex items-center gap-1 px-2 py-0.5 text-xs bg-accent/20 text-accent rounded-full hover:bg-accent/30 transition-colors"
               >
-                Search: {externalSearchQuery}
+                {t("ui.search")} {externalSearchQuery}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -445,10 +447,10 @@ export function SpotlightSearch({
           {results.length === 0 ? (
             <div className="px-4 py-8 text-center text-dark-muted text-sm">
               {isCommandMode
-                ? "No matching commands"
+                ? t("search.noCommands")
                 : query
-                  ? "No cards found"
-                  : "No cards"}
+                  ? t("search.noResults")
+                  : t("search.empty")}
             </div>
           ) : (
             results.map((item, index) => {
@@ -497,7 +499,7 @@ export function SpotlightSearch({
 
                     {item.active && (
                       <span className="text-xs px-1.5 py-0.5 bg-accent/20 text-accent rounded">
-                        Active
+                        {t("versions.active")}
                       </span>
                     )}
                   </button>
@@ -563,7 +565,7 @@ export function SpotlightSearch({
         <div className="px-4 py-2 border-t border-dark-border flex items-center gap-4 text-[11px] text-dark-muted">
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">↑↓</kbd>
-            navigate
+            {t("ui.navigate")}
           </span>
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">↵</kbd>
@@ -571,12 +573,12 @@ export function SpotlightSearch({
           </span>
           <span className="flex items-center gap-1">
             <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">esc</kbd>
-            close
+            {t("ui.close")}
           </span>
           {!isCommandMode && (
             <span className="flex items-center gap-1 ml-auto">
               <kbd className="px-1 py-0.5 bg-dark-bg border border-dark-border rounded text-[10px]">!</kbd>
-              filters
+              {t("ui.filters")}
             </span>
           )}
         </div>

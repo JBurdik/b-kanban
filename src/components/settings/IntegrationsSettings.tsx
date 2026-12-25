@@ -1,6 +1,7 @@
 // Settings card: install the B Productive MCP server + the /bnotion skill into
 // Claude Desktop and Codex. Desktop only — renders nothing on web.
 
+import { useT } from "@/i18n/LanguageContext";
 import { useCallback, useEffect, useState } from "react";
 import {
   mcpInstall,
@@ -14,6 +15,7 @@ import {
 const CONVEX_URL = import.meta.env.VITE_CONVEX_URL as string;
 
 export function IntegrationsSettings({ email }: { email?: string }) {
+  const { t } = useT();
   const [status, setStatus] = useState<McpStatus | null>(null);
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -50,21 +52,19 @@ export function IntegrationsSettings({ email }: { email?: string }) {
 
   return (
     <div className="card">
-      <h2 className="font-semibold mb-1">Assistant integrations</h2>
+      <h2 className="font-semibold mb-1">{t("integrations.title")}</h2>
       <p className="text-sm text-dark-muted mb-4">
-        Wire your board into external AI assistants. They get tools to read and
-        edit cards, and can see the task you currently have open.
+        {t("integrations.intro")}
       </p>
 
       {!status.node_path && (
         <p className="text-xs text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 rounded-lg px-3 py-2 mb-4">
-          Node.js not found. Install Node (e.g. <code>brew install node</code>),
-          then reopen this page.
+          {t("integrations.noNode")}
         </p>
       )}
       {!email && (
         <p className="text-xs text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 rounded-lg px-3 py-2 mb-4">
-          Sign in to enable installation.
+          {t("integrations.signIn")}
         </p>
       )}
       {error && (
@@ -74,7 +74,7 @@ export function IntegrationsSettings({ email }: { email?: string }) {
       )}
 
       {/* MCP server */}
-      <Section title="MCP server" subtitle="kanban tools (create/edit cards, comments)">
+      <Section title={t("integrations.mcp")} subtitle={t("integrations.mcpHint")}>
         <Row
           name="Claude Desktop"
           installed={status.claude_installed}
@@ -100,7 +100,7 @@ export function IntegrationsSettings({ email }: { email?: string }) {
       {/* Skill */}
       <Section
         title="/bnotion skill"
-        subtitle="a slash command that drives the board via the MCP tools"
+        subtitle={t("integrations.skillHint")}
       >
         <Row
           name="Claude Code"
@@ -121,7 +121,7 @@ export function IntegrationsSettings({ email }: { email?: string }) {
       </Section>
 
       <p className="text-[11px] text-dark-muted mt-3">
-        Restart Claude/Codex after installing so it picks up the changes.
+        {t("ui.restart_claude_codex_after_installing_so")}
       </p>
     </div>
   );
@@ -162,13 +162,14 @@ function Row({
   onInstall: () => void;
   onRemove: () => void;
 }) {
+  const { t } = useT();
   return (
     <div className="flex items-center justify-between bg-dark-bg border border-dark-border rounded-lg px-3 py-2">
       <div className="flex items-center gap-2">
         <span className="text-sm text-dark-text">{name}</span>
         {installed && (
           <span className="text-[10px] text-green-400 bg-green-500/10 border border-green-500/30 rounded px-1.5 py-0.5">
-            installed
+            {t("ui.installed")}
           </span>
         )}
       </div>
@@ -178,7 +179,7 @@ function Row({
           disabled={busy}
           className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors disabled:opacity-40"
         >
-          {busy ? "…" : "Remove"}
+          {busy ? "…" : t("common.remove")}
         </button>
       ) : (
         <button
@@ -186,7 +187,7 @@ function Row({
           disabled={busy || disabled}
           className="text-xs px-3 py-1.5 bg-accent text-white rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40"
         >
-          {busy ? "Installing…" : "Install"}
+          {t(busy ? "integrations.installing" : "integrations.install")}
         </button>
       )}
     </div>

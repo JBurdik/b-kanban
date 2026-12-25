@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import { translate, type Lang } from "@/i18n/translate";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +12,7 @@ export const Route = createFileRoute("/boards/$boardId/htmldocs/")({
 });
 
 function HtmlDocsListPage() {
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -65,7 +68,7 @@ function HtmlDocsListPage() {
         });
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Upload failed");
+      setError(e instanceof Error ? e.message : t("upload.failed"));
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -95,7 +98,7 @@ function HtmlDocsListPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </Link>
-          <h1 className="text-2xl font-bold">HTML Docs</h1>
+          <h1 className="text-2xl font-bold">{t("ui.html_docs")}</h1>
         </div>
         <button
           onClick={() => fileInputRef.current?.click()}
@@ -109,7 +112,7 @@ function HtmlDocsListPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
           )}
-          Upload HTML
+          {t("htmlDocs.upload")}
         </button>
       </div>
 
@@ -129,9 +132,9 @@ function HtmlDocsListPage() {
           <svg className="w-16 h-16 mx-auto text-dark-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
-          <h2 className="text-lg font-medium text-dark-muted mb-2">No HTML docs yet</h2>
+          <h2 className="text-lg font-medium text-dark-muted mb-2">{t("ui.no_html_docs_yet")}</h2>
           <p className="text-dark-muted text-sm mb-4">
-            Upload an HTML file as board documentation, or push one via the MCP server.
+            {t("htmlDocs.hint")}
           </p>
           <button
             onClick={() => fileInputRef.current?.click()}
@@ -140,7 +143,7 @@ function HtmlDocsListPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            Upload HTML
+            {t("htmlDocs.upload")}
           </button>
         </div>
       ) : (
@@ -166,7 +169,7 @@ function HtmlDocsListPage() {
                     {doc.fileName}
                   </p>
                   <p className="text-xs text-dark-muted mt-0.5">
-                    {formatSize(doc.fileSize)} · updated {formatDate(doc.updatedAt)}
+                    {formatSize(doc.fileSize)} · {t("common.updatedLower")} {formatDate(doc.updatedAt, lang)}
                   </p>
                 </div>
               </div>
@@ -184,7 +187,7 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function formatDate(timestamp: number): string {
+function formatDate(timestamp: number, lang: Lang): string {
   const date = new Date(timestamp);
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
@@ -194,13 +197,13 @@ function formatDate(timestamp: number): string {
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
     if (diffHours === 0) {
       const diffMins = Math.floor(diffMs / (1000 * 60));
-      if (diffMins < 1) return "just now";
-      return `${diffMins}m ago`;
+      if (diffMins < 1) return translate(lang, "time.justNow");
+      return translate(lang, "time.minutesAgo", { count: diffMins });
     }
-    return `${diffHours}h ago`;
+    return translate(lang, "time.hoursAgo", { count: diffHours });
   }
-  if (diffDays === 1) return "yesterday";
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays === 1) return translate(lang, "time.yesterday");
+  if (diffDays < 7) return translate(lang, "time.daysAgo", { count: diffDays });
 
-  return date.toLocaleDateString();
+  return date.toLocaleDateString(lang);
 }

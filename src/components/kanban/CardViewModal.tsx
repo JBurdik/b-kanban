@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation } from "convex/react";
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export function CardViewModal({ card, boardId, columns, members = [], userRole, onClose }: Props) {
+  const { t, lang } = useT();
   const [isEditing, setIsEditing] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(card.columnId);
@@ -104,7 +106,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
               to="/boards/$boardId/cards/$cardSlug"
               params={{ boardId, cardSlug: card.slug }}
               className="p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-              title="Open in full page"
+              title={t("card.fullPage")}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -118,7 +120,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
               className="p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              title={t(isFullscreen ? "common.exitFullscreen" : "profile.fullscreen")}
             >
               {isFullscreen ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -153,7 +155,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                   />
                 </svg>
-                Edit
+                {t("common.edit")}
               </button>
             )}
             <button
@@ -194,7 +196,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                   ))}
                 </select>
               ) : (
-                <span className="text-sm font-medium">{currentColumn?.name || "Unknown"}</span>
+                <span className="text-sm font-medium">{currentColumn?.name || t("ui.unknown")}</span>
               )}
             </div>
 
@@ -208,7 +210,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                   />
                 </svg>
-                <span className="text-dark-text">{formatDateLong(card.dueDate)}</span>
+                <span className="text-dark-text">{formatDateLong(card.dueDate, lang)}</span>
               </div>
             )}
 
@@ -229,7 +231,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                       d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                     />
                   </svg>
-                  <span className="text-dark-muted">Unassigned</span>
+                  <span className="text-dark-muted">{t("common.unassigned")}</span>
                 </>
               )}
             </div>
@@ -245,7 +247,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
                   />
                 </svg>
-                <span className="text-dark-muted">by</span>
+                <span className="text-dark-muted">{t("ui.by")}</span>
                 <Avatar name={card.reporter.name} id={card.reporter.id} size="sm" />
                 <span className="text-dark-text">{card.reporter.name}</span>
               </div>
@@ -271,13 +273,13 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
           <div
             className={clsx("p-5", canEdit && "cursor-pointer hover:bg-dark-hover/30 rounded-lg transition-colors")}
             onDoubleClick={() => canEdit && setIsEditing(true)}
-            title={canEdit ? "Double-click to edit" : undefined}
+            title={canEdit ? t("card.dblEdit") : undefined}
           >
             {card.content ? (
               <div className="rich-content" dangerouslySetInnerHTML={{ __html: card.content }} />
             ) : (
               <p className="text-dark-muted text-sm italic py-4 text-center">
-                {canEdit ? "Double-click to add description" : "No description added yet"}
+                {t(canEdit ? "card.dblAddDesc" : "card.noDesc")}
               </p>
             )}
           </div>
@@ -293,7 +295,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                   d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
                 />
               </svg>
-              <span className="text-sm font-medium text-dark-muted uppercase tracking-wide">Attachments</span>
+              <span className="text-sm font-medium text-dark-muted uppercase tracking-wide">{t("card.attachments")}</span>
             </div>
             <AttachmentList cardId={card._id} readOnly={!canEdit} />
           </div>
@@ -311,7 +313,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     : "border-transparent text-dark-muted hover:text-dark-text")
                 }
               >
-                Comments
+                {t("card.comments")}
               </button>
               <button
                 type="button"
@@ -323,7 +325,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     : "border-transparent text-dark-muted hover:text-dark-text")
                 }
               >
-                History
+                {t("card.history")}
               </button>
             </div>
             {activeTab === "comments" ? (

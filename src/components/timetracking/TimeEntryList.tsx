@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { TimeEntryRow } from "./TimeEntryRow";
 import { formatDuration } from "@/lib/timeUtils";
 import type { Id } from "convex/_generated/dataModel";
@@ -22,10 +23,11 @@ interface TimeEntryListProps {
 export function TimeEntryList({
   entries,
   totalMs,
-  title = "Time Entries",
+  title,
   compact = false,
   showEmpty = true,
 }: TimeEntryListProps) {
+  const { t } = useT();
   if (entries.length === 0 && !showEmpty) {
     return null;
   }
@@ -34,10 +36,10 @@ export function TimeEntryList({
     <div className="space-y-3">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-dark-text">{title}</h3>
+        <h3 className="font-semibold text-dark-text">{title ?? t("time.entriesTitle")}</h3>
         {totalMs > 0 && (
           <span className="text-sm font-mono text-accent">
-            Total: {formatDuration(totalMs)}
+            {t("ui.total")} {formatDuration(totalMs)}
           </span>
         )}
       </div>
@@ -45,7 +47,7 @@ export function TimeEntryList({
       {/* Entries */}
       {entries.length === 0 ? (
         <p className="text-dark-muted text-sm py-4 text-center">
-          No time entries yet
+          {t("time.noEntries")}
         </p>
       ) : (
         <div className={compact ? "divide-y divide-dark-border" : "space-y-2"}>

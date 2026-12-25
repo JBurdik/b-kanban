@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import { translate, type Lang } from "@/i18n/translate";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +12,7 @@ export const Route = createFileRoute("/boards/$boardId/docs/")({
 });
 
 function DocumentsListPage() {
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const [isCreating, setIsCreating] = useState(false);
@@ -65,7 +68,7 @@ function DocumentsListPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
           </Link>
-          <h1 className="text-2xl font-bold">Documents</h1>
+          <h1 className="text-2xl font-bold">{t("ui.documents")}</h1>
         </div>
         <button
           onClick={() => setIsCreating(true)}
@@ -74,7 +77,7 @@ function DocumentsListPage() {
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
-          New Document
+          {t("docs.new")}
         </button>
       </div>
 
@@ -82,12 +85,12 @@ function DocumentsListPage() {
       {isCreating && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-dark-surface border border-dark-border rounded-lg p-6 w-full max-w-md">
-            <h2 className="text-lg font-semibold mb-4">Create New Document</h2>
+            <h2 className="text-lg font-semibold mb-4">{t("ui.create_new_document")}</h2>
             <input
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Document title..."
+              placeholder={t("docs.titlePlaceholder")}
               className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder-dark-muted focus:outline-none focus:ring-2 focus:ring-accent mb-4"
               autoFocus
               onKeyDown={(e) => {
@@ -100,14 +103,14 @@ function DocumentsListPage() {
                 onClick={() => setIsCreating(false)}
                 className="px-4 py-2 text-dark-muted hover:text-dark-text transition-colors"
               >
-                Cancel
+                {t("common.cancel")}
               </button>
               <button
                 onClick={handleCreate}
                 disabled={!newTitle.trim()}
                 className="px-4 py-2 bg-accent hover:bg-accent/80 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
               >
-                Create
+                {t("common.create")}
               </button>
             </div>
           </div>
@@ -124,8 +127,8 @@ function DocumentsListPage() {
           <svg className="w-16 h-16 mx-auto text-dark-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <h2 className="text-lg font-medium text-dark-muted mb-2">No documents yet</h2>
-          <p className="text-dark-muted text-sm mb-4">Create your first document to get started</p>
+          <h2 className="text-lg font-medium text-dark-muted mb-2">{t("ui.no_documents_yet")}</h2>
+          <p className="text-dark-muted text-sm mb-4">{t("ui.create_your_first_document_to_get_starte")}</p>
           <button
             onClick={() => setIsCreating(true)}
             className="inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent/80 text-white rounded-lg transition-colors"
@@ -133,7 +136,7 @@ function DocumentsListPage() {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
             </svg>
-            Create Document
+            {t("docs.create")}
           </button>
         </div>
       ) : (
@@ -156,11 +159,11 @@ function DocumentsListPage() {
                     {doc.title}
                   </h3>
                   <p className="text-xs text-dark-muted mt-1">
-                    Updated {formatDate(doc.updatedAt)}
+                    {t("common.updated")} {formatDate(doc.updatedAt, lang)}
                   </p>
                   {doc.creator && (
                     <p className="text-xs text-dark-muted mt-0.5">
-                      by {doc.creator.name}
+                      {t("ui.by")} {doc.creator.name}
                     </p>
                   )}
                 </div>
@@ -173,7 +176,7 @@ function DocumentsListPage() {
   );
 }
 
-function formatDate(timestamp: number): string {
+function formatDate(timestamp: number, lang: Lang): string {
   const date = new Date(timestamp);
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
@@ -183,13 +186,13 @@ function formatDate(timestamp: number): string {
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
     if (diffHours === 0) {
       const diffMins = Math.floor(diffMs / (1000 * 60));
-      if (diffMins < 1) return "just now";
-      return `${diffMins}m ago`;
+      if (diffMins < 1) return translate(lang, "time.justNow");
+      return translate(lang, "time.minutesAgo", { count: diffMins });
     }
-    return `${diffHours}h ago`;
+    return translate(lang, "time.hoursAgo", { count: diffHours });
   }
-  if (diffDays === 1) return "yesterday";
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays === 1) return translate(lang, "time.yesterday");
+  if (diffDays < 7) return translate(lang, "time.daysAgo", { count: diffDays });
 
-  return date.toLocaleDateString();
+  return date.toLocaleDateString(lang);
 }

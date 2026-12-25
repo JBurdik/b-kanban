@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useEditor, EditorContent, BubbleMenu, type AnyExtension } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -114,6 +115,7 @@ export function RichTextEditor({
   onCanvasSearch,
   onBlur,
 }: Props) {
+  const { t } = useT();
   const [showHighlightPicker, setShowHighlightPicker] = useState(false);
   const [showTextColorPicker, setShowTextColorPicker] = useState(false);
   const [showLinkPopover, setShowLinkPopover] = useState(false);
@@ -142,8 +144,7 @@ export function RichTextEditor({
         heading: { levels: [1, 2, 3] },
       }),
       Placeholder.configure({
-        placeholder:
-          placeholder || "Type '/' for commands, '@' for mentions...",
+        placeholder: () => placeholderRef.current,
       }),
       TaskList,
       TaskItem.configure({
@@ -213,6 +214,9 @@ export function RichTextEditor({
     setIsMarkdownMode(false);
     onBlur?.();
   }, [markdownContent, onChange, onBlur]);
+
+  const placeholderRef = useRef("");
+  placeholderRef.current = placeholder || t("ui.type_for_commands_for_mentions");
 
   const editor = useEditor({
     extensions,
@@ -341,20 +345,20 @@ export function RichTextEditor({
               <svg className="w-4 h-4 text-dark-muted" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 15V9h2l2 2.5L13 9h2v6h-2v-2.5l-2 2.5-2-2.5V15H7z"/>
               </svg>
-              <span className="text-sm text-dark-muted">Markdown Mode</span>
+              <span className="text-sm text-dark-muted">{t("editor.markdownMode")}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={handleApplyMarkdown}
                 className="px-3 py-1 text-xs font-medium bg-accent hover:bg-accent/80 text-white rounded transition-colors"
               >
-                Apply
+                {t("common.apply")}
               </button>
               <button
                 onClick={() => setIsMarkdownMode(false)}
                 className="px-3 py-1 text-xs font-medium bg-dark-hover hover:bg-dark-border text-dark-text rounded transition-colors"
               >
-                Cancel
+                {t("common.cancel")}
               </button>
             </div>
           </div>
@@ -364,14 +368,14 @@ export function RichTextEditor({
             {/* Markdown editor */}
             <div className="flex-1 min-w-0">
               <div className="px-3 py-1.5 bg-dark-bg/50 border-b border-dark-border">
-                <span className="text-xs text-dark-muted uppercase font-medium">Edit</span>
+                <span className="text-xs text-dark-muted uppercase font-medium">{t("common.edit")}</span>
               </div>
               <textarea
                 value={markdownContent}
                 onChange={(e) => handleMarkdownChange(e.target.value)}
                 onBlur={handleApplyMarkdown}
                 className="w-full h-64 p-3 bg-dark-bg text-dark-text font-mono text-sm resize-none focus:outline-none"
-                placeholder="Write your markdown here..."
+                placeholder={t("editor.markdownPlaceholder")}
                 autoFocus
               />
             </div>
@@ -379,7 +383,7 @@ export function RichTextEditor({
             {/* Preview */}
             <div className="flex-1 min-w-0">
               <div className="px-3 py-1.5 bg-dark-bg/50 border-b border-dark-border">
-                <span className="text-xs text-dark-muted uppercase font-medium">Preview</span>
+                <span className="text-xs text-dark-muted uppercase font-medium">{t("common.preview")}</span>
               </div>
               <div
                 className="h-64 p-3 overflow-y-auto prose prose-invert prose-sm max-w-none"
@@ -398,7 +402,7 @@ export function RichTextEditor({
             <button
               onClick={handleSwitchToMarkdownMode}
               className="flex items-center gap-1.5 px-2 py-1 text-xs text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded transition-colors"
-              title="Switch to Markdown mode"
+              title={t("editor.toMarkdown")}
             >
               <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 15V9h2l2 2.5L13 9h2v6h-2v-2.5l-2 2.5-2-2.5V15H7z"/>
@@ -417,7 +421,7 @@ export function RichTextEditor({
         <BubbleButton
           onClick={() => editor.chain().focus().toggleBold().run()}
           active={editor.isActive("bold")}
-          title="Bold"
+          title={t("editor.bold")}
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path d="M3 4a1 1 0 011-1h5a4 4 0 014 4 4 4 0 01-4 4H4a1 1 0 01-1-1V4zm1 1v4h4a2 2 0 100-4H4z" />
@@ -428,7 +432,7 @@ export function RichTextEditor({
         <BubbleButton
           onClick={() => editor.chain().focus().toggleItalic().run()}
           active={editor.isActive("italic")}
-          title="Italic"
+          title={t("editor.italic")}
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path d="M8 3a1 1 0 011-1h5a1 1 0 110 2h-1.7l-3 12H11a1 1 0 110 2H6a1 1 0 110-2h1.7l3-12H9a1 1 0 01-1-1z" />
@@ -438,7 +442,7 @@ export function RichTextEditor({
         <BubbleButton
           onClick={() => editor.chain().focus().toggleStrike().run()}
           active={editor.isActive("strike")}
-          title="Strikethrough"
+          title={t("editor.strike")}
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path d="M10 3a7 7 0 100 14 7 7 0 000-14zM3 10a7 7 0 0114 0H3z" />
@@ -448,7 +452,7 @@ export function RichTextEditor({
         <BubbleButton
           onClick={() => editor.chain().focus().toggleCode().run()}
           active={editor.isActive("code")}
-          title="Inline Code"
+          title={t("editor.inlineCode")}
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
             <path
@@ -465,7 +469,7 @@ export function RichTextEditor({
           <BubbleButton
             onClick={() => setShowHighlightPicker(!showHighlightPicker)}
             active={editor.isActive("highlight") || showHighlightPicker}
-            title="Highlight"
+            title={t("slash.highlight")}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -493,7 +497,7 @@ export function RichTextEditor({
           <BubbleButton
             onClick={() => setShowTextColorPicker(!showTextColorPicker)}
             active={editor.isActive("textStyle") || showTextColorPicker}
-            title="Text Color"
+            title={t("editor.textColor")}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 20h16M5.5 17L10 5h1l4.5 12M7 12h7" />
@@ -521,7 +525,7 @@ export function RichTextEditor({
           <BubbleButton
             onClick={() => setShowLinkPopover(!showLinkPopover)}
             active={editor.isActive("link") || showLinkPopover}
-            title="Add Link"
+            title={t("editor.addLink")}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -540,7 +544,7 @@ export function RichTextEditor({
           <BubbleButton
             onClick={() => editor.chain().focus().unsetLink().run()}
             active={false}
-            title="Remove Link"
+            title={t("editor.removeLink")}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
@@ -790,6 +794,7 @@ function ColorSwatchPopover({
   onClear: () => void;
   onClose: () => void;
 }) {
+  const { t } = useT();
   return (
     <>
       <div className="fixed inset-0 z-40" onClick={onClose} />
@@ -812,7 +817,7 @@ function ColorSwatchPopover({
           onClick={onClear}
           className="text-xs text-dark-muted hover:text-dark-text text-left"
         >
-          Clear color
+          {t("editor.clearColor")}
         </button>
       </div>
     </>

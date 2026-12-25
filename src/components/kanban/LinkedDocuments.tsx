@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
+  const { t } = useT();
   const [isSearching, setIsSearching] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const { session } = useConvexUser();
@@ -85,7 +87,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
                 <button
                   onClick={() => handleUnlink(doc._id)}
                   className="p-1 text-dark-muted hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                  title="Unlink document"
+                  title={t("docs.unlink")}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -96,7 +98,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-xs text-dark-muted">No linked documents</p>
+        <p className="text-xs text-dark-muted">{t("ui.no_linked_documents")}</p>
       )}
 
       {/* Link document button/search */}
@@ -109,7 +111,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search documents..."
+                  placeholder={t("docs.search")}
                   className="flex-1 px-2 py-1.5 text-sm bg-dark-bg border border-dark-border rounded focus:outline-none focus:ring-1 focus:ring-accent"
                   autoFocus
                   onKeyDown={(e) => {
@@ -159,7 +161,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
                   ))}
                 </div>
               ) : searchQuery.length > 0 ? (
-                <p className="text-xs text-dark-muted px-2">No documents found</p>
+                <p className="text-xs text-dark-muted px-2">{t("ui.no_documents_found")}</p>
               ) : null}
             </div>
           ) : (
@@ -170,7 +172,7 @@ export function LinkedDocuments({ cardId, boardId, canEdit }: Props) {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
-              Link Document
+              {t("docs.link")}
             </button>
           )}
         </div>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import clsx from "clsx";
 import { PRIORITY_CONFIG } from "@/lib/constants";
 import type { Priority } from "@/lib/types";
@@ -28,6 +29,8 @@ export function PriorityBadge({
   size = "md",
   className,
 }: PriorityBadgeProps) {
+  const { t } = useT();
+
   // Return null if no priority set
   if (!priority) {
     return null;
@@ -55,7 +58,7 @@ export function PriorityBadge({
           )}
         />
       )}
-      {priority}
+      {t(`priority.${priority}`)}
     </span>
   );
 }

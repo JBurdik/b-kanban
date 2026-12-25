@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import type { Id } from "convex/_generated/dataModel";
 import { RichTextEditor } from "@/components/RichTextEditor";
@@ -41,6 +42,7 @@ export function CardContent({
   onBlur,
   onRequestEdit,
 }: Props) {
+  const { t } = useT();
   const { onImageUpload } = useEditorImageUpload();
   const [activeTab, setActiveTab] = useState<"comments" | "history">("comments");
 
@@ -54,13 +56,13 @@ export function CardContent({
             value={title}
             onChange={(e) => onTitleChange(e.target.value)}
             className="bg-transparent text-2xl font-heading font-bold focus:outline-none focus:ring-2 focus:ring-accent rounded px-2 -mx-2 w-full"
-            placeholder="Card title"
+            placeholder={t("card.titlePlaceholder")}
           />
         ) : (
           <h1
             className={onRequestEdit ? "text-2xl font-heading font-bold cursor-pointer" : "text-2xl font-heading font-bold"}
             onDoubleClick={onRequestEdit}
-            title={onRequestEdit ? "Double-click to edit" : undefined}
+            title={onRequestEdit ? t("card.dblEdit") : undefined}
           >
             {title}
           </h1>
@@ -69,7 +71,7 @@ export function CardContent({
 
       {/* Description */}
       <div className="mb-8">
-        <SectionHeader>Description</SectionHeader>
+        <SectionHeader>{t("card.description")}</SectionHeader>
         {canEdit ? (
           <RichTextEditor
             content={content}
@@ -78,12 +80,12 @@ export function CardContent({
             onCanvasSearch={onCanvasSearch}
             onImageUpload={onImageUpload}
             onBlur={onBlur}
-            placeholder="Add a description..."
+            placeholder={t("card.descPlaceholder")}
           />
         ) : (
           <div
             onDoubleClick={onRequestEdit}
-            title={onRequestEdit ? "Double-click to edit" : undefined}
+            title={onRequestEdit ? t("card.dblEdit") : undefined}
             className={onRequestEdit ? "cursor-pointer hover:bg-dark-hover/30 rounded-lg -m-2 p-2 transition-colors" : undefined}
           >
             {content ? (
@@ -93,7 +95,7 @@ export function CardContent({
               />
             ) : (
               <p className="text-dark-muted text-sm italic">
-                {onRequestEdit ? "Double-click to add description" : "No description added yet"}
+                {t(onRequestEdit ? "card.dblAddDesc" : "card.noDesc")}
               </p>
             )}
           </div>
@@ -102,7 +104,7 @@ export function CardContent({
 
       {/* Attachments */}
       <div className="mb-8">
-        <SectionHeader>Attachments</SectionHeader>
+        <SectionHeader>{t("card.attachments")}</SectionHeader>
         <AttachmentList cardId={cardId} readOnly={!canEdit} />
       </div>
 
@@ -112,10 +114,10 @@ export function CardContent({
       <div>
         <div className="flex items-center gap-1 border-b border-dark-border mb-4">
           <TabButton active={activeTab === "comments"} onClick={() => setActiveTab("comments")}>
-            Comments
+            {t("card.comments")}
           </TabButton>
           <TabButton active={activeTab === "history"} onClick={() => setActiveTab("history")}>
-            History
+            {t("card.history")}
           </TabButton>
         </div>
         {activeTab === "comments" ? (

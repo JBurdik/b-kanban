@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -9,6 +10,7 @@ interface MonthlyReportProps {
 }
 
 export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
+  const { t, lang } = useT();
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
@@ -53,7 +55,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
           </svg>
         </button>
 
-        <h3 className="font-semibold text-lg">{formatMonthYear(year, month)}</h3>
+        <h3 className="font-semibold text-lg">{formatMonthYear(year, month, lang)}</h3>
 
         <button
           onClick={handleNextMonth}
@@ -82,11 +84,11 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
               {formatDuration(summary.totalMs)}
             </p>
             <p className="text-dark-muted text-sm mt-1">
-              Total time logged
+              {t("time.total")}
             </p>
             {(summary.entryCount ?? 0) > 0 && (
               <p className="text-dark-muted text-xs mt-2">
-                {summary.entryCount} {summary.entryCount === 1 ? "entry" : "entries"}
+                {t("time.entries", { count: summary.entryCount ?? 0 })}
               </p>
             )}
           </div>
@@ -94,7 +96,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
           {/* Breakdown by board */}
           {summary.byBoard.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-dark-muted">By Project</h4>
+              <h4 className="text-sm font-medium text-dark-muted">{t("ui.by_project")}</h4>
               <div className="space-y-2">
                 {summary.byBoard.map((item) => {
                   const percentage = summary.totalMs > 0
@@ -122,7 +124,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
             </div>
           ) : (
             <p className="text-dark-muted text-sm text-center py-4">
-              No time logged this month
+              {t("time.noneMonth")}
             </p>
           )}
         </>

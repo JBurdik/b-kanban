@@ -1,3 +1,5 @@
+import type { Key } from "@/i18n/translate";
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation } from "convex/react";
@@ -10,18 +12,25 @@ export const Route = createFileRoute("/notifications")({
   component: NotificationsPage,
 });
 
-const filterOptions: { label: string; value: NotificationType | "all" }[] = [
-  { label: "All", value: "all" },
-  { label: "Assigned", value: "assigned" },
-  { label: "Mentioned", value: "mentioned" },
-  { label: "Comments", value: "commented" },
-  { label: "Updates", value: "card_updated" },
+const filterOptions: { label: Key; value: NotificationType | "all" }[] = [
+  { label: "notifications.filter.all", value: "all" },
+  { label: "notifications.filter.assigned", value: "assigned" },
+  { label: "notifications.filter.mentioned", value: "mentioned" },
+  { label: "notifications.filter.commented", value: "commented" },
+  { label: "notifications.filter.updated", value: "card_updated" },
 ];
 
 interface TimeGroup {
-  label: string;
+  label: keyof typeof GROUP_KEYS;
   notifications: NotificationData[];
 }
+
+const GROUP_KEYS = {
+  Today: "notifications.group.today",
+  Yesterday: "notifications.group.yesterday",
+  "This week": "notifications.group.week",
+  Older: "notifications.group.older",
+} as const;
 
 function groupByTime(notifications: NotificationData[]): TimeGroup[] {
   const now = new Date();
@@ -50,10 +59,11 @@ function groupByTime(notifications: NotificationData[]): TimeGroup[] {
 
   return Object.entries(groups)
     .filter(([, items]) => items.length > 0)
-    .map(([label, notifications]) => ({ label, notifications }));
+    .map(([label, notifications]) => ({ label: label as keyof typeof GROUP_KEYS, notifications }));
 }
 
 function NotificationsPage() {
+  const { t } = useT();
   const { session } = useConvexUser();
   const [activeFilter, setActiveFilter] = useState<NotificationType | "all">("all");
   const [limit, setLimit] = useState(50);
@@ -76,13 +86,13 @@ function NotificationsPage() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-dark-text">Notifications</h1>
+        <h1 className="text-2xl font-bold text-dark-text">{t("notifications.title")}</h1>
         {hasUnread && (
           <button
             onClick={() => markAllAsRead({})}
             className="text-sm text-accent hover:text-accent/80 transition-colors"
           >
-            Mark all as read
+            {t("notifications.markAllRead")}
           </button>
         )}
       </div>
@@ -101,7 +111,7 @@ function NotificationsPage() {
                   : "bg-dark-hover text-dark-muted hover:text-dark-text"
               )}
             >
-              {filter.label}
+              {t(filter.label)}
             </button>
           ))}
         </div>
@@ -118,9 +128,7 @@ function NotificationsPage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
           <p className="text-dark-muted">
-            {activeFilter === "all"
-              ? "No notifications yet"
-              : `No ${filterOptions.find(f => f.value === activeFilter)?.label.toLowerCase()} notifications`}
+            {t(activeFilter === "all" ? "notifications.empty" : `notifications.emptyType.${activeFilter}`)}
           </p>
         </div>
       ) : (
@@ -128,7 +136,7 @@ function NotificationsPage() {
           {timeGroups.map((group) => (
             <div key={group.label} className="mb-6">
               <h3 className="text-xs font-medium text-dark-muted uppercase tracking-wider mb-2 px-5">
-                {group.label}
+                {t(GROUP_KEYS[group.label])}
               </h3>
               <div className="bg-dark-surface rounded-lg border border-dark-border divide-y divide-dark-border overflow-hidden">
                 {group.notifications.map((notification) => (
@@ -150,7 +158,7 @@ function NotificationsPage() {
                 onClick={() => setLimit((prev) => prev + 50)}
                 className="px-4 py-2 text-sm text-dark-muted hover:text-dark-text bg-dark-hover hover:bg-dark-border rounded-lg transition-colors"
               >
-                Load more
+                {t("common.loadMore")}
               </button>
             </div>
           )}

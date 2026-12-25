@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/htmldocs/$htmlDocId")({
 });
 
 function HtmlDocViewerPage() {
+  const { t } = useT();
   const { boardId, htmlDocId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const [isRenaming, setIsRenaming] = useState(false);
@@ -33,7 +35,7 @@ function HtmlDocViewerPage() {
   };
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this HTML doc?"))
+    if (!window.confirm(t("htmlDocs.deleteConfirm")))
       return;
     await deleteDoc({ docId: htmlDocId as Id<"htmlDocs"> });
     window.location.href = `/boards/${boardId}/htmldocs`;
@@ -55,14 +57,14 @@ function HtmlDocViewerPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
         <h1 className="text-xl font-medium text-dark-muted mb-4">
-          HTML doc not found
+          {t("htmlDocs.notFound")}
         </h1>
         <Link
           to="/boards/$boardId/htmldocs"
           params={{ boardId }}
           className="text-accent hover:underline"
         >
-          Back to HTML Docs
+          {t("htmlDocs.back")}
         </Link>
       </div>
     );
@@ -110,7 +112,7 @@ function HtmlDocViewerPage() {
                 setIsRenaming(true);
               }}
               className="text-lg font-semibold truncate hover:text-accent transition-colors"
-              title="Click to rename"
+              title={t("common.rename")}
             >
               {doc.title}
             </button>
@@ -126,7 +128,7 @@ function HtmlDocViewerPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-dark-muted hover:text-dark-text transition-colors"
-              title="Open in new tab"
+              title={t("card.newTab")}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -136,7 +138,7 @@ function HtmlDocViewerPage() {
           <button
             onClick={handleDelete}
             className="p-2 text-dark-muted hover:text-red-500 transition-colors"
-            title="Delete HTML doc"
+            title={t("htmlDocs.delete")}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -157,7 +159,7 @@ function HtmlDocViewerPage() {
           />
         ) : (
           <div className="flex items-center justify-center h-full text-dark-muted">
-            Content unavailable
+            {t("htmlDocs.unavailable")}
           </div>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function VersionFilter({ versions, selectedVersionId, onChange }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -72,7 +74,7 @@ export function VersionFilter({ versions, selectedVersionId, onChange }: Props) 
                   !selectedVersionId ? "bg-accent/20 text-accent" : "text-dark-text hover:bg-dark-hover",
                 )}
               >
-                All versions
+                {t("versions.all")}
                 {!selectedVersionId && (
                   <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -124,7 +126,7 @@ export function VersionFilter({ versions, selectedVersionId, onChange }: Props) 
             {selected.name}
           </>
         ) : (
-          "Version"
+          t("ui.version")
         )}
         {selectedVersionId && (
           <span

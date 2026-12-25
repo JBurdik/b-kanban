@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { Modal, ModalFooter } from "./Modal";
 import { Button } from "./Button";
 
@@ -44,11 +45,12 @@ export function ConfirmDialog({
   onConfirm,
   title,
   message,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText,
+  cancelText,
   variant = "primary",
   loading = false,
 }: ConfirmDialogProps) {
+  const { t } = useT();
   const handleConfirm = async () => {
     await onConfirm();
     if (!loading) {
@@ -68,14 +70,14 @@ export function ConfirmDialog({
       <p className="text-dark-muted">{message}</p>
       <ModalFooter>
         <Button variant="secondary" onClick={onClose} disabled={loading}>
-          {cancelText}
+          {cancelText ?? t("common.cancel")}
         </Button>
         <Button
           variant={variant === "danger" ? "danger" : "primary"}
           onClick={handleConfirm}
           loading={loading}
         >
-          {confirmText}
+          {confirmText ?? t("common.confirm")}
         </Button>
       </ModalFooter>
     </Modal>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import React, { useState, useMemo, useRef, useCallback, useEffect } from "react";
 import clsx from "clsx";
 import { DndContext, DragOverlay } from "@dnd-kit/core";
@@ -78,6 +79,7 @@ export function KanbanBoard({
   onlineUsers = [],
   scrollToRef,
 }: Props) {
+  const { t } = useT();
   const [showAddColumn, setShowAddColumn] = useState(false);
   const [isCreatingColumn, setIsCreatingColumn] = useState(false);
 
@@ -353,7 +355,7 @@ export function KanbanBoard({
               <button
                 key={column._id}
                 onClick={() => scrollToCol(i)}
-                aria-label={`Go to ${column.name}`}
+                aria-label={t("board.goTo", { name: column.name })}
                 className={clsx(
                   "h-2 rounded-full transition-all flex-shrink-0",
                   i === activeCol ? "w-5 bg-accent" : "w-2 bg-dark-border"
@@ -398,7 +400,7 @@ export function KanbanBoard({
               ))}
               {(activeColumn.cards?.length || 0) > 3 && (
                 <div className="text-xs text-dark-muted text-center py-1">
-                  +{activeColumn.cards!.length - 3} more cards
+                  {t("board.moreCards", { count: activeColumn.cards!.length - 3 })}
                 </div>
               )}
             </div>

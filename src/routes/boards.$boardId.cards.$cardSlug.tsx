@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { useConvexUser } from "@/hooks/useConvexUser";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/cards/$cardSlug")({
 });
 
 function CardDetailRoute() {
+  const { t } = useT();
   const { boardId, cardSlug } = Route.useParams();
   const { isLoading: userLoading, session } = useConvexUser();
 
@@ -42,9 +44,9 @@ function CardDetailRoute() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
-          Back to boards
+          {t("board.backToBoards")}
         </Link>
       </div>
     );
@@ -53,13 +55,13 @@ function CardDetailRoute() {
   if (!card) {
     return (
       <div className="flex flex-col items-center justify-center h-[calc(100vh-3.5rem)]">
-        <p className="text-dark-muted mb-4">Card not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.card_not_found")}</p>
         <Link
           to="/boards/$boardId"
           params={{ boardId }}
           className="btn-primary"
         >
-          Back to board
+          {t("board.back")}
         </Link>
       </div>
     );

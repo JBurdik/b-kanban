@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function VersionSelect({ value, onChange, versions, size = "md" }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
@@ -54,7 +56,7 @@ export function VersionSelect({ value, onChange, versions, size = "md" }: Props)
             <span>{selected.name}</span>
           </>
         ) : (
-          <span className="text-dark-muted">No version</span>
+          <span className="text-dark-muted">{t("versions.none")}</span>
         )}
         <div className="flex items-center gap-1 ml-1">
           {selected && (
@@ -82,7 +84,7 @@ export function VersionSelect({ value, onChange, versions, size = "md" }: Props)
       <SelectPopover
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        title="Version"
+        title={t("versions.label")}
         desktopClassName="absolute z-50 mt-1 bg-dark-surface border border-dark-border rounded-lg shadow-xl overflow-hidden min-w-[140px]"
       >
           <div className="max-h-48 overflow-y-auto py-1">
@@ -99,7 +101,7 @@ export function VersionSelect({ value, onChange, versions, size = "md" }: Props)
               )}
             >
               <span className="w-2 h-2 rounded-full bg-dark-border flex-shrink-0" />
-              <span className="flex-1">No version</span>
+              <span className="flex-1">{t("versions.none")}</span>
               {!value && (
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -131,7 +133,7 @@ export function VersionSelect({ value, onChange, versions, size = "md" }: Props)
             ))}
 
             {versions.length === 0 && (
-              <div className="px-3 py-2 text-sm text-dark-muted">No versions created yet</div>
+              <div className="px-3 py-2 text-sm text-dark-muted">{t("versions.empty")}</div>
             )}
           </div>
       </SelectPopover>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import clsx from "clsx";
@@ -33,6 +34,7 @@ export function SecretItem({
   onEdit,
   onDelete,
 }: SecretItemProps) {
+  const { t, lang } = useT();
   const [isRevealed, setIsRevealed] = useState(false);
   const [revealedValue, setRevealedValue] = useState<string | null>(null);
   const [isRevealing, setIsRevealing] = useState(false);
@@ -82,7 +84,7 @@ export function SecretItem({
           <span className="font-mono text-sm font-medium text-dark-text">{name}</span>
           {visibility === "hidden" && (
             <span className="text-xs text-dark-muted bg-dark-surface px-1.5 py-0.5 rounded">
-              hidden
+              {t("ui.hidden")}
             </span>
           )}
         </div>
@@ -94,7 +96,7 @@ export function SecretItem({
       {/* Value */}
       <td className="px-4 py-3">
         {isLocked ? (
-          <span className="text-dark-muted text-sm italic">Locked</span>
+          <span className="text-dark-muted text-sm italic">{t("secrets.locked")}</span>
         ) : (
           <div className="flex items-center gap-2">
             <code
@@ -110,7 +112,7 @@ export function SecretItem({
                 onClick={handleReveal}
                 disabled={isRevealing}
                 className="text-dark-muted hover:text-dark-text transition-colors p-1"
-                title={isRevealed ? "Hide" : "Reveal"}
+                title={t(isRevealed ? "common.hide" : "common.reveal")}
               >
                 {isRevealing ? (
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -171,15 +173,15 @@ export function SecretItem({
               <span className="text-dark-muted">{group.name}</span>
             </span>
           ) : (
-            <span className="text-sm text-dark-muted/50">Ungrouped</span>
+            <span className="text-sm text-dark-muted/50">{t("secrets.ungrouped")}</span>
           )}
         </td>
       )}
 
       {/* Created By */}
       <td className="px-4 py-3">
-        <span className="text-sm text-dark-muted" title={new Date(createdAt).toLocaleDateString()}>
-          {createdBy?.name || "Unknown"}
+        <span className="text-sm text-dark-muted" title={new Date(createdAt).toLocaleDateString(lang)}>
+          {createdBy?.name || t("common.unknown")}
         </span>
       </td>
 
@@ -191,7 +193,7 @@ export function SecretItem({
               variant="ghost"
               size="sm"
               onClick={handleCopy}
-              title="Copy to clipboard"
+              title={t("common.copyClipboard")}
             >
               {copied ? (
                 <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,7 +213,7 @@ export function SecretItem({
           )}
           {canManage && (
             <>
-              <Button variant="ghost" size="sm" onClick={onEdit} title="Edit">
+              <Button variant="ghost" size="sm" onClick={onEdit} title={t("common.edit")}>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -221,7 +223,7 @@ export function SecretItem({
                   />
                 </svg>
               </Button>
-              <Button variant="ghost" size="sm" onClick={onDelete} title="Delete">
+              <Button variant="ghost" size="sm" onClick={onDelete} title={t("common.delete")}>
                 <svg className="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"

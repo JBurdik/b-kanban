@@ -1,3 +1,6 @@
+import { notificationText } from "@/i18n/notificationText";
+import { useT } from "@/i18n/LanguageContext";
+import { formatTimeAgo } from "@/utils/formatting";
 import { Link } from "@tanstack/react-router";
 import { Avatar } from "./Avatar";
 import clsx from "clsx";
@@ -122,30 +125,8 @@ function NotificationMessage({ message }: { message: string }) {
   );
 }
 
-function getDefaultMessage(type: NotificationType): string {
-  switch (type) {
-    case "assigned": return "You were assigned to a task";
-    case "mentioned": return "You were mentioned";
-    case "commented": return "Someone commented on your task";
-    case "card_updated": return "A task was updated";
-  }
-}
-
-export function formatTimeAgo(timestamp: number): string {
-  const now = Date.now();
-  const diff = now - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
-
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days < 7) return `${days}d ago`;
-  return new Date(timestamp).toLocaleDateString();
-}
-
 export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavigate }: Props) {
+  const { t, lang } = useT();
   const handleClick = () => {
     if (!notification.read) {
       onMarkAsRead(notification._id);
@@ -182,7 +163,11 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <NotificationMessage message={notification.message || getDefaultMessage(notification.type)} />
+        {notification.type === "card_updated" ? (
+          <NotificationMessage message={notificationText(notification, t)} />
+        ) : (
+          <p className="text-sm leading-snug text-dark-text">{notificationText(notification, t)}</p>
+        )}
 
         <div className="flex items-center gap-2 mt-1">
           {notification.card && (
@@ -196,7 +181,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
             </>
           )}
           <span className="text-xs text-dark-muted flex-shrink-0">
-            {formatTimeAgo(notification.createdAt)}
+            {formatTimeAgo(notification.createdAt, lang)}
           </span>
         </div>
       </div>
@@ -222,7 +207,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
         onDelete(notification._id);
       }}
       className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 text-dark-muted hover:text-dark-text transition-all p-1 rounded hover:bg-dark-bg"
-      title="Delete notification"
+      title={t("notifications.delete")}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

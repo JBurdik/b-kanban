@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
 import { Avatar } from "@/components/Avatar";
@@ -76,6 +77,7 @@ export function CardSidebar({
   userRole,
   onOpenLabelManager,
 }: Props) {
+  const { t, lang } = useT();
   const {
     activeTimer,
     elapsedMs,
@@ -96,12 +98,12 @@ export function CardSidebar({
   return (
     <aside className="hidden lg:block w-80 border-l-2 border-dark-border bg-dark-bg p-6 overflow-y-auto">
       <h2 className="text-sm font-heading font-semibold text-dark-muted uppercase tracking-wide mb-4">
-        Details
+        {t("card.details")}
       </h2>
 
       {/* Status */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Status</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.status")}</label>
         {canEdit ? (
           <StatusSelect
             value={columnId}
@@ -115,7 +117,7 @@ export function CardSidebar({
 
       {/* Priority */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Priority</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.priority")}</label>
         {canEdit ? (
           <PrioritySelector value={priority} onChange={onPriorityChange} allowNone />
         ) : priority ? (
@@ -130,13 +132,13 @@ export function CardSidebar({
             {priority}
           </span>
         ) : (
-          <span className="text-sm text-dark-muted">None</span>
+          <span className="text-sm text-dark-muted">{t("ui.none")}</span>
         )}
       </div>
 
       {/* Type */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Type</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.type")}</label>
         {canEdit ? (
           <CardTypeSelector value={type} onChange={onTypeChange} />
         ) : (
@@ -146,20 +148,20 @@ export function CardSidebar({
 
       {/* Version */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Version</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.version")}</label>
         {canEdit ? (
           <VersionSelect value={versionId} onChange={onVersionChange} versions={versions} />
         ) : versionId ? (
-          <span className="text-sm">{versions.find((v) => v._id === versionId)?.name || "Unknown"}</span>
+          <span className="text-sm">{versions.find((v) => v._id === versionId)?.name || t("ui.unknown")}</span>
         ) : (
-          <span className="text-sm text-dark-muted">None</span>
+          <span className="text-sm text-dark-muted">{t("ui.none")}</span>
         )}
       </div>
 
       {/* Labels */}
       {cardId && boardId && (
         <div className="mb-4">
-          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Labels</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.labels")}</label>
           <LabelSelector
             boardId={boardId}
             cardId={cardId}
@@ -175,7 +177,7 @@ export function CardSidebar({
 
       {/* Assignee */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Assignee</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.assignee")}</label>
         {canEdit ? (
           <AssigneeSelect
             value={assigneeId}
@@ -195,7 +197,7 @@ export function CardSidebar({
                 <span className="text-sm">{currentAssignee.name}</span>
               </>
             ) : (
-              <span className="text-sm text-dark-muted">Unassigned</span>
+              <span className="text-sm text-dark-muted">{t("ui.unassigned")}</span>
             )}
           </div>
         )}
@@ -203,7 +205,7 @@ export function CardSidebar({
 
       {/* Reporter */}
       <div className="mb-4">
-        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Reporter</label>
+        <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.reporter")}</label>
         <div className="flex items-center gap-2">
           {reporter ? (
             <>
@@ -216,7 +218,7 @@ export function CardSidebar({
               <span className="text-sm">{reporter.name}</span>
             </>
           ) : (
-            <span className="text-sm text-dark-muted">Unknown</span>
+            <span className="text-sm text-dark-muted">{t("ui.unknown")}</span>
           )}
         </div>
       </div>
@@ -224,7 +226,7 @@ export function CardSidebar({
       {/* Due Date */}
       {dueDate && (
         <div className="mb-4">
-          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">Due Date</label>
+          <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">{t("ui.due_date")}</label>
           <div className="flex items-center gap-2 text-sm">
             <svg
               className="w-4 h-4 text-dark-muted"
@@ -239,7 +241,7 @@ export function CardSidebar({
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <span>{formatDateLong(dueDate)}</span>
+            <span>{formatDateLong(dueDate, lang)}</span>
           </div>
         </div>
       )}
@@ -247,7 +249,7 @@ export function CardSidebar({
       {/* Time Effort */}
       <div className="mb-4">
         <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">
-          Time Effort
+          {t("card.timeEffort")}
         </label>
         {canEdit ? (
           <div className="flex items-center gap-2">
@@ -264,7 +266,7 @@ export function CardSidebar({
               className="input w-20 text-sm"
               placeholder="0"
             />
-            <span className="text-sm text-dark-muted">hours</span>
+            <span className="text-sm text-dark-muted">{t("ui.hours")}</span>
           </div>
         ) : (
           <div className="flex items-center gap-2 text-sm">
@@ -290,7 +292,7 @@ export function CardSidebar({
       {cardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Time Tracking
+            {t("nav.timeTracking")}
           </label>
           {isTimerForThisCard ? (
             <div className="space-y-2">
@@ -304,7 +306,7 @@ export function CardSidebar({
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <rect x="6" y="6" width="12" height="12" rx="1" />
                 </svg>
-                Stop Timer
+                {t("timer.stop")}
               </button>
             </div>
           ) : (
@@ -312,17 +314,17 @@ export function CardSidebar({
               onClick={handleStartTimer}
               disabled={isTimerForOtherCard}
               className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-dark-hover hover:bg-dark-border disabled:opacity-50 disabled:cursor-not-allowed text-dark-text rounded-lg text-sm transition-colors"
-              title={isTimerForOtherCard ? "Stop the current timer first" : "Start tracking time"}
+              title={t(isTimerForOtherCard ? "timer.stopFirst" : "timer.startHint")}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              {isTimerForOtherCard ? "Timer Running" : "Start Timer"}
+              {t(isTimerForOtherCard ? "timer.running" : "timer.start")}
             </button>
           )}
           {isTimerForOtherCard && (
             <p className="text-xs text-dark-muted mt-1 text-center">
-              Timer running on another task
+              {t("timer.otherRunning")}
             </p>
           )}
         </div>
@@ -332,7 +334,7 @@ export function CardSidebar({
       {cardId && boardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Linked Documents
+            {t("docs.linked")}
           </label>
           <LinkedDocuments
             cardId={cardId}
@@ -346,7 +348,7 @@ export function CardSidebar({
       {cardId && boardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Linked Canvases
+            {t("canvas.linked")}
           </label>
           <LinkedCanvases
             cardId={cardId}

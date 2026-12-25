@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
@@ -23,6 +24,7 @@ export function AssigneeSelect({
   className,
   size = "md",
 }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -120,7 +122,7 @@ export function AssigneeSelect({
               <span className="truncate">{selectedMember.user.name}</span>
             </span>
           ) : (
-            <span className="text-dark-muted">Unassigned</span>
+            <span className="text-dark-muted">{t("common.unassigned")}</span>
           )}
         </span>
 
@@ -150,7 +152,7 @@ export function AssigneeSelect({
       <SelectPopover
         open={isOpen}
         onClose={closeDropdown}
-        title="Assignee"
+        title={t("assignee.title")}
         desktopClassName={clsx(
           "absolute z-50 w-full mt-1",
           "bg-dark-surface border border-dark-border rounded-lg shadow-xl",
@@ -178,7 +180,7 @@ export function AssigneeSelect({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search members..."
+                placeholder={t("assignee.search")}
                 className="w-full pl-8 pr-3 py-1.5 bg-dark-bg border border-dark-border rounded text-sm text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-1 focus:ring-accent"
               />
             </div>
@@ -208,7 +210,7 @@ export function AssigneeSelect({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
-              <span className="flex-1">Unassigned</span>
+              <span className="flex-1">{t("common.unassigned")}</span>
               {!value && (
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -217,7 +219,7 @@ export function AssigneeSelect({
             </button>
 
             {filteredMembers.length === 0 ? (
-              <div className="px-3 py-2 text-sm text-dark-muted">No members found</div>
+              <div className="px-3 py-2 text-sm text-dark-muted">{t("members.none")}</div>
             ) : (
               filteredMembers.map((member) => {
                 if (!member.user) return null;

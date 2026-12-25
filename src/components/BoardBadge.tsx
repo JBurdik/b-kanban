@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -51,6 +52,7 @@ export function BoardBadgeEditor({
   currentColor,
   onClose,
 }: BoardBadgeEditorProps) {
+  const { t } = useT();
   const setBadge = useMutation(api.boards.setBadge);
   const popoverRef = useRef<HTMLDivElement>(null);
 
@@ -102,13 +104,13 @@ export function BoardBadgeEditor({
   const form = (
     <>
       <div className="p-3 border-b border-dark-border">
-        <p className="text-sm text-dark-text font-medium mb-2">Board badge</p>
+        <p className="text-sm text-dark-text font-medium mb-2">{t("badge.title")}</p>
         <input
           type="text"
           value={text}
           maxLength={24}
           autoFocus
-          placeholder="e.g. Beta, Internal"
+          placeholder={t("badge.placeholder")}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") handleSave();
@@ -117,14 +119,14 @@ export function BoardBadgeEditor({
         />
         {/* Preview */}
         <div className="mt-2 flex items-center gap-2">
-          <span className="text-xs text-dark-muted">Preview:</span>
-          <BoardBadge text={text.trim() || "Badge"} color={color} />
+          <span className="text-xs text-dark-muted">{t("ui.preview")}</span>
+          <BoardBadge text={text.trim() || t("badge.default")} color={color} />
         </div>
       </div>
 
       {/* Color palette */}
       <div className="p-3 border-b border-dark-border">
-        <p className="text-xs text-dark-muted mb-2 font-medium">Color</p>
+        <p className="text-xs text-dark-muted mb-2 font-medium">{t("labels.color")}</p>
         <div className="grid grid-cols-5 gap-2">
           {Object.entries(BADGE_COLORS).map(([key, classes]) => (
             <button
@@ -147,7 +149,7 @@ export function BoardBadgeEditor({
             disabled={saving}
             className="text-xs text-dark-muted hover:text-red-400 transition-colors disabled:opacity-50"
           >
-            Remove badge
+            {t("badge.remove")}
           </button>
         ) : (
           <span />
@@ -157,7 +159,7 @@ export function BoardBadgeEditor({
           disabled={saving}
           className="px-4 py-2 bg-accent text-white text-sm rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
         >
-          Save
+          {t("common.save")}
         </button>
       </div>
     </>

@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";
@@ -38,10 +40,10 @@ interface Props {
   onOpenMembers: () => void;
 }
 
-const filterOptions: { value: FilterOption; label: string }[] = [
-  { value: "all", label: "All Tasks" },
-  { value: "my-tasks", label: "My Tasks" },
-  { value: "unassigned", label: "Unassigned" },
+const filterOptions: { value: FilterOption; label: Key }[] = [
+  { value: "all", label: "filter.all" as const },
+  { value: "my-tasks", label: "boards.myTasks" as const },
+  { value: "unassigned", label: "common.unassigned" as const },
 ];
 
 export function MobileBoardBar({
@@ -64,6 +66,7 @@ export function MobileBoardBar({
   onOpenVersions,
   onOpenMembers,
 }: Props) {
+  const { t } = useT();
   const [filterOpen, setFilterOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
@@ -101,7 +104,7 @@ export function MobileBoardBar({
         <div className="h-14 flex items-stretch justify-around">
           {/* View toggle */}
           <TabButton
-            label={viewMode === "board" ? "Board" : "Table"}
+            label={t(viewMode === "board" ? "view.board" : "view.table")}
             onClick={() =>
               onViewModeChange(viewMode === "board" ? "table" : "board")
             }
@@ -116,7 +119,7 @@ export function MobileBoardBar({
 
           {/* Filter */}
           <TabButton
-            label="Filter"
+            label={t("mobile.filter")}
             onClick={() => setFilterOpen(true)}
             badge={activeFilters || undefined}
             icon={
@@ -128,7 +131,7 @@ export function MobileBoardBar({
           {canEdit && (
             <button
               onClick={openAdd}
-              aria-label="Add card"
+              aria-label={t("card.add")}
               className="flex-1 flex items-center justify-center"
             >
               <span className="-mt-5 w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center shadow-lg shadow-accent/30 active:scale-95 transition-transform">
@@ -151,7 +154,7 @@ export function MobileBoardBar({
 
           {/* Search */}
           <TabButton
-            label="Find"
+            label={t("mobile.find")}
             onClick={onSearch}
             icon={
               <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -160,7 +163,7 @@ export function MobileBoardBar({
 
           {/* More */}
           <TabButton
-            label="More"
+            label={t("mobile.more")}
             onClick={() => setMoreOpen(true)}
             icon={
               <path d="M4 6h16M4 12h16M4 18h16" />
@@ -173,7 +176,7 @@ export function MobileBoardBar({
       <BottomSheet
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
-        title="Filter tasks"
+        title={t("mobile.filterTasks")}
       >
         <div className="space-y-1">
           {filterOptions.map((opt) => {
@@ -197,7 +200,7 @@ export function MobileBoardBar({
                     : "text-dark-text hover:bg-dark-hover"
                 )}
               >
-                <span className="text-sm font-medium">{opt.label}</span>
+                <span className="text-sm font-medium">{t(opt.label)}</span>
                 <span
                   className={clsx(
                     "text-xs px-2 py-0.5 rounded-full",
@@ -214,7 +217,7 @@ export function MobileBoardBar({
         {versions.length > 0 && (
           <div className="mt-3 pt-3 border-t border-dark-border">
             <p className="px-3 pb-1 text-xs font-semibold text-dark-muted">
-              Version
+              {t("versions.label")}
             </p>
             <div className="flex flex-wrap gap-2 px-1">
               <button
@@ -226,7 +229,7 @@ export function MobileBoardBar({
                     : "border-dark-border text-dark-muted"
                 )}
               >
-                All
+                {t("common.all")}
               </button>
               {versions.map((v) => (
                 <button
@@ -255,7 +258,7 @@ export function MobileBoardBar({
       <BottomSheet
         open={addOpen}
         onClose={() => setAddOpen(false)}
-        title="New card"
+        title={t("mobile.newCard")}
       >
         <div className="space-y-3 px-1">
           <input
@@ -265,7 +268,7 @@ export function MobileBoardBar({
             onKeyDown={(e) => {
               if (e.key === "Enter") handleAdd();
             }}
-            placeholder="Card title"
+            placeholder={t("card.titlePlaceholder")}
             autoFocus
             className="w-full px-3 py-3 bg-dark-bg border border-dark-border rounded-lg text-base text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent"
           />
@@ -293,7 +296,7 @@ export function MobileBoardBar({
             disabled={!newTitle.trim()}
             className="w-full"
           >
-            Add card
+            {t("card.add")}
           </Button>
         </div>
       </BottomSheet>
@@ -302,12 +305,12 @@ export function MobileBoardBar({
       <BottomSheet
         open={moreOpen}
         onClose={() => setMoreOpen(false)}
-        title="Board tools"
+        title={t("mobile.tools")}
       >
         <div className="space-y-1">
           {canManage && (
             <SheetRow
-              label="Labels"
+              label={t("labels.title")}
               onClick={() => {
                 setMoreOpen(false);
                 onOpenLabels();
@@ -317,7 +320,7 @@ export function MobileBoardBar({
           )}
           {canManage && (
             <SheetRow
-              label="Versions"
+              label={t("mobile.versions")}
               onClick={() => {
                 setMoreOpen(false);
                 onOpenVersions();
@@ -344,10 +347,10 @@ export function MobileBoardBar({
                 d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
               />
             </svg>
-            <span className="text-sm font-medium">Secrets</span>
+            <span className="text-sm font-medium">{t("ui.secrets")}</span>
           </Link>
           <SheetRow
-            label={`${memberCount} members`}
+            label={t("common.members", { count: memberCount })}
             onClick={() => {
               setMoreOpen(false);
               onOpenMembers();

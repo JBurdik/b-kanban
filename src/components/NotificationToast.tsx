@@ -1,3 +1,5 @@
+import { notificationText } from "@/i18n/notificationText";
+import { useT } from "@/i18n/LanguageContext";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
@@ -12,7 +14,7 @@ interface NotificationFromQuery {
   type: NotificationType;
   boardId: Id<"boards">;
   message?: string;
-  card: { slug: string } | null;
+  card: { slug: string; title: string } | null;
   fromUser: { name: string } | null;
 }
 
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export function NotificationToast({ userEmail: _userEmail }: Props) {
+  const { t } = useT();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const seenIdsRef = useRef<Set<string>>(new Set());
   const initialLoadRef = useRef(true);
@@ -62,17 +65,17 @@ export function NotificationToast({ userEmail: _userEmail }: Props) {
     // Create toasts for new notifications
     const newToasts: Toast[] = newNotifications.map((n: NotificationFromQuery) => ({
       id: n._id,
-      message: n.message || getDefaultMessage(n.type),
+      message: notificationText(n, t),
       cardSlug: n.card?.slug || "",
       boardId: n.boardId,
-      fromUserName: n.fromUser?.name || "Someone",
+      fromUserName: n.fromUser?.name || t("common.someone"),
       type: n.type,
     }));
 
     if (newToasts.length > 0) {
       setToasts((prev) => [...prev, ...newToasts]);
     }
-  }, [notifications]);
+  }, [notifications, t]);
 
   // Auto-dismiss toasts after 5 seconds
   useEffect(() => {
@@ -111,7 +114,7 @@ export function NotificationToast({ userEmail: _userEmail }: Props) {
                   onClick={() => dismissToast(toast.id)}
                   className="text-xs text-accent hover:text-accent/80 mt-1 inline-block"
                 >
-                  View card
+                  {t("notifications.viewCard")}
                 </Link>
               )}
             </div>
@@ -128,21 +131,6 @@ export function NotificationToast({ userEmail: _userEmail }: Props) {
       ))}
     </div>
   );
-}
-
-function getDefaultMessage(type: string): string {
-  switch (type) {
-    case "assigned":
-      return "You were assigned to a task";
-    case "mentioned":
-      return "You were mentioned";
-    case "commented":
-      return "Someone commented on your task";
-    case "card_updated":
-      return "A task was updated";
-    default:
-      return "You have a notification";
-  }
 }
 
 function getIcon(type: string) {

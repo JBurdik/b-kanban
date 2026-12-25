@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
 import type { Id } from "convex/_generated/dataModel";
@@ -30,13 +31,14 @@ function isImage(mimeType: string): boolean {
 }
 
 export function AttachmentList({ cardId, readOnly = false }: Props) {
+  const { t } = useT();
   const { open: openLightbox } = useImageLightbox();
 
   const attachments = useQuery(api.attachments.list, { cardId });
   const deleteAttachment = useMutation(api.attachments.remove);
 
   const handleDelete = async (attachmentId: Id<"attachments">, fileName: string) => {
-    if (confirm(`Delete ${fileName}?`)) {
+    if (confirm(t("attachments.deleteConfirm", { name: fileName }))) {
       await deleteAttachment({ attachmentId });
     }
   };
@@ -62,7 +64,7 @@ export function AttachmentList({ cardId, readOnly = false }: Props) {
       )}
 
       {attachments.length === 0 && readOnly && (
-        <p className="text-dark-muted text-sm italic">No attachments</p>
+        <p className="text-dark-muted text-sm italic">{t("ui.no_attachments")}</p>
       )}
 
       {/* Image previews */}

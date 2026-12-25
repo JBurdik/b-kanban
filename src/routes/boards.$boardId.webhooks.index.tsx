@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -27,6 +28,7 @@ const TYPE_COLORS: Record<string, { bg: string; text: string }> = {
 };
 
 function WebhooksPage() {
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const { userEmail, isLoading: userLoading, session } = useConvexUser();
 
@@ -82,9 +84,9 @@ function WebhooksPage() {
   if (!board) {
     return (
       <div className="flex flex-col items-center justify-center h-screen">
-        <p className="text-dark-muted mb-4">Board not found</p>
+        <p className="text-dark-muted mb-4">{t("ui.board_not_found")}</p>
         <Link to="/boards" className="btn-primary">
-          Back to boards
+          {t("board.backToBoards")}
         </Link>
       </div>
     );
@@ -166,19 +168,19 @@ function WebhooksPage() {
   };
 
   const formatTime = (ts?: number) => {
-    if (!ts) return "Never";
+    if (!ts) return t("common.never");
     const d = new Date(ts);
-    return d.toLocaleDateString() + " " + d.toLocaleTimeString();
+    return d.toLocaleDateString(lang) + " " + d.toLocaleTimeString(lang);
   };
 
   const getStatusBadge = (status?: number) => {
     if (status === undefined || status === null) {
-      return <span className="text-xs px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400">Never</span>;
+      return <span className="text-xs px-2 py-0.5 rounded-full bg-gray-500/20 text-gray-400">{t("ui.never")}</span>;
     }
     if (status >= 200 && status < 300) {
       return <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/20 text-green-400">{status}</span>;
     }
-    return <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">{status || "Error"}</span>;
+    return <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">{status || t("ui.error")}</span>;
   };
 
   return (
@@ -198,7 +200,7 @@ function WebhooksPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-semibold">{board.name}</h1>
             <span className="text-dark-muted">/</span>
-            <span className="text-lg text-dark-muted">Webhooks</span>
+            <span className="text-lg text-dark-muted">{t("ui.webhooks")}</span>
           </div>
         </div>
 
@@ -219,9 +221,9 @@ function WebhooksPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-semibold">Webhooks</h2>
+              <h2 className="text-xl font-semibold">{t("ui.webhooks")}</h2>
               <p className="text-sm text-dark-muted mt-1">
-                Send real-time notifications to external services when events happen on this board.
+                {t("webhooks.hint")}
               </p>
             </div>
             {canManage && !showForm && (
@@ -232,7 +234,7 @@ function WebhooksPage() {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
-                Add Webhook
+                {t("webhooks.add")}
               </button>
             )}
           </div>
@@ -241,18 +243,18 @@ function WebhooksPage() {
           {showForm && canManage && (
             <div className="bg-dark-surface border border-dark-border rounded-xl p-6 mb-6">
               <h3 className="text-lg font-medium mb-4">
-                {editingId ? "Edit Webhook" : "New Webhook"}
+                {t(editingId ? "webhooks.edit" : "webhooks.new")}
               </h3>
 
               <div className="space-y-4">
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-1">Name</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-1">{t("ui.name")}</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
-                    placeholder="My Webhook"
+                    placeholder={t("webhooks.namePlaceholder")}
                     className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder:text-dark-muted/50 focus:outline-none focus:border-accent"
                   />
                 </div>
@@ -271,7 +273,7 @@ function WebhooksPage() {
 
                 {/* Type */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-1">Type</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-1">{t("ui.type")}</label>
                   <div className="flex gap-2">
                     {(["generic", "slack", "discord"] as const).map((t) => (
                       <button
@@ -291,7 +293,7 @@ function WebhooksPage() {
 
                 {/* Events */}
                 <div>
-                  <label className="block text-sm font-medium text-dark-muted mb-2">Events</label>
+                  <label className="block text-sm font-medium text-dark-muted mb-2">{t("ui.events")}</label>
                   <div className="flex flex-wrap gap-2">
                     {AVAILABLE_EVENTS.map((event) => (
                       <button
@@ -313,13 +315,13 @@ function WebhooksPage() {
                 {formData.type === "generic" && (
                   <div>
                     <label className="block text-sm font-medium text-dark-muted mb-1">
-                      Secret {editingId && <span className="text-dark-muted/50">(leave empty to keep current)</span>}
+                      {t("ui.secret")} {editingId && <span className="text-dark-muted/50">{t("ui.leave_empty_to_keep_current")}</span>}
                     </label>
                     <input
                       type="password"
                       value={formData.secret}
                       onChange={(e) => setFormData((p) => ({ ...p, secret: e.target.value }))}
-                      placeholder="Optional signing secret"
+                      placeholder={t("webhooks.secretPlaceholder")}
                       className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text placeholder:text-dark-muted/50 focus:outline-none focus:border-accent"
                     />
                   </div>
@@ -332,13 +334,13 @@ function WebhooksPage() {
                     disabled={!formData.name || !formData.url || formData.events.length === 0}
                     className="px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {editingId ? "Save Changes" : "Create Webhook"}
+                    {t(editingId ? "common.saveChanges" : "webhooks.create")}
                   </button>
                   <button
                     onClick={resetForm}
                     className="px-4 py-2 border border-dark-border text-dark-muted rounded-lg hover:bg-dark-hover hover:text-dark-text transition-colors text-sm"
                   >
-                    Cancel
+                    {t("common.cancel")}
                   </button>
                 </div>
               </div>
@@ -355,8 +357,8 @@ function WebhooksPage() {
               <svg className="w-12 h-12 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
-              <p className="text-lg font-medium mb-1">No webhooks configured</p>
-              <p className="text-sm">Add a webhook to get notified about board events.</p>
+              <p className="text-lg font-medium mb-1">{t("ui.no_webhooks_configured")}</p>
+              <p className="text-sm">{t("webhooks.emptyHint")}</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -373,7 +375,7 @@ function WebhooksPage() {
                           {webhook.type.charAt(0).toUpperCase() + webhook.type.slice(1)}
                         </span>
                         {!webhook.isActive && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400">Inactive</span>
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400">{t("ui.inactive")}</span>
                         )}
                       </div>
                       <p className="text-sm text-dark-muted truncate mb-2">{webhook.url}</p>
@@ -392,7 +394,7 @@ function WebhooksPage() {
 
                       {/* Status */}
                       <div className="flex items-center gap-3 text-xs text-dark-muted">
-                        <span>Last triggered: {formatTime(webhook.lastTriggeredAt)}</span>
+                        <span>{t("webhooks.lastTriggered")} {formatTime(webhook.lastTriggeredAt)}</span>
                         {getStatusBadge(webhook.lastStatus)}
                       </div>
                     </div>
@@ -406,7 +408,7 @@ function WebhooksPage() {
                           className={`relative w-10 h-5 rounded-full transition-colors ${
                             webhook.isActive ? "bg-accent" : "bg-dark-border"
                           }`}
-                          title={webhook.isActive ? "Disable" : "Enable"}
+                          title={t(webhook.isActive ? "common.disable" : "common.enable")}
                         >
                           <span
                             className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${
@@ -420,7 +422,7 @@ function WebhooksPage() {
                           onClick={() => handleTest(webhook._id)}
                           disabled={testingId === webhook._id}
                           className="p-1.5 rounded-lg text-dark-muted hover:text-dark-text hover:bg-dark-hover transition-colors disabled:opacity-50"
-                          title="Send test event"
+                          title={t("webhooks.test")}
                         >
                           {testingId === webhook._id ? (
                             <div className="w-4 h-4 border-2 border-accent border-t-transparent rounded-full animate-spin" />
@@ -436,7 +438,7 @@ function WebhooksPage() {
                         <button
                           onClick={() => handleEdit(webhook)}
                           className="p-1.5 rounded-lg text-dark-muted hover:text-dark-text hover:bg-dark-hover transition-colors"
-                          title="Edit"
+                          title={t("common.edit")}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -448,7 +450,7 @@ function WebhooksPage() {
                           onClick={() => handleDelete(webhook._id)}
                           disabled={deletingId === webhook._id}
                           className="p-1.5 rounded-lg text-dark-muted hover:text-red-400 hover:bg-dark-hover transition-colors disabled:opacity-50"
-                          title="Delete"
+                          title={t("common.delete")}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />

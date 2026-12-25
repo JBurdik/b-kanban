@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
@@ -42,6 +43,7 @@ export function StatusSelect({
   className,
   size = "md",
 }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
@@ -105,7 +107,7 @@ export function StatusSelect({
               <span className={selectedColor?.text}>{selectedColumn.name}</span>
             </span>
           ) : (
-            <span className="text-dark-muted">Select status...</span>
+            <span className="text-dark-muted">{t("status.select")}</span>
           )}
         </span>
 
@@ -123,7 +125,7 @@ export function StatusSelect({
       <SelectPopover
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        title="Status"
+        title={t("status.title")}
         desktopClassName={clsx(
           "absolute z-50 w-full mt-1 py-1",
           "bg-dark-surface border border-dark-border rounded-lg shadow-xl",
@@ -131,7 +133,7 @@ export function StatusSelect({
         )}
       >
           {columns.length === 0 ? (
-            <div className="px-3 py-2 text-sm text-dark-muted">No columns</div>
+            <div className="px-3 py-2 text-sm text-dark-muted">{t("status.noColumns")}</div>
           ) : (
             columns.map((column) => {
               const isSelected = column._id === value;

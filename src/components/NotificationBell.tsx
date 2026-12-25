@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -5,6 +6,7 @@ import { useConvexUser } from "@/hooks/useConvexUser";
 import { NotificationPanel } from "./NotificationPanel";
 
 export function NotificationBell() {
+  const { t } = useT();
   const { session } = useConvexUser();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -20,7 +22,7 @@ export function NotificationBell() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="relative p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-        title="Notifications"
+        title={t("notifications.title")}
       >
         <svg
           className="w-5 h-5"

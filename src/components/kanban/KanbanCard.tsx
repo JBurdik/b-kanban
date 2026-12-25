@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useMemo } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -49,6 +50,7 @@ export function KanbanCard({
   onCardDoubleClick,
   viewers,
 }: Props) {
+  const { t, lang } = useT();
   const navigate = useNavigate();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -245,7 +247,7 @@ export function KanbanCard({
             <PriorityBadge priority={card.priority} size="sm" />
             {card.dueDate && (
               <span className="text-xs text-dark-muted">
-                {formatDate(card.dueDate)}
+                {formatDate(card.dueDate, lang)}
               </span>
             )}
           </div>
@@ -269,9 +271,9 @@ export function KanbanCard({
         open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         onConfirm={handleConfirmDelete}
-        title="Archive Card"
-        message={`Are you sure you want to archive "${card.title}"? You can restore it from the Archive page.`}
-        confirmText="Archive"
+        title={t("card.archive")}
+        message={t("card.archiveConfirm", { title: card.title })}
+        confirmText={t("common.archive")}
         variant="danger"
         loading={isDeleting}
       />
@@ -282,6 +284,7 @@ export function KanbanCard({
 const MAX_VIEWER_BADGES = 3;
 
 function ViewerBadge({ viewers }: { viewers: CardViewer[] }) {
+  const { t } = useT();
   const [showTooltip, setShowTooltip] = useState(false);
   const visible = viewers.slice(0, MAX_VIEWER_BADGES);
   const overflow = viewers.length - MAX_VIEWER_BADGES;
@@ -311,7 +314,7 @@ function ViewerBadge({ viewers }: { viewers: CardViewer[] }) {
       </div>
       {showTooltip && (
         <div className="absolute top-full right-0 mt-1 px-2 py-1 text-xs text-dark-text bg-dark-surface border border-dark-border rounded shadow-lg whitespace-nowrap z-50">
-          {viewers.map((v) => v.userName).join(", ")} viewing
+          {t("card.viewing", { names: viewers.map((v) => v.userName).join(", ") })}
         </div>
       )}
     </div>

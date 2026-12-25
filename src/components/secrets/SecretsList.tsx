@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useCallback, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -39,6 +40,7 @@ interface SecretsListProps {
 }
 
 export function SecretsList({ boardId, canManage }: SecretsListProps) {
+  const { t } = useT();
   const { session } = useConvexUser();
   const secrets = useQuery(api.secrets.list, session ? { boardId } : "skip");
   const groups = useQuery(api.secretGroups.list, session ? { boardId } : "skip");
@@ -130,7 +132,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
         );
 
         if (!isValid) {
-          setPassphraseError("Incorrect passphrase");
+          setPassphraseError(t("secrets.wrongPassphrase"));
           setIsValidating(false);
           return;
         }
@@ -151,7 +153,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
         setPendingBulkData(null);
       }
     } catch {
-      setPassphraseError("Failed to verify passphrase");
+      setPassphraseError(t("secrets.verifyFailed"));
     } finally {
       setIsValidating(false);
     }
@@ -269,7 +271,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
 
   // Handle delete secret
   const handleDeleteSecret = async (secretId: Id<"secrets">) => {
-    if (!confirm("Are you sure you want to delete this secret? This cannot be undone.")) {
+    if (!confirm(t("secrets.deleteConfirm"))) {
       return;
     }
 
@@ -323,7 +325,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
   };
 
   const handleDeleteGroup = async (groupId: Id<"secretGroups">) => {
-    if (!confirm("Delete this group? Secrets will be moved to 'Ungrouped'.")) return;
+    if (!confirm(t("secrets.deleteGroupConfirm"))) return;
     try {
       await deleteGroup({ groupId });
     } catch (error) {
@@ -395,7 +397,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <h2 className="text-lg font-semibold text-dark-text">Secrets</h2>
+          <h2 className="text-lg font-semibold text-dark-text">{t("nav.secrets")}</h2>
           {hasSecrets && (
             <>
               <button
@@ -417,7 +419,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                         d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"
                       />
                     </svg>
-                    Unlocked
+                    {t("secrets.unlocked")}
                   </>
                 ) : (
                   <>
@@ -429,7 +431,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                         d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                       />
                     </svg>
-                    Locked
+                    {t("secrets.locked")}
                   </>
                 )}
               </button>
@@ -444,7 +446,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                       : "text-dark-muted hover:text-dark-text"
                   )}
                 >
-                  Grouped
+                  {t("secrets.grouped")}
                 </button>
                 <button
                   onClick={() => setViewMode("flat")}
@@ -455,7 +457,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                       : "text-dark-muted hover:text-dark-text"
                   )}
                 >
-                  Flat
+                  {t("secrets.flat")}
                 </button>
               </div>
             </>
@@ -480,13 +482,13 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
                 />
               </svg>
-              Bulk Import
+              {t("secrets.bulk")}
             </Button>
             <Button onClick={openCreateModal} size="sm">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
-              Add Secret
+              {t("secrets.add")}
             </Button>
           </div>
         )}
@@ -508,7 +510,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                     setNewGroupName("");
                   }
                 }}
-                placeholder="Group name..."
+                placeholder={t("secrets.groupName")}
                 className="px-2 py-1 text-sm bg-dark-bg border border-dark-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent"
                 autoFocus
               />
@@ -540,7 +542,7 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
-              Add Group
+              {t("secrets.addGroup")}
             </button>
           )}
         </div>
@@ -581,9 +583,9 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: group?.color || "#6b7280" }}
                         />
-                        <span className="font-medium text-dark-text">{groupName}</span>
+                        <span className="font-medium text-dark-text">{groupName === "Ungrouped" && !group ? t("secrets.ungrouped") : groupName}</span>
                         <span className="text-xs text-dark-muted">
-                          {groupSecrets.length} secret{groupSecrets.length !== 1 ? "s" : ""}
+                          {t("secrets.count", { count: groupSecrets.length })}
                         </span>
                       </div>
                       {canManage && group && (
@@ -612,16 +614,16 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
                         <thead>
                           <tr className="border-t border-dark-border bg-dark-bg/30">
                             <th className="px-4 py-2 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                              Name
+                              {t("table.name")}
                             </th>
                             <th className="px-4 py-2 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                              Value
+                              {t("secrets.value")}
                             </th>
                             <th className="px-4 py-2 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                              Created By
+                              {t("secrets.createdBy")}
                             </th>
                             <th className="px-4 py-2 text-left text-xs font-medium text-dark-muted uppercase tracking-wider w-24">
-                              Actions
+                              {t("table.actions")}
                             </th>
                           </tr>
                         </thead>
@@ -657,19 +659,19 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
               <thead>
                 <tr className="border-b border-dark-border bg-dark-bg/50">
                   <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                    Name
+                    {t("table.name")}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                    Value
+                    {t("secrets.value")}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                    Group
+                    {t("secrets.group")}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wider">
-                    Created By
+                    {t("secrets.createdBy")}
                   </th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wider w-24">
-                    Actions
+                    {t("table.actions")}
                   </th>
                 </tr>
               </thead>
@@ -708,13 +710,13 @@ export function SecretsList({ boardId, canManage }: SecretsListProps) {
               />
             </svg>
           </div>
-          <h3 className="text-dark-text font-medium mb-1">No secrets yet</h3>
+          <h3 className="text-dark-text font-medium mb-1">{t("secrets.empty")}</h3>
           <p className="text-dark-muted text-sm mb-4">
-            Store encrypted API keys, credentials, and other sensitive data
+            {t("secrets.emptyHint")}
           </p>
           {canManage && (
             <Button onClick={openCreateModal} size="sm">
-              Add First Secret
+              {t("secrets.addFirst")}
             </Button>
           )}
         </div>

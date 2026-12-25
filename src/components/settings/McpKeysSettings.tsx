@@ -1,6 +1,7 @@
 // Settings card: manage per-user API keys for the remote MCP server, and show
 // the one-line command to connect Claude Code over HTTP. Visible on web + desktop.
 
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -52,6 +53,7 @@ The user can specify:
 `;
 
 export function McpKeysSettings({ email }: { email?: string }) {
+  const { t, lang } = useT();
   const { session } = useConvexUser();
   const keys = useQuery(api.mcpKeys.list, session ? {} : "skip");
   const generate = useMutation(api.mcpKeys.generate);
@@ -81,12 +83,9 @@ export function McpKeysSettings({ email }: { email?: string }) {
 
   return (
     <div className="card">
-      <h2 className="font-semibold mb-1">Remote MCP (Claude Code)</h2>
+      <h2 className="font-semibold mb-1">{t("ui.remote_mcp_claude_code")}</h2>
       <p className="text-sm text-dark-muted mb-4">
-        Connect Claude Code to your board over HTTP. Create a key, then run the
-        command below in any terminal. The key authenticates as you — keep it
-        secret. Tools: read/list/create/update tasks, change status, comments,
-        labels, search.
+        {t("mcp.intro")}
       </p>
 
       {error && (
@@ -99,7 +98,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
       {newKey && (
         <div className="mb-4 rounded-lg border border-accent/40 bg-accent/10 px-3 py-3">
           <p className="text-xs font-medium text-dark-text mb-1">
-            New key — copy it now, it won't be shown again:
+            {t("mcp.newKey")}
           </p>
           <div className="flex items-center gap-2 mb-3">
             <code className="flex-1 text-xs bg-dark-bg border border-dark-border rounded px-2 py-1.5 break-all">
@@ -109,11 +108,11 @@ export function McpKeysSettings({ email }: { email?: string }) {
               onClick={() => copy(newKey)}
               className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
             >
-              Copy
+              {t("common.copy")}
             </button>
           </div>
           <p className="text-xs font-medium text-dark-text mb-1">
-            Install command:
+            {t("mcp.installCommand")}
           </p>
           <div className="flex items-center gap-2">
             <code className="flex-1 text-[11px] bg-dark-bg border border-dark-border rounded px-2 py-1.5 break-all">
@@ -123,14 +122,14 @@ export function McpKeysSettings({ email }: { email?: string }) {
               onClick={() => copy(installCommand(newKey))}
               className="text-xs px-3 py-1.5 bg-accent text-white rounded-lg hover:opacity-90 transition-opacity"
             >
-              Copy
+              {t("common.copy")}
             </button>
           </div>
           <button
             onClick={() => setNewKey(null)}
             className="text-[11px] text-dark-muted mt-2 hover:text-dark-text"
           >
-            Done
+            {t("common.done")}
           </button>
         </div>
       )}
@@ -140,7 +139,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Key name (e.g. laptop)"
+          placeholder={t("mcp.keyName")}
           className="flex-1 text-sm bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-dark-text placeholder:text-dark-muted"
           onKeyDown={(e) => e.key === "Enter" && handleCreate()}
         />
@@ -149,17 +148,17 @@ export function McpKeysSettings({ email }: { email?: string }) {
           disabled={busy}
           className="text-sm px-4 py-2 bg-accent text-white rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40"
         >
-          {busy ? "Creating…" : "Create key"}
+          {t(busy ? "mcp.creating" : "mcp.create")}
         </button>
       </div>
 
       {/* Existing keys */}
       <div className="space-y-2">
         {keys === undefined && (
-          <p className="text-xs text-dark-muted">Loading…</p>
+          <p className="text-xs text-dark-muted">{t("common.loading")}</p>
         )}
         {keys && keys.length === 0 && (
-          <p className="text-xs text-dark-muted">No keys yet.</p>
+          <p className="text-xs text-dark-muted">{t("mcp.none")}</p>
         )}
         {keys?.map((k) => (
           <div
@@ -171,23 +170,22 @@ export function McpKeysSettings({ email }: { email?: string }) {
               <span className="text-xs text-dark-muted ml-2">{k.prefix}…</span>
               <span className="text-[11px] text-dark-muted block">
                 {k.lastUsedAt
-                  ? `last used ${new Date(k.lastUsedAt).toLocaleDateString()}`
-                  : "never used"}
+                  ? t("mcp.lastUsed", { date: new Date(k.lastUsedAt).toLocaleDateString(lang) })
+                  : t("mcp.neverUsed")}
               </span>
             </div>
             <button
               onClick={() => email && void revoke({ keyId: k._id })}
               className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-red-400 hover:bg-red-500/10 transition-colors"
             >
-              Revoke
+              {t("mcp.revoke")}
             </button>
           </div>
         ))}
       </div>
 
       <p className="text-[11px] text-dark-muted mt-3">
-        Endpoint: <code>{MCP_URL}</code> · After adding, run <code>/mcp</code> in
-        Claude Code to confirm the tools loaded.
+        Endpoint: <code>{MCP_URL}</code> {t("mcp.verify")}
       </p>
 
       {/* Copyable /bprod skill */}
@@ -198,13 +196,13 @@ export function McpKeysSettings({ email }: { email?: string }) {
             onClick={() => copy(SKILL_BODY)}
             className="text-xs px-3 py-1.5 border border-dark-border text-dark-muted rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
           >
-            Copy
+            {t("common.copy")}
           </button>
         </div>
         <p className="text-xs text-dark-muted mb-2">
-          Optional slash command for Claude Code. Save to{" "}
-          <code>~/.claude/skills/bprod/SKILL.md</code>, then run{" "}
-          <code>/bprod</code> — e.g. "<code>/bprod move PROJ-12 to Done</code>",
+          {t("mcp.skillSave")}{" "}
+          <code>~/.claude/skills/bprod/SKILL.md</code>, {t("mcp.thenRun")}{" "}
+          <code>/bprod</code> — {t("common.eg")} "<code>/bprod move PROJ-12 to Done</code>",
           "<code>/bprod show my tasks</code>", "
           <code>/bprod comment on STAT-7</code>".
         </p>

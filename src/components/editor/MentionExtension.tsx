@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import Mention from "@tiptap/extension-mention";
 import { ReactRenderer } from "@tiptap/react";
 import tippy, { type Instance } from "tippy.js";
@@ -24,6 +25,7 @@ interface MentionListRef {
 
 const MentionList = forwardRef<MentionListRef, MentionListProps>(
   ({ items, command }, ref) => {
+    const { t } = useT();
     const [selectedIndex, setSelectedIndex] = useState(0);
 
     const selectItem = (index: number) => {
@@ -58,7 +60,7 @@ const MentionList = forwardRef<MentionListRef, MentionListProps>(
     if (items.length === 0) {
       return (
         <div className="bg-dark-surface border border-dark-border rounded-lg shadow-xl p-3 w-64">
-          <p className="text-dark-muted text-sm">No members found</p>
+          <p className="text-dark-muted text-sm">{t("members.none")}</p>
         </div>
       );
     }

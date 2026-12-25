@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -6,6 +7,7 @@ import { useConvexUser } from "@/hooks/useConvexUser";
 import { formatTimerDisplay, formatDuration } from "@/lib/timeUtils";
 
 export function TimeTrackerWidget() {
+  const { t } = useT();
   const [description, setDescription] = useState("");
 
   const {
@@ -55,7 +57,7 @@ export function TimeTrackerWidget() {
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
               <rect x="6" y="6" width="12" height="12" rx="1" />
             </svg>
-            Stop
+            {t("timer.stopShort")}
           </button>
         </div>
       ) : (
@@ -66,7 +68,7 @@ export function TimeTrackerWidget() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="What are you working on?"
+            placeholder={t("time.whatNow")}
             className="flex-1 px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-sm text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
           />
           <button
@@ -77,7 +79,7 @@ export function TimeTrackerWidget() {
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
-            Start
+            {t("timer.startShort")}
           </button>
         </div>
       )}
@@ -85,7 +87,7 @@ export function TimeTrackerWidget() {
       {/* Today's total */}
       {todayData && (
         <div className="flex items-center justify-between text-sm">
-          <span className="text-dark-muted">Today</span>
+          <span className="text-dark-muted">{t("ui.today")}</span>
           <span className="font-mono text-accent">
             {formatDuration(todayData.totalMs)}
           </span>

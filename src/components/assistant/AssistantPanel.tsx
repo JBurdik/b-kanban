@@ -1,5 +1,6 @@
 // Codex chat assistant slide-out panel (desktop only).
 
+import { useT } from "@/i18n/LanguageContext";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { marked } from "marked";
@@ -36,6 +37,7 @@ function md(text: string): string {
 }
 
 export function AssistantPanel({ onClose }: { onClose: () => void }) {
+  const { t } = useT();
   const { board, userEmail, activeCard } = useAssistant();
   const [available, setAvailable] = useState<boolean | null>(null);
   const [status, setStatus] = useState<CodexStatus | null>(null);
@@ -263,7 +265,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 h-14 border-b border-dark-border flex-shrink-0">
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-dark-text">Assistant</h2>
+            <h2 className="text-sm font-semibold text-dark-text">{t("assistant.title")}</h2>
             {board && (
               <p className="text-xs text-dark-muted truncate">{board.name}</p>
             )}
@@ -271,7 +273,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
           <button
             onClick={onClose}
             className="p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-            title="Close"
+            title={t("common.close")}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -286,10 +288,9 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
           </div>
         ) : !available ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-2 px-6 text-center">
-            <p className="text-sm font-medium text-dark-text">Desktop app only</p>
+            <p className="text-sm font-medium text-dark-text">{t("assistant.desktopTitle")}</p>
             <p className="text-xs text-dark-muted">
-              The assistant runs the Codex CLI locally, so it's available in the
-              desktop app (run <code>pnpm dev:desktop</code>), not the browser.
+              {t("assistant.desktopOnly")}
             </p>
           </div>
         ) : status === null ? (
@@ -298,7 +299,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
           </div>
         ) : !status.installed ? (
           <Onboarding
-            title="Codex CLI not found"
+            title={t("assistant.noCli")}
             body="Install the OpenAI Codex CLI, then re-check. If it's installed in a non-standard location, set the CODEX_BIN env var to its full path."
             cmd="npm i -g @openai/codex"
             altCmd="brew install codex"
@@ -316,7 +317,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
             <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
               {messages.length === 0 && (
                 <p className="text-sm text-dark-muted text-center mt-8">
-                  Ask me to reword a task, draft a description, or create cards.
+                  {t("assistant.intro")}
                 </p>
               )}
               {messages.map((m) => (
@@ -343,7 +344,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
                     }
                   }}
                   rows={1}
-                  placeholder={streaming ? "Thinking…" : "Message the assistant…"}
+                  placeholder={t(streaming ? "assistant.thinking" : "assistant.message")}
                   disabled={streaming}
                   className="flex-1 resize-none bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-sm text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent max-h-32"
                 />
@@ -352,7 +353,7 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
                   disabled={streaming || !input.trim()}
                   className="px-3 py-2 bg-accent text-white text-sm rounded-lg disabled:opacity-40 hover:opacity-90 transition-opacity"
                 >
-                  Send
+                  {t("common.send")}
                 </button>
               </div>
             </div>
@@ -374,6 +375,7 @@ function MessageBubble({
   onApply: (id: number, p: CardProposal) => void;
   onReject: (id: number) => void;
 }) {
+  const { t } = useT();
   if (msg.role === "user") {
     return (
       <div className="flex justify-end">
@@ -395,7 +397,7 @@ function MessageBubble({
       {(msg.text || msg.streaming) && (
         <div className="max-w-[90%] bg-dark-bg border border-dark-border rounded-lg px-3 py-2 text-sm text-dark-text prose-assistant">
           {msg.streaming && !msg.text ? (
-            <span className="text-dark-muted">Thinking…</span>
+            <span className="text-dark-muted">{t("ui.thinking")}</span>
           ) : (
             <div
               className="prose prose-invert prose-sm max-w-none"
@@ -432,10 +434,11 @@ function ProposalPreview({
   onApply: () => void;
   onReject: () => void;
 }) {
+  const { t } = useT();
   return (
     <div className="border border-accent/40 bg-accent/5 rounded-lg p-3 space-y-2">
       <p className="text-xs font-medium text-dark-muted uppercase tracking-wide">
-        Proposed changes
+        {t("assistant.proposed")}
       </p>
       {proposal.create_cards?.map((c, i) => (
         <div key={i} className="text-sm">
@@ -469,15 +472,15 @@ function ProposalPreview({
           onClick={onApply}
           disabled={!canApply}
           className="flex-1 px-3 py-1.5 bg-accent text-white text-sm rounded-lg disabled:opacity-40 hover:opacity-90 transition-opacity"
-          title={canApply ? undefined : "Open a board to apply changes"}
+          title={canApply ? undefined : t("assistant.openBoard")}
         >
-          Confirm
+          {t("common.confirm")}
         </button>
         <button
           onClick={onReject}
           className="px-3 py-1.5 border border-dark-border text-dark-muted text-sm rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
         >
-          Reject
+          {t("common.reject")}
         </button>
       </div>
     </div>
@@ -497,6 +500,7 @@ function Onboarding({
   altCmd?: string;
   onRecheck: () => void;
 }) {
+  const { t } = useT();
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
       <p className="text-sm font-medium text-dark-text">{title}</p>
@@ -513,7 +517,7 @@ function Onboarding({
         onClick={onRecheck}
         className="mt-2 px-3 py-1.5 bg-accent text-white text-sm rounded-lg hover:opacity-90 transition-opacity"
       >
-        Re-check
+        {t("assistant.recheck")}
       </button>
     </div>
   );
@@ -530,13 +534,12 @@ function ConnectState({
   onConnect: () => void;
   onRecheck: () => void;
 }) {
+  const { t } = useT();
   return (
     <div className="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-sm font-medium text-dark-text">Connect your ChatGPT account</p>
+      <p className="text-sm font-medium text-dark-text">{t("assistant.connectTitle")}</p>
       <p className="text-xs text-dark-muted">
-        Codex uses your ChatGPT subscription. Click Connect to sign in via your
-        browser. If it doesn't open, run <code>codex login</code> in a terminal,
-        then Re-check.
+        {t("assistant.connectHint")}
       </p>
       <div className="flex gap-2">
         <button
@@ -544,13 +547,13 @@ function ConnectState({
           disabled={loggingIn}
           className="px-3 py-1.5 bg-accent text-white text-sm rounded-lg disabled:opacity-40 hover:opacity-90 transition-opacity"
         >
-          {loggingIn ? "Connecting…" : "Connect"}
+          {t(loggingIn ? "assistant.connecting" : "assistant.connect")}
         </button>
         <button
           onClick={onRecheck}
           className="px-3 py-1.5 border border-dark-border text-dark-muted text-sm rounded-lg hover:text-dark-text hover:bg-dark-hover transition-colors"
         >
-          Re-check
+          {t("assistant.recheck")}
         </button>
       </div>
       {loginLog.length > 0 && (

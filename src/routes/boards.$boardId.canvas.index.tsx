@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link, useNavigate } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/canvas/")({
 });
 
 function CanvasListPage() {
+  const { t, lang } = useT();
   const { boardId } = Route.useParams();
   const navigate = useNavigate();
   const { isLoading, session } = useConvexUser();
@@ -63,9 +65,9 @@ function CanvasListPage() {
             params={{ boardId }}
             className="text-sm text-muted-foreground hover:text-foreground"
           >
-            ← Back to board
+            {t("ui.back_to_board")}
           </Link>
-          <h1 className="text-2xl font-semibold">Canvases</h1>
+          <h1 className="text-2xl font-semibold">{t("ui.canvases")}</h1>
         </div>
 
         {!isCreating && (
@@ -73,7 +75,7 @@ function CanvasListPage() {
             onClick={() => setIsCreating(true)}
             className="px-3 py-1.5 text-sm rounded-md bg-accent text-white hover:opacity-90"
           >
-            New canvas
+            {t("canvas.new")}
           </button>
         )}
       </div>
@@ -88,29 +90,29 @@ function CanvasListPage() {
               if (e.key === "Enter") void handleCreate();
               if (e.key === "Escape") setIsCreating(false);
             }}
-            placeholder="Canvas name"
+            placeholder={t("canvas.name")}
             className="flex-1 px-3 py-1.5 text-sm rounded-md border border-border bg-background"
           />
           <button
             onClick={() => void handleCreate()}
             className="px-3 py-1.5 text-sm rounded-md bg-accent text-white hover:opacity-90"
           >
-            Create
+            {t("common.create")}
           </button>
           <button
             onClick={() => setIsCreating(false)}
             className="px-3 py-1.5 text-sm rounded-md hover:bg-muted"
           >
-            Cancel
+            {t("common.cancel")}
           </button>
         </div>
       )}
 
       {canvases === undefined ? (
-        <div className="text-sm text-muted-foreground">Loading…</div>
+        <div className="text-sm text-muted-foreground">{t("ui.loading")}</div>
       ) : canvases.length === 0 ? (
         <div className="text-sm text-muted-foreground py-12 text-center">
-          No canvases yet. Create one to start drawing.
+          {t("canvas.empty")}
         </div>
       ) : (
         <ul className="divide-y divide-border rounded-md border border-border">
@@ -123,7 +125,7 @@ function CanvasListPage() {
               >
                 <span className="text-sm font-medium">{canvas.name}</span>
                 <span className="text-xs text-muted-foreground">
-                  {new Date(canvas.updatedAt).toLocaleDateString()}
+                  {new Date(canvas.updatedAt).toLocaleDateString(lang)}
                 </span>
               </Link>
             </li>

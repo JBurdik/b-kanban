@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function FileUpload({ cardId }: Props) {
+  const { t } = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -58,7 +60,7 @@ export function FileUpload({ cardId }: Props) {
         await uploadFile(file);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed");
+      setError(err instanceof Error ? err.message : t("upload.failed"));
     } finally {
       setIsUploading(false);
       // Clear input
@@ -105,14 +107,14 @@ export function FileUpload({ cardId }: Props) {
       {isUploading ? (
         <div className="flex items-center justify-center gap-2 text-dark-muted">
           <div className="animate-spin w-4 h-4 border-2 border-accent border-t-transparent rounded-full" />
-          <span className="text-sm">Uploading...</span>
+          <span className="text-sm">{t("ui.uploading")}</span>
         </div>
       ) : (
         <div className="text-dark-muted">
           <svg className="w-8 h-8 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
           </svg>
-          <p className="text-sm">Drop files here or click to upload</p>
+          <p className="text-sm">{t("upload.drop")}</p>
         </div>
       )}
       {error && (

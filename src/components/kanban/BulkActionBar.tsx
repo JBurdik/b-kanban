@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -17,6 +18,7 @@ export function BulkActionBar({
   onClearSelection,
   boardId,
 }: Props) {
+  const { t } = useT();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [showPriorityDropdown, setShowPriorityDropdown] = useState(false);
@@ -98,7 +100,7 @@ export function BulkActionBar({
       <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-dark-surface border border-dark-border rounded-xl shadow-2xl px-4 py-3 flex items-center gap-3">
         {/* Selection count */}
         <span className="text-sm font-medium text-dark-text whitespace-nowrap">
-          {selectedCount} card{selectedCount !== 1 ? "s" : ""} selected
+          {t("bulk.selected", { count: selectedCount })}
         </span>
 
         <div className="w-px h-6 bg-dark-border" />
@@ -116,7 +118,7 @@ export function BulkActionBar({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
             </svg>
-            Priority
+            {t("priority.label")}
           </button>
           {showPriorityDropdown && (
             <div className="absolute bottom-full mb-2 left-0 bg-dark-surface border border-dark-border rounded-lg shadow-xl py-1 min-w-[120px]">
@@ -125,21 +127,21 @@ export function BulkActionBar({
                 className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-blue-400" />
-                Low
+                {t("priority.Low")}
               </button>
               <button
                 onClick={() => handlePriority("medium")}
                 className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-yellow-400" />
-                Medium
+                {t("priority.Medium")}
               </button>
               <button
                 onClick={() => handlePriority("high")}
                 className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors flex items-center gap-2"
               >
                 <span className="w-2 h-2 rounded-full bg-red-400" />
-                High
+                {t("priority.High")}
               </button>
             </div>
           )}
@@ -158,7 +160,7 @@ export function BulkActionBar({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" />
             </svg>
-            Version
+            {t("versions.label")}
           </button>
           {showVersionDropdown && (
             <div className="absolute bottom-full mb-2 left-0 bg-dark-surface border border-dark-border rounded-lg shadow-xl py-1 min-w-[140px] max-h-48 overflow-y-auto">
@@ -166,7 +168,7 @@ export function BulkActionBar({
                 onClick={() => handleVersion(undefined)}
                 className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors text-dark-muted"
               >
-                No version
+                {t("versions.none")}
               </button>
               {versions?.map((version) => (
                 <button
@@ -194,7 +196,7 @@ export function BulkActionBar({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
             </svg>
-            Labels
+            {t("labels.title")}
           </button>
           {showLabelDropdown && (
             <div className="absolute bottom-full mb-2 left-0 bg-dark-surface border border-dark-border rounded-lg shadow-xl py-1 min-w-[180px] max-h-48 overflow-y-auto">
@@ -204,13 +206,13 @@ export function BulkActionBar({
                   onClick={() => setLabelRemoveMode(false)}
                   className={`text-xs px-2 py-0.5 rounded ${!labelRemoveMode ? "bg-accent text-white" : "text-dark-muted hover:text-dark-text"}`}
                 >
-                  Add
+                  {t("common.add")}
                 </button>
                 <button
                   onClick={() => setLabelRemoveMode(true)}
                   className={`text-xs px-2 py-0.5 rounded ${labelRemoveMode ? "bg-red-500 text-white" : "text-dark-muted hover:text-dark-text"}`}
                 >
-                  Remove
+                  {t("common.remove")}
                 </button>
               </div>
               {labels?.map((label) => (
@@ -227,7 +229,7 @@ export function BulkActionBar({
                 </button>
               ))}
               {(!labels || labels.length === 0) && (
-                <div className="px-3 py-2 text-sm text-dark-muted">No labels</div>
+                <div className="px-3 py-2 text-sm text-dark-muted">{t("ui.no_labels")}</div>
               )}
             </div>
           )}
@@ -248,7 +250,7 @@ export function BulkActionBar({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-            Move to
+            {t("bulk.moveTo")}
           </button>
           {showMoveDropdown && (
             <div className="absolute bottom-full mb-2 left-0 bg-dark-surface border border-dark-border rounded-lg shadow-xl py-1 min-w-[140px] max-h-48 overflow-y-auto">
@@ -262,7 +264,7 @@ export function BulkActionBar({
                 </button>
               ))}
               {(!board?.columns || board.columns.length === 0) && (
-                <div className="px-3 py-2 text-sm text-dark-muted">No columns</div>
+                <div className="px-3 py-2 text-sm text-dark-muted">{t("ui.no_columns")}</div>
               )}
             </div>
           )}
@@ -283,7 +285,7 @@ export function BulkActionBar({
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-            Assignee
+            {t("assignee.title")}
           </button>
           {showAssigneeDropdown && (
             <div className="absolute bottom-full mb-2 left-0 bg-dark-surface border border-dark-border rounded-lg shadow-xl py-1 min-w-[160px] max-h-48 overflow-y-auto">
@@ -291,7 +293,7 @@ export function BulkActionBar({
                 onClick={() => handleAssignee(undefined)}
                 className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors text-dark-muted"
               >
-                Unassigned
+                {t("common.unassigned")}
               </button>
               {members?.map((member) => (
                 <button
@@ -299,7 +301,7 @@ export function BulkActionBar({
                   onClick={() => handleAssignee(member.userId)}
                   className="w-full px-3 py-1.5 text-sm text-left hover:bg-dark-hover transition-colors"
                 >
-                  {member.user?.name || member.user?.email || "Unknown"}
+                  {member.user?.name || member.user?.email || t("ui.unknown")}
                 </button>
               ))}
             </div>
@@ -316,7 +318,7 @@ export function BulkActionBar({
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
           </svg>
-          Archive
+          {t("common.archive")}
         </button>
 
         {/* Delete button */}
@@ -327,7 +329,7 @@ export function BulkActionBar({
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
-          Delete
+          {t("common.delete")}
         </button>
 
         <div className="w-px h-6 bg-dark-border" />
@@ -340,7 +342,7 @@ export function BulkActionBar({
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
-          Deselect All
+          {t("bulk.deselect")}
         </button>
       </div>
 
@@ -348,9 +350,9 @@ export function BulkActionBar({
         open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         onConfirm={handleDelete}
-        title="Delete Cards"
-        message={`Are you sure you want to permanently delete ${selectedCount} card${selectedCount !== 1 ? "s" : ""}? This action cannot be undone.`}
-        confirmText="Delete"
+        title={t("bulk.deleteTitle")}
+        message={t("bulk.deleteConfirm", { count: selectedCount })}
+        confirmText={t("common.delete")}
         variant="danger"
         loading={isDeleting}
       />

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuthActions } from "@convex-dev/auth/react";
@@ -7,6 +8,7 @@ export const Route = createFileRoute("/register")({
 });
 
 function RegisterPage() {
+  const { t } = useT();
   const navigate = useNavigate();
   const { signIn } = useAuthActions();
   const [name, setName] = useState("");
@@ -24,7 +26,7 @@ function RegisterPage() {
       await signIn("password", { email, password, name, flow: "signUp" });
       navigate({ to: "/boards" });
     } catch {
-      setError("Failed to create account. The email may already be in use.");
+      setError(t("auth.registerFailed"));
     } finally {
       setLoading(false);
     }
@@ -33,7 +35,7 @@ function RegisterPage() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-3.5rem)] px-4">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-6">Create account</h1>
+        <h1 className="text-2xl font-bold text-center mb-6">{t("ui.create_account")}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
@@ -44,7 +46,7 @@ function RegisterPage() {
 
           <div>
             <label htmlFor="name" className="block text-sm text-dark-muted mb-1">
-              Name
+              {t("auth.name")}
             </label>
             <input
               id="name"
@@ -52,14 +54,14 @@ function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="input"
-              placeholder="John Doe"
+              placeholder={t("auth.namePlaceholder")}
               required
             />
           </div>
 
           <div>
             <label htmlFor="email" className="block text-sm text-dark-muted mb-1">
-              Email
+              {t("auth.email")}
             </label>
             <input
               id="email"
@@ -67,14 +69,14 @@ function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="input"
-              placeholder="you@example.com"
+              placeholder={t("auth.emailPlaceholder")}
               required
             />
           </div>
 
           <div>
             <label htmlFor="password" className="block text-sm text-dark-muted mb-1">
-              Password
+              {t("auth.password")}
             </label>
             <input
               id="password"
@@ -93,14 +95,14 @@ function RegisterPage() {
             disabled={loading}
             className="btn-primary w-full"
           >
-            {loading ? "Creating account..." : "Create account"}
+            {loading ? t("auth.creating") : t("auth.createAccount")}
           </button>
         </form>
 
         <p className="text-center text-dark-muted text-sm mt-6">
-          Already have an account?{" "}
+          {t("auth.hasAccount")}{" "}
           <Link to="/login" className="text-accent hover:underline">
-            Sign in
+            {t("auth.signIn")}
           </Link>
         </p>
       </div>

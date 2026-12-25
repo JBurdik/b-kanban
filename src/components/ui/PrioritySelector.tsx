@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import clsx from "clsx";
 import { PRIORITIES, PRIORITY_CONFIG } from "@/lib/constants";
 import type { Priority } from "@/lib/types";
@@ -37,6 +38,7 @@ export function PrioritySelector({
   className,
   allowNone = false,
 }: PrioritySelectorProps) {
+  const { t } = useT();
   return (
     <div className={clsx("flex gap-1", className)}>
       {allowNone && (
@@ -54,7 +56,7 @@ export function PrioritySelector({
             disabled && "opacity-50 cursor-not-allowed"
           )}
         >
-          None
+          {t("common.none")}
         </button>
       )}
       {PRIORITIES.map((priority) => {
@@ -77,7 +79,7 @@ export function PrioritySelector({
               disabled && "opacity-50 cursor-not-allowed"
             )}
           >
-            {priority}
+            {t(`priority.${priority}`)}
           </button>
         );
       })}

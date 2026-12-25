@@ -16,7 +16,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { user: sessionUser, isLoading, session } = useConvexUser();
   const { signOut } = useAuthActions();
   const userId = sessionUser?.id as Id<"users"> | undefined;
@@ -91,13 +91,13 @@ function ProfilePage() {
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file");
+      alert(t("upload.notImage"));
       return;
     }
 
     // Validate file size (max 5MB)
     if (file.size > 5 * 1024 * 1024) {
-      alert("Image must be less than 5MB");
+      alert(t("upload.max5"));
       return;
     }
 
@@ -123,7 +123,7 @@ function ProfilePage() {
       await saveAvatar({ storageId });
     } catch (err) {
       console.error("Failed to upload avatar:", err);
-      alert("Failed to upload avatar. Please try again.");
+      alert(t("profile.avatarFailed"));
     } finally {
       setIsUploadingAvatar(false);
       // Reset file input
@@ -134,7 +134,7 @@ function ProfilePage() {
   };
 
   const handleRemoveAvatar = async () => {
-    if (!confirm("Remove your custom avatar?")) return;
+    if (!confirm(t("profile.avatarRemove"))) return;
 
     try {
       await removeAvatar({});
@@ -148,12 +148,12 @@ function ProfilePage() {
     setPasswordError("");
 
     if (newPassword !== confirmPassword) {
-      setPasswordError("New passwords do not match");
+      setPasswordError(t("profile.mismatch"));
       return;
     }
 
     if (newPassword.length < 8) {
-      setPasswordError("New password must be at least 8 characters");
+      setPasswordError(t("profile.tooShort"));
       return;
     }
 
@@ -167,7 +167,7 @@ function ProfilePage() {
       setTimeout(() => setPasswordSuccess(false), 3000);
     } catch (err) {
       setPasswordError(
-        err instanceof Error ? err.message : "Failed to change password",
+        err instanceof Error ? err.message : t("profile.changeFailed"),
       );
     } finally {
       setIsChangingPassword(false);
@@ -177,12 +177,12 @@ function ProfilePage() {
   const handleDeleteAccount = async () => {
     if (
       confirm(
-        "Are you sure you want to delete your account? This action cannot be undone.",
+        t("profile.deleteConfirm"),
       )
     ) {
       if (
         confirm(
-          "This will permanently delete all your data including boards and cards. Proceed?",
+          t("profile.deleteConfirm2"),
         )
       ) {
         setIsDeletingAccount(true);
@@ -200,7 +200,7 @@ function ProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-8">Profile Settings</h1>
+      <h1 className="text-2xl font-bold mb-8">{t("profile.title")}</h1>
 
       {/* Profile Info */}
       <div className="card mb-6">
@@ -233,14 +233,14 @@ function ProfilePage() {
                 disabled={isUploadingAvatar}
                 className="text-xs text-accent hover:text-accent/80 transition-colors"
               >
-                {isUploadingAvatar ? "Uploading..." : "Change avatar"}
+                {t(isUploadingAvatar ? "common.uploading" : "profile.changeAvatar")}
               </button>
               {user?.image && (
                 <button
                   onClick={handleRemoveAvatar}
                   className="text-xs text-dark-muted hover:text-red-400 transition-colors"
                 >
-                  Remove
+                  {t("common.remove")}
                 </button>
               )}
             </div>
@@ -250,7 +250,7 @@ function ProfilePage() {
 
             {/* Name */}
             <div className="mb-4">
-              <label className="block text-sm text-dark-muted mb-1">Name</label>
+              <label className="block text-sm text-dark-muted mb-1">{t("auth.name")}</label>
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -263,7 +263,7 @@ function ProfilePage() {
                   disabled={isUpdatingName || name === user?.name}
                   className="btn-primary"
                 >
-                  {isUpdatingName ? "Saving..." : "Save"}
+                  {t(isUpdatingName ? "common.saving" : "common.save")}
                 </button>
               </div>
             </div>
@@ -271,7 +271,7 @@ function ProfilePage() {
             {/* Email (readonly) */}
             <div className="mb-4">
               <label className="block text-sm text-dark-muted mb-1">
-                Email
+                {t("auth.email")}
               </label>
               <input
                 type="email"
@@ -280,19 +280,19 @@ function ProfilePage() {
                 className="input w-full bg-dark-bg cursor-not-allowed"
               />
               <p className="text-xs text-dark-muted mt-1">
-                Email cannot be changed
+                {t("profile.emailLocked")}
               </p>
             </div>
 
             {/* Member since */}
             <div>
               <label className="block text-sm text-dark-muted mb-1">
-                Member since
+                {t("profile.memberSince")}
               </label>
               <p className="text-sm">
                 {session?.user?.createdAt
                   ? new Date(session.user.createdAt).toLocaleDateString(lang)
-                  : "Unknown"}
+                  : t("common.unknown")}
               </p>
             </div>
           </div>
@@ -301,11 +301,11 @@ function ProfilePage() {
 
       {/* Change Password */}
       <div className="card mb-6">
-        <h2 className="font-heading font-semibold text-lg mb-4">Change Password</h2>
+        <h2 className="font-heading font-semibold text-lg mb-4">{t("profile.changePassword")}</h2>
         <form onSubmit={handlePasswordChange} className="space-y-4">
           <div>
             <label className="block text-sm text-dark-muted mb-1">
-              Current Password
+              {t("profile.currentPassword")}
             </label>
             <input
               type="password"
@@ -317,7 +317,7 @@ function ProfilePage() {
           </div>
           <div>
             <label className="block text-sm text-dark-muted mb-1">
-              New Password
+              {t("profile.newPassword")}
             </label>
             <input
               type="password"
@@ -330,7 +330,7 @@ function ProfilePage() {
           </div>
           <div>
             <label className="block text-sm text-dark-muted mb-1">
-              Confirm New Password
+              {t("profile.confirmPassword")}
             </label>
             <input
               type="password"
@@ -347,7 +347,7 @@ function ProfilePage() {
           )}
           {passwordSuccess && (
             <p className="text-green-400 text-sm">
-              Password changed successfully!
+              {t("profile.changed")}
             </p>
           )}
 
@@ -356,18 +356,18 @@ function ProfilePage() {
             disabled={isChangingPassword}
             className="btn-primary"
           >
-            {isChangingPassword ? "Changing..." : "Change Password"}
+            {t(isChangingPassword ? "profile.changing" : "profile.changePassword")}
           </button>
         </form>
       </div>
 
       {/* Preferences */}
       <div className="card mb-6">
-        <h2 className="font-heading font-semibold text-lg mb-4">Preferences</h2>
+        <h2 className="font-heading font-semibold text-lg mb-4">{t("profile.preferences")}</h2>
 
         <div className="mb-4">
           <label className="block text-sm text-dark-muted mb-2">
-            Default card view
+            {t("profile.cardView")}
           </label>
           <div className="flex gap-2">
             <button
@@ -382,8 +382,8 @@ function ProfilePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7" />
               </svg>
               <div className="text-left">
-                <div className="text-sm font-medium">Sidebar</div>
-                <div className="text-xs text-dark-muted">Opens card in a side panel</div>
+                <div className="text-sm font-medium">{t("profile.sidebar")}</div>
+                <div className="text-xs text-dark-muted">{t("profile.sidebarHint")}</div>
               </div>
             </button>
             <button
@@ -398,8 +398,8 @@ function ProfilePage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
               <div className="text-left">
-                <div className="text-sm font-medium">Fullscreen</div>
-                <div className="text-xs text-dark-muted">Opens card in a full page</div>
+                <div className="text-sm font-medium">{t("profile.fullscreen")}</div>
+                <div className="text-xs text-dark-muted">{t("profile.fullscreenHint")}</div>
               </div>
             </button>
           </div>
@@ -414,17 +414,16 @@ function ProfilePage() {
 
       {/* Danger Zone */}
       <div className="card border-red-500/50">
-        <h2 className="font-heading font-semibold text-lg text-red-400 mb-4">Danger Zone</h2>
+        <h2 className="font-heading font-semibold text-lg text-red-400 mb-4">{t("profile.danger")}</h2>
         <p className="text-sm text-dark-muted mb-4">
-          Once you delete your account, there is no going back. Please be
-          certain.
+          {t("profile.dangerText")}
         </p>
         <button
           onClick={handleDeleteAccount}
           disabled={isDeletingAccount}
           className="px-4 py-2 bg-red-500/20 text-red-400 rounded hover:bg-red-500/30 transition-colors"
         >
-          {isDeletingAccount ? "Deleting..." : "Delete Account"}
+          {t(isDeletingAccount ? "common.deleting" : "profile.deleteAccount")}
         </button>
       </div>
     </div>

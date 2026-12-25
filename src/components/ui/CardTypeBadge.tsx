@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import clsx from "clsx";
 import type { CardType } from "@/lib/types";
 
@@ -7,9 +8,10 @@ interface Props {
 }
 
 export function CardTypeBadge({ type, size = "md" }: Props) {
+  const { t } = useT();
   const config = type === "bug"
-    ? { label: "Bug", icon: BugIcon, className: "text-red-400 bg-red-400/10 border-red-400/30" }
-    : { label: "Task", icon: TagIcon, className: "text-blue-400 bg-blue-400/10 border-blue-400/30" };
+    ? { label: "type.bug" as const, icon: BugIcon, className: "text-red-400 bg-red-400/10 border-red-400/30" }
+    : { label: "type.task" as const, icon: TagIcon, className: "text-blue-400 bg-blue-400/10 border-blue-400/30" };
 
   const Icon = config.icon;
 
@@ -22,7 +24,7 @@ export function CardTypeBadge({ type, size = "md" }: Props) {
       )}
     >
       <Icon className={size === "sm" ? "w-3 h-3" : "w-4 h-4"} />
-      {config.label}
+      {t(config.label)}
     </span>
   );
 }

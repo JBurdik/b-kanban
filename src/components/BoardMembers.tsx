@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -7,7 +8,6 @@ import { Avatar } from "./Avatar";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { ROLE_LABELS } from "@/lib/constants";
 import { isOwner as checkIsOwner, canManageMembers as checkCanManage } from "@/lib/permissions";
 import type { BoardRole } from "@/lib/types";
 import { InviteLinkManager } from "./InviteLinkManager";
@@ -29,6 +29,7 @@ interface Props {
 }
 
 export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
+  const { t } = useT();
   const { session } = useConvexUser();
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<"admin" | "member">("member");
@@ -53,7 +54,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
       await addMember({ boardId, email: email.trim(), role });
       setEmail("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to add member");
+      setError(err instanceof Error ? err.message : t("members.addFailed"));
     } finally {
       setIsAdding(false);
     }
@@ -68,7 +69,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
   };
 
   const handleRemove = async (memberId: Id<"boardMembers">, memberName: string) => {
-    if (confirm(`Remove ${memberName} from this board?`)) {
+    if (confirm(t("members.removeConfirm", { name: memberName }))) {
       try {
         await removeMember({ memberId });
       } catch (err) {
@@ -78,7 +79,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
   };
 
   return (
-    <Modal open={true} onClose={onClose} title="Board Members" size="md">
+    <Modal open={true} onClose={onClose} title={t("members.title")} size="md">
       {/* Invite Links Section */}
       {canManageMembers && (
         <div className="mb-4 pb-4 border-b border-dark-border">
@@ -103,7 +104,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
             <div className="flex items-center gap-2">
               {member.role === "owner" ? (
                 <span className="text-xs px-2 py-1 bg-accent/20 text-accent rounded">
-                  {ROLE_LABELS[member.role]}
+                  {t(`role.label.${member.role}`)}
                 </span>
               ) : canManageMembers && !(userRole === "admin" && member.role === "admin") ? (
                 <>
@@ -113,8 +114,8 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
                     className="input text-xs py-1 px-2"
                     disabled={!isOwner && member.role === "admin"}
                   >
-                    {isOwner && <option value="admin">Admin</option>}
-                    <option value="member">Member</option>
+                    {isOwner && <option value="admin">{t("role.label.admin")}</option>}
+                    <option value="member">{t("role.label.member")}</option>
                   </select>
                   {member.userId !== session?.user.id && (
                     <button
@@ -128,7 +129,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
                   )}
                 </>
               ) : (
-                <span className="text-xs text-dark-muted">{ROLE_LABELS[member.role]}</span>
+                <span className="text-xs text-dark-muted">{t(`role.label.${member.role}`)}</span>
               )}
             </div>
           </div>
@@ -144,7 +145,7 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter email address"
+              placeholder={t("members.emailPlaceholder")}
               error={error}
               required
             />
@@ -154,11 +155,11 @@ export function BoardMembers({ boardId, members, userRole, onClose }: Props) {
                 onChange={(e) => setRole(e.target.value as "admin" | "member")}
                 className="input flex-1"
               >
-                {isOwner && <option value="admin">Admin</option>}
-                <option value="member">Member</option>
+                {isOwner && <option value="admin">{t("role.label.admin")}</option>}
+                <option value="member">{t("role.label.member")}</option>
               </select>
               <Button type="submit" loading={isAdding}>
-                Invite
+                {t("members.invite")}
               </Button>
             </div>
           </form>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import clsx from "clsx";
 
@@ -24,13 +25,14 @@ export function CustomSelect<T extends string>({
   value,
   onChange,
   options,
-  placeholder = "Select...",
+  placeholder,
   disabled = false,
   className,
   allowClear = false,
   renderOption,
   renderValue,
 }: CustomSelectProps<T>) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -98,7 +100,7 @@ export function CustomSelect<T extends string>({
               <span>{selectedOption.label}</span>
             </span>
           ) : (
-            <span className="text-dark-muted">{placeholder}</span>
+            <span className="text-dark-muted">{placeholder ?? t("common.select")}</span>
           )}
         </span>
 

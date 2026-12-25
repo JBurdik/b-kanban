@@ -1,3 +1,5 @@
+import type { Key } from "@/i18n/translate";
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import clsx from "clsx";
 import type { CardType } from "@/lib/types";
@@ -10,10 +12,10 @@ interface Props {
   size?: "sm" | "md";
 }
 
-const TYPE_OPTIONS: { value: CardType; label: string; icon: React.ReactNode; className: string }[] = [
+const TYPE_OPTIONS: { value: CardType; label: Key; icon: React.ReactNode; className: string }[] = [
   {
     value: "task",
-    label: "Task",
+    label: "type.task" as const,
     icon: (
       <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
@@ -24,7 +26,7 @@ const TYPE_OPTIONS: { value: CardType; label: string; icon: React.ReactNode; cla
   },
   {
     value: "bug",
-    label: "Bug",
+    label: "type.bug" as const,
     icon: (
       <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path d="M8 2l1.88 1.88M14.12 3.88L16 2M9 7.13v-1a3.003 3.003 0 116 0v1" />
@@ -37,6 +39,7 @@ const TYPE_OPTIONS: { value: CardType; label: string; icon: React.ReactNode; cla
 ];
 
 export function CardTypeSelector({ value, onChange, size = "md" }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
@@ -68,7 +71,7 @@ export function CardTypeSelector({ value, onChange, size = "md" }: Props) {
         )}
       >
         <span className={selected.className}>{selected.icon}</span>
-        <span>{selected.label}</span>
+        <span>{t(selected.label)}</span>
         <svg
           className={clsx("w-3.5 h-3.5 text-dark-muted transition-transform", isOpen && "rotate-180")}
           fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -80,7 +83,7 @@ export function CardTypeSelector({ value, onChange, size = "md" }: Props) {
       <SelectPopover
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        title="Type"
+        title={t("type.title")}
         desktopClassName="absolute z-50 mt-1 bg-dark-surface border border-dark-border rounded-lg shadow-xl overflow-hidden min-w-[120px]"
       >
           {TYPE_OPTIONS.map((option) => (
@@ -99,7 +102,7 @@ export function CardTypeSelector({ value, onChange, size = "md" }: Props) {
               )}
             >
               <span className={option.className}>{option.icon}</span>
-              <span>{option.label}</span>
+              <span>{t(option.label)}</span>
               {option.value === (value || "task") && (
                 <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

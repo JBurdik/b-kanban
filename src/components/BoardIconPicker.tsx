@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -37,6 +38,7 @@ export function BoardIconPicker({
   boardName,
   onClose,
 }: BoardIconPickerProps) {
+  const { t } = useT();
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -88,13 +90,13 @@ export function BoardIconPicker({
 
     // Validate file type
     if (!file.type.startsWith("image/")) {
-      alert("Please select an image file");
+      alert(t("upload.notImage"));
       return;
     }
 
     // Validate file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
-      alert("Image must be less than 2MB");
+      alert(t("upload.max2"));
       return;
     }
 
@@ -123,7 +125,7 @@ export function BoardIconPicker({
       onClose();
     } catch (error) {
       console.error("Failed to upload icon:", error);
-      alert("Failed to upload icon. Please try again.");
+      alert(t("icon.failed"));
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) {
@@ -162,7 +164,7 @@ export function BoardIconPicker({
         <div className="flex-1">
           <p className="text-sm text-dark-text font-medium">Board Icon</p>
           <p className="text-xs text-dark-muted">
-            {hasIcon ? "Click to change" : "Add an icon"}
+            {t(hasIcon ? "icon.change" : "icon.add")}
           </p>
         </div>
         {hasIcon && (
@@ -170,7 +172,7 @@ export function BoardIconPicker({
             onClick={handleRemoveIcon}
             className="text-xs text-dark-muted hover:text-red-400 transition-colors"
           >
-            Remove
+            {t("common.remove")}
           </button>
         )}
       </div>
@@ -210,7 +212,7 @@ export function BoardIconPicker({
                   d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                 />
               </svg>
-              Uploading...
+              {t("common.uploading")}
             </>
           ) : (
             <>
@@ -227,7 +229,7 @@ export function BoardIconPicker({
                   d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                 />
               </svg>
-              Upload image
+              {t("icon.upload")}
             </>
           )}
         </button>

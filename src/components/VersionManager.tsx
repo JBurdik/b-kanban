@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function VersionManager({ boardId, onClose }: Props) {
+  const { t } = useT();
   const [name, setName] = useState("");
   const [color, setColor] = useState(VERSION_COLORS[0]);
   const [editingId, setEditingId] = useState<Id<"versions"> | null>(null);
@@ -50,7 +52,7 @@ export function VersionManager({ boardId, onClose }: Props) {
   };
 
   const handleDelete = async (versionId: Id<"versions">) => {
-    if (!confirm("Delete this version? It will be removed from all cards.")) return;
+    if (!confirm(t("versions.deleteConfirm"))) return;
     await removeVersion({ versionId });
   };
 
@@ -62,7 +64,7 @@ export function VersionManager({ boardId, onClose }: Props) {
     <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="bg-dark-surface border border-dark-border rounded-xl shadow-2xl w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-dark-border">
-          <h2 className="text-lg font-semibold">Manage Versions</h2>
+          <h2 className="text-lg font-semibold">{t("versions.title")}</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-dark-hover text-dark-muted hover:text-dark-text">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -78,12 +80,12 @@ export function VersionManager({ boardId, onClose }: Props) {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Version name (e.g., v1.0)"
+                placeholder={t("versions.namePlaceholder")}
                 className="input flex-1 text-sm"
                 onKeyDown={(e) => e.key === "Enter" && handleCreate()}
               />
               <button onClick={handleCreate} disabled={!name.trim()} className="btn-primary text-sm px-3">
-                Add
+                {t("common.add")}
               </button>
             </div>
             <div className="flex gap-1.5 flex-wrap">
@@ -139,7 +141,7 @@ export function VersionManager({ boardId, onClose }: Props) {
                       onClick={() => handleToggleActive(version._id, version.isActive)}
                       className={clsx("text-xs px-1.5 py-0.5 rounded", version.isActive ? "bg-green-500/20 text-green-400" : "bg-dark-border text-dark-muted")}
                     >
-                      {version.isActive ? "Active" : "Archived"}
+                      {t(version.isActive ? "versions.active" : "versions.archived")}
                     </button>
                     <button
                       onClick={() => { setEditingId(version._id); setEditName(version.name); setEditColor(version.color); }}

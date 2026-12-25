@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useRef, useState } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function FileUpload({ cardId }: Props) {
+  const { t } = useT();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -58,7 +60,7 @@ export function FileUpload({ cardId }: Props) {
         await uploadFile(file);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed");
+      setError(err instanceof Error ? err.message : t("upload.failed"));
     } finally {
       setIsUploading(false);
       // Clear input

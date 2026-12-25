@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery } from "convex/react";
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Props) {
+  const { t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const [isNaming, setIsNaming] = useState(false);
   const [name, setName] = useState("");
@@ -101,7 +103,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
                   <button
                     onClick={() => removeSavedFilter({ savedFilterId: sf._id })}
                     className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-dark-border text-dark-muted hover:text-red-400"
-                    aria-label={`Delete ${sf.name}`}
+                    aria-label={t("views.delete", { name: sf.name })}
                   >
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -121,7 +123,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
                       if (e.key === "Enter") handleSave();
                       if (e.key === "Escape") setIsNaming(false);
                     }}
-                    placeholder="View name"
+                    placeholder={t("views.name")}
                     className="flex-1 px-2 py-1 text-sm rounded bg-dark-bg border border-dark-border text-dark-text focus:outline-none focus:border-accent"
                   />
                   <button
@@ -129,7 +131,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
                     disabled={!name.trim()}
                     className="px-2 py-1 text-sm rounded bg-accent text-white disabled:opacity-50"
                   >
-                    Save
+                    {t("common.save")}
                   </button>
                 </div>
               ) : (
@@ -137,7 +139,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
                   onClick={() => setIsNaming(true)}
                   className="w-full px-2 py-1.5 text-sm text-left rounded text-accent hover:bg-dark-hover"
                 >
-                  + Save current filter
+                  {t("views.saveCurrent")}
                 </button>
               )}
             </div>
@@ -159,7 +161,7 @@ export function SavedViewsDropdown({ boardId, currentFilterConfig, onApply }: Pr
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
         </svg>
-        Views
+        {t("views.title")}
       </button>
 
       {menu}

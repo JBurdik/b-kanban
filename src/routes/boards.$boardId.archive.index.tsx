@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/boards/$boardId/archive/")({
 });
 
 function ArchivePage() {
+  const { t } = useT();
   const { boardId } = Route.useParams();
   const { userEmail, isLoading: userLoading, session } = useConvexUser();
 
@@ -48,7 +50,7 @@ function ArchivePage() {
       <div className="flex flex-col items-center justify-center h-screen">
         <p className="text-dark-muted mb-4">Board not found</p>
         <Link to="/boards" className="btn-primary">
-          Back to boards
+          {t("board.backToBoards")}
         </Link>
       </div>
     );
@@ -102,7 +104,7 @@ function ArchivePage() {
           <div className="mb-6">
             <h2 className="text-xl font-semibold text-dark-text mb-2">Archived Cards</h2>
             <p className="text-dark-muted">
-              Deleted cards are moved here. You can restore them to their original column or permanently delete them.
+              {t("archive.pageHint")}
             </p>
           </div>
           <ArchivedCardList boardId={boardId as Id<"boards">} />

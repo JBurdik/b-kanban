@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery, useMutation } from "convex/react";
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/boards/$boardId/")({
 });
 
 function BoardPage() {
+  const { t } = useT();
   const { boardId } = Route.useParams();
   const { userEmail, isLoading: userLoading, session } = useConvexUser();
   const { mode: cardOpenMode } = useCardOpenMode();
@@ -264,7 +266,7 @@ function BoardPage() {
       <div className="flex flex-col items-center justify-center h-screen">
         <p className="text-dark-muted mb-4">Board not found</p>
         <Link to="/boards" className="btn-primary">
-          Back to boards
+          {t("board.backToBoards")}
         </Link>
       </div>
     );
@@ -328,7 +330,7 @@ function BoardPage() {
               }`}
               title={
                 board.userRole === "owner" || board.userRole === "admin"
-                  ? "Change board icon"
+                  ? t("icon.changeBoard")
                   : undefined
               }
             >
@@ -377,14 +379,14 @@ function BoardPage() {
             <div className="relative flex-shrink-0">
               <button
                 onClick={() => setShowBadgeEditor(!showBadgeEditor)}
-                title="Edit board badge"
+                title={t("badge.edit")}
                 className="flex items-center rounded hover:opacity-80 transition-opacity"
               >
                 {board.badgeText ? (
                   <BoardBadge text={board.badgeText} color={board.badgeColor} />
                 ) : (
                   <span className="text-xs px-2 py-0.5 rounded-full border border-dashed border-white/40 text-white/70 hover:text-white">
-                    + Badge
+                    {t("badge.add")}
                   </span>
                 )}
               </button>
@@ -403,7 +405,7 @@ function BoardPage() {
 
           {board.userRole && board.userRole !== "owner" && (
             <span className="hidden sm:inline-block flex-shrink-0 text-xs font-medium px-2.5 py-1 bg-white/15 text-white rounded-full">
-              {board.userRole === "admin" ? "Admin" : "Member"}
+              {t(board.userRole === "admin" ? "role.label.admin" : "role.label.member")}
             </span>
           )}
         </div>

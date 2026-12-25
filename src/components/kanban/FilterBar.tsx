@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import clsx from "clsx";
 
 export type FilterOption = "all" | "my-tasks" | "unassigned";
@@ -12,10 +14,10 @@ interface FilterBarProps {
   };
 }
 
-const filters: { value: FilterOption; label: string }[] = [
-  { value: "all", label: "All Tasks" },
-  { value: "my-tasks", label: "My Tasks" },
-  { value: "unassigned", label: "Unassigned" },
+const filters: { value: FilterOption; label: Key }[] = [
+  { value: "all", label: "filter.all" as const },
+  { value: "my-tasks", label: "boards.myTasks" as const },
+  { value: "unassigned", label: "common.unassigned" as const },
 ];
 
 export function FilterBar({
@@ -23,6 +25,7 @@ export function FilterBar({
   onFilterChange,
   taskCounts,
 }: FilterBarProps) {
+  const { t } = useT();
   return (
     <div className="flex items-center gap-2">
       {filters.map((filter) => {
@@ -45,7 +48,7 @@ export function FilterBar({
                 : "border-dark-border text-dark-muted hover:text-dark-text hover:bg-dark-hover"
             )}
           >
-            {filter.label}
+            {t(filter.label)}
             {count !== undefined && count > 0 && (
               <span
                 className={clsx(

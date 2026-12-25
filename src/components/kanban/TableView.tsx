@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useMemo } from "react";
 import type { Id } from "convex/_generated/dataModel";
 import type { Card, Column, BoardMember, BoardRole } from "@/lib/types";
@@ -46,6 +47,7 @@ export function TableView({
   onCardClick,
   onCardDoubleClick,
 }: Props) {
+  const { t } = useT();
   // Flatten all cards with their column info and apply filter
   const cards = useMemo(() => {
     const allCards: TableCard[] = [];
@@ -106,19 +108,19 @@ export function TableView({
                 ID
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wide">
-                Title
+                {t("table.title")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wide w-32">
-                Status
+                {t("status.title")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wide w-28">
-                Priority
+                {t("priority.label")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wide w-48">
-                Assignee
+                {t("assignee.title")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-medium text-dark-muted uppercase tracking-wide w-24">
-                Effort
+                {t("card.effort")}
               </th>
             </tr>
           </thead>
@@ -126,7 +128,7 @@ export function TableView({
             {sortedCards.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-dark-muted">
-                  No tasks found
+                  {t("table.empty")}
                 </td>
               </tr>
             ) : (

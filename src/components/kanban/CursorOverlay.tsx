@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { Avatar } from "@/components/Avatar";
 import type { Id } from "convex/_generated/dataModel";
 import type { CursorPosition } from "@/hooks/useBoardCursors";
@@ -86,6 +87,7 @@ export function CursorOverlay({
   containerHeight = 99999,
   onScrollTo,
 }: Props) {
+  const { t } = useT();
   const others = cursors.filter(
     (c) => c.userId !== currentUserId && userLookup.has(c.userId) && c.columnId,
   );
@@ -128,7 +130,7 @@ export function CursorOverlay({
               transition: "left 80ms linear, top 80ms linear",
             }}
             onClick={() => onScrollTo?.(cursor.columnId!, cursor.x, cursor.y)}
-            title={`${info.userName} — click to follow`}
+            title={t("cursor.follow", { name: info.userName })}
           >
             {CURSOR_SVG}
             <AvatarPill info={info} />
@@ -152,7 +154,7 @@ export function CursorOverlay({
               className="absolute pointer-events-auto cursor-pointer"
               style={{ left: ex, top: ey, transform: "translate(-50%, -50%)" }}
               onClick={() => onScrollTo?.(cursor.columnId!, cursor.x, cursor.y)}
-              title={`${info.userName} is off-screen — click to follow`}
+              title={t("cursor.offscreen", { name: info.userName })}
             >
               <div className="flex items-center gap-1 bg-dark-surface/90 border border-green-500 rounded-full px-1 py-0.5 shadow-lg backdrop-blur-sm">
                 <div className="ring-1 ring-green-500 rounded-full flex-shrink-0">

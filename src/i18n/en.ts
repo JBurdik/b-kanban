@@ -553,4 +553,13 @@ export const en = {
   "assistant.recheck": "Re-check",
   "assistant.connecting": "Connecting…",
   "assistant.connect": "Connect",
+  "notifications.mentioned": "{name}: you were mentioned in “{title}”",
+  "notifications.commented": "{name}: new comment on “{title}”",
+  "notifications.assignedGeneric": "You were assigned to a task",
+  "notifications.mentionedGeneric": "You were mentioned",
+  "notifications.commentedGeneric": "Someone commented on your task",
+  "notifications.cardUpdatedGeneric": "A task was updated",
+  "notifications.fallback": "You have a notification",
+  "notifications.delete": "Delete notification",
+  "notifications.caughtUp": "You're all caught up!",
 };

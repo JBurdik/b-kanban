@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation } from "convex/react";
@@ -10,15 +12,16 @@ interface Props {
   onClose: () => void;
 }
 
-const filterOptions: { label: string; value: NotificationType | "all" }[] = [
-  { label: "All", value: "all" },
-  { label: "Assigned", value: "assigned" },
-  { label: "Mentioned", value: "mentioned" },
-  { label: "Comments", value: "commented" },
-  { label: "Updates", value: "card_updated" },
+const filterOptions: { label: Key; value: NotificationType | "all" }[] = [
+  { label: "notifications.filter.all", value: "all" },
+  { label: "notifications.filter.assigned", value: "assigned" },
+  { label: "notifications.filter.mentioned", value: "mentioned" },
+  { label: "notifications.filter.commented", value: "commented" },
+  { label: "notifications.filter.updated", value: "card_updated" },
 ];
 
 export function NotificationPanel({ onClose }: Props) {
+  const { t } = useT();
   const panelRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState<NotificationType | "all">("all");
   const [isVisible, setIsVisible] = useState(false);
@@ -117,14 +120,14 @@ export function NotificationPanel({ onClose }: Props) {
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] border-b border-dark-border">
-          <h2 className="text-lg font-semibold text-dark-text">Notifications</h2>
+          <h2 className="text-lg font-semibold text-dark-text">{t("notifications.title")}</h2>
           <div className="flex items-center gap-3">
             {hasUnread && (
               <button
                 onClick={() => markAllAsRead({})}
                 className="text-xs text-accent hover:text-accent/80 transition-colors"
               >
-                Mark all as read
+                {t("notifications.markAllRead")}
               </button>
             )}
             <button
@@ -157,7 +160,7 @@ export function NotificationPanel({ onClose }: Props) {
                   : "bg-dark-hover text-dark-muted hover:text-dark-text"
               )}
             >
-              {filter.label}
+              {t(filter.label)}
             </button>
           ))}
         </div>
@@ -174,7 +177,7 @@ export function NotificationPanel({ onClose }: Props) {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
               </svg>
               <p className="text-dark-muted text-sm">
-                {activeFilter === "all" ? "You're all caught up!" : `No ${activeFilter} notifications`}
+                {t(activeFilter === "all" ? "notifications.caughtUp" : "notifications.emptyFiltered")}
               </p>
             </div>
           ) : (

@@ -559,4 +559,13 @@ export const cs: {
   "assistant.recheck": "Zkontrolovat znovu",
   "assistant.connecting": "Připojování…",
   "assistant.connect": "Připojit",
+  "notifications.mentioned": "{name}: zmínka v úkolu „{title}“",
+  "notifications.commented": "{name}: nový komentář u „{title}“",
+  "notifications.assignedGeneric": "Máte nově přiřazený úkol",
+  "notifications.mentionedGeneric": "Někdo vás zmínil",
+  "notifications.commentedGeneric": "Nový komentář u vašeho úkolu",
+  "notifications.cardUpdatedGeneric": "Úkol byl upraven",
+  "notifications.fallback": "Máte nové oznámení",
+  "notifications.delete": "Smazat oznámení",
+  "notifications.caughtUp": "Všechno máte přečtené!",
 };

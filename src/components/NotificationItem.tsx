@@ -1,3 +1,4 @@
+import { notificationText } from "@/i18n/notificationText";
 import { useT } from "@/i18n/LanguageContext";
 import { formatTimeAgo } from "@/utils/formatting";
 import { Link } from "@tanstack/react-router";
@@ -124,17 +125,8 @@ function NotificationMessage({ message }: { message: string }) {
   );
 }
 
-function getDefaultMessage(type: NotificationType): string {
-  switch (type) {
-    case "assigned": return "You were assigned to a task";
-    case "mentioned": return "You were mentioned";
-    case "commented": return "Someone commented on your task";
-    case "card_updated": return "A task was updated";
-  }
-}
-
 export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavigate }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const handleClick = () => {
     if (!notification.read) {
       onMarkAsRead(notification._id);
@@ -171,7 +163,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
 
       {/* Content */}
       <div className="flex-1 min-w-0">
-        <NotificationMessage message={notification.message || getDefaultMessage(notification.type)} />
+        <NotificationMessage message={notificationText(notification, t)} />
 
         <div className="flex items-center gap-2 mt-1">
           {notification.card && (
@@ -211,7 +203,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete, onNavig
         onDelete(notification._id);
       }}
       className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 text-dark-muted hover:text-dark-text transition-all p-1 rounded hover:bg-dark-bg"
-      title="Delete notification"
+      title={t("notifications.delete")}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

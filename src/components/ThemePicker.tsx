@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import { useState, type ReactNode } from "react";
 import {
   useTheme,
@@ -5,21 +7,21 @@ import {
   type AccentColor,
 } from "@/contexts/ThemeContext";
 
-const ACCENT_COLORS: { value: AccentColor; label: string; color: string }[] = [
-  { value: "indigo", label: "Indigo", color: "#4f46e5" },
-  { value: "amber", label: "Amber", color: "#f59e0b" },
-  { value: "blue", label: "Blue", color: "#3b82f6" },
-  { value: "green", label: "Green", color: "#22c55e" },
-  { value: "purple", label: "Purple", color: "#a855f7" },
-  { value: "pink", label: "Pink", color: "#ec4899" },
-  { value: "red", label: "Red", color: "#ef4444" },
-  { value: "teal", label: "Teal", color: "#14b8a6" },
+const ACCENT_COLORS: { value: AccentColor; label: Key; color: string }[] = [
+  { value: "indigo", label: "color.indigo" as const, color: "#4f46e5" },
+  { value: "amber", label: "color.amber" as const, color: "#f59e0b" },
+  { value: "blue", label: "color.blue" as const, color: "#3b82f6" },
+  { value: "green", label: "color.green" as const, color: "#22c55e" },
+  { value: "purple", label: "color.purple" as const, color: "#a855f7" },
+  { value: "pink", label: "color.pink" as const, color: "#ec4899" },
+  { value: "red", label: "color.red" as const, color: "#ef4444" },
+  { value: "teal", label: "color.teal" as const, color: "#14b8a6" },
 ];
 
-const THEME_MODES: { value: ThemeMode; label: string; icon: ReactNode }[] = [
+const THEME_MODES: { value: ThemeMode; label: Key; icon: ReactNode }[] = [
   {
     value: "light",
-    label: "Light",
+    label: "theme.light" as const,
     icon: (
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -33,7 +35,7 @@ const THEME_MODES: { value: ThemeMode; label: string; icon: ReactNode }[] = [
   },
   {
     value: "dark",
-    label: "Dark",
+    label: "theme.dark" as const,
     icon: (
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -47,7 +49,7 @@ const THEME_MODES: { value: ThemeMode; label: string; icon: ReactNode }[] = [
   },
   {
     value: "system",
-    label: "System",
+    label: "theme.system" as const,
     icon: (
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -66,6 +68,7 @@ interface ThemePickerProps {
 }
 
 export function ThemePicker({ onClose }: ThemePickerProps) {
+  const { t } = useT();
   const { mode, accent, setMode, setAccent } = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -83,7 +86,7 @@ export function ThemePicker({ onClose }: ThemePickerProps) {
             className="w-4 h-4 rounded-full"
             style={{ backgroundColor: currentAccent?.color }}
           />
-          <span>Theme</span>
+          <span>{t("theme.title")}</span>
         </div>
         <svg
           className={`w-4 h-4 text-dark-muted transition-transform ${isExpanded ? "rotate-180" : ""}`}
@@ -99,7 +102,7 @@ export function ThemePicker({ onClose }: ThemePickerProps) {
       {isExpanded && (
         <div className="px-4 pb-3 pt-1 border-t border-dark-border bg-dark-bg/50">
           {/* Mode selector */}
-          <p className="text-xs text-dark-muted mb-2 font-medium">Mode</p>
+          <p className="text-xs text-dark-muted mb-2 font-medium">{t("theme.mode")}</p>
           <div className="flex gap-1 mb-3">
             {THEME_MODES.map((m) => (
               <button
@@ -112,13 +115,13 @@ export function ThemePicker({ onClose }: ThemePickerProps) {
                 }`}
               >
                 {m.icon}
-                {m.label}
+                {t(m.label)}
               </button>
             ))}
           </div>
 
           {/* Accent color selector */}
-          <p className="text-xs text-dark-muted mb-2 font-medium">Accent Color</p>
+          <p className="text-xs text-dark-muted mb-2 font-medium">{t("theme.accent")}</p>
           <div className="flex gap-2 flex-wrap">
             {ACCENT_COLORS.map((c) => (
               <button
@@ -127,7 +130,7 @@ export function ThemePicker({ onClose }: ThemePickerProps) {
                   setAccent(c.value);
                   onClose?.();
                 }}
-                title={c.label}
+                title={t(c.label)}
                 className={`w-6 h-6 rounded-full transition-transform hover:scale-110 ${
                   accent === c.value
                     ? "ring-2 ring-offset-2 ring-offset-dark-bg ring-white"
@@ -145,6 +148,7 @@ export function ThemePicker({ onClose }: ThemePickerProps) {
 
 // Standalone theme toggle button for quick access
 export function ThemeToggle() {
+  const { t } = useT();
   const { mode, setMode, resolvedMode } = useTheme();
 
   const toggleMode = () => {
@@ -159,7 +163,7 @@ export function ThemeToggle() {
     <button
       onClick={toggleMode}
       className="p-2 rounded-lg hover:bg-dark-hover transition-colors text-dark-muted hover:text-dark-text"
-      title={`Switch to ${resolvedMode === "dark" ? "light" : "dark"} mode`}
+      title={t(resolvedMode === "dark" ? "theme.toLight" : "theme.toDark")}
     >
       {resolvedMode === "dark" ? (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

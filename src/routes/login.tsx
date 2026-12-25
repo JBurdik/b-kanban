@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useAuthActions } from "@convex-dev/auth/react";
@@ -7,6 +8,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const { t } = useT();
   const navigate = useNavigate();
   const { signIn } = useAuthActions();
   const [email, setEmail] = useState("");
@@ -23,7 +25,7 @@ function LoginPage() {
       await signIn("password", { email, password, flow: "signIn" });
       navigate({ to: "/boards" });
     } catch {
-      setError("Invalid email or password");
+      setError(t("auth.invalidCredentials"));
     } finally {
       setLoading(false);
     }
@@ -43,7 +45,7 @@ function LoginPage() {
 
           <div>
             <label htmlFor="email" className="block text-sm text-dark-muted mb-1">
-              Email
+              {t("auth.email")}
             </label>
             <input
               id="email"
@@ -51,14 +53,14 @@ function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="input"
-              placeholder="you@example.com"
+              placeholder={t("auth.emailPlaceholder")}
               required
             />
           </div>
 
           <div>
             <label htmlFor="password" className="block text-sm text-dark-muted mb-1">
-              Password
+              {t("auth.password")}
             </label>
             <input
               id="password"
@@ -76,14 +78,14 @@ function LoginPage() {
             disabled={loading}
             className="btn-primary w-full"
           >
-            {loading ? "Signing in..." : "Sign in"}
+            {loading ? t("auth.signingIn") : t("auth.signIn")}
           </button>
         </form>
 
         <p className="text-center text-dark-muted text-sm mt-6">
-          Don't have an account?{" "}
+          {t("auth.noAccount")}{" "}
           <Link to="/register" className="text-accent hover:underline">
-            Sign up
+            {t("auth.signUp")}
           </Link>
         </p>
       </div>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
@@ -9,6 +10,7 @@ export const Route = createFileRoute("/invite/$token")({
 });
 
 function InvitePage() {
+  const { t } = useT();
   const { token } = Route.useParams();
   const navigate = useNavigate();
   const { userEmail, isLoading: authLoading } = useConvexUser();
@@ -31,7 +33,7 @@ function InvitePage() {
       const result = await acceptInvite({ token });
       navigate({ to: "/boards/$boardId", params: { boardId: result.boardId } });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to accept invite");
+      setError(err instanceof Error ? err.message : t("invite.failed"));
       setAccepting(false);
     }
   };
@@ -59,15 +61,15 @@ function InvitePage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h1 className="text-xl font-semibold text-dark-text mb-2">Invalid Invite</h1>
+          <h1 className="text-xl font-semibold text-dark-text mb-2">{t("invite.invalid")}</h1>
           <p className="text-dark-muted mb-6">
-            This invite link is invalid, expired, or has reached its maximum number of uses.
+            {t("invite.invalidBody")}
           </p>
           <button
             onClick={() => navigate({ to: "/boards" })}
             className="px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors"
           >
-            Go to Boards
+            {t("invite.goToBoards")}
           </button>
         </div>
       </div>
@@ -83,13 +85,13 @@ function InvitePage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </div>
-        <h1 className="text-xl font-semibold text-dark-text mb-2">You've been invited!</h1>
+        <h1 className="text-xl font-semibold text-dark-text mb-2">{t("invite.title")}</h1>
         <p className="text-dark-muted mb-1">
-          <span className="text-dark-text font-medium">{invite.creatorName}</span> invited you to join
+          <span className="text-dark-text font-medium">{invite.creatorName}</span> {t("invite.invitedYou")}
         </p>
         <p className="text-2xl font-bold text-dark-text mb-2">{invite.boardName}</p>
         <p className="text-dark-muted mb-6">
-          as a <span className="capitalize text-accent font-medium">{invite.role}</span>
+          {t("invite.asRole")} <span className="capitalize text-accent font-medium">{t(invite.role === "admin" ? "role.admin" : "role.member")}</span>
         </p>
 
         {error && (
@@ -103,7 +105,7 @@ function InvitePage() {
             onClick={handleDecline}
             className="flex-1 px-4 py-2.5 border border-dark-border text-dark-muted rounded-lg hover:bg-dark-hover transition-colors"
           >
-            Decline
+            {t("invite.decline")}
           </button>
           <button
             onClick={handleAccept}
@@ -113,10 +115,10 @@ function InvitePage() {
             {accepting ? (
               <>
                 <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
-                Joining...
+                {t("invite.joining")}
               </>
             ) : (
-              "Join Board"
+              t("invite.join")
             )}
           </button>
         </div>

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -15,6 +16,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: SidebarProps) {
+  const { t } = useT();
   const location = useLocation();
   const { session } = useConvexUser();
   const boards = useQuery(
@@ -54,7 +56,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
             "p-2 rounded-lg hover:bg-dark-hover text-dark-muted hover:text-dark-text transition-colors",
             isCollapsed && "mx-auto",
           )}
-          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={t(isCollapsed ? "nav.expand" : "nav.collapse")}
         >
           <svg
             className={clsx(
@@ -81,7 +83,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
         <div className="px-3 mb-4">
           {!isCollapsed && (
             <h3 className="text-xs font-semibold text-dark-muted uppercase tracking-wider mb-2 px-2">
-              Boards
+              {t("nav.boards")}
             </h3>
           )}
           <div className="space-y-1">
@@ -143,7 +145,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                           />
                         </svg>
-                        <span>Documents</span>
+                        <span>{t("nav.documents")}</span>
                       </Link>
                       {/* Canvas link */}
                       <Link
@@ -171,7 +173,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                           />
                         </svg>
-                        <span>Canvas</span>
+                        <span>{t("nav.canvas")}</span>
                       </Link>
                       {/* HTML Docs link */}
                       <Link
@@ -199,7 +201,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
                           />
                         </svg>
-                        <span>HTML Docs</span>
+                        <span>{t("nav.htmlDocs")}</span>
                       </Link>
                       {/* Secrets link */}
                       <Link
@@ -225,7 +227,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
                           />
                         </svg>
-                        <span>Secrets</span>
+                        <span>{t("nav.secrets")}</span>
                       </Link>
                       {/* Webhooks link */}
                       <Link
@@ -251,7 +253,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
                           />
                         </svg>
-                        <span>Webhooks</span>
+                        <span>{t("nav.webhooks")}</span>
                       </Link>
                       {/* Archive link */}
                       <Link
@@ -277,7 +279,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                             d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
                           />
                         </svg>
-                        <span>Archive</span>
+                        <span>{t("nav.archive")}</span>
                       </Link>
                     </div>
                   )}
@@ -293,7 +295,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
         <div className="px-3 mb-4">
           {!isCollapsed && (
             <h3 className="text-xs font-semibold text-dark-muted uppercase tracking-wider mb-2 px-2">
-              Tools
+              {t("nav.tools")}
             </h3>
           )}
           <div className="space-y-1">
@@ -305,7 +307,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                   ? "bg-accent/20 text-accent"
                   : "text-dark-muted hover:bg-dark-hover hover:text-dark-text",
               )}
-              title={isCollapsed ? "Time Tracking" : undefined}
+              title={isCollapsed ? t("nav.timeTracking") : undefined}
             >
               <span className="w-5 h-5 flex items-center justify-center flex-shrink-0">
                 <svg
@@ -322,7 +324,7 @@ export function Sidebar({ isCollapsed, onToggle, userEmail: _userEmail }: Sideba
                   />
                 </svg>
               </span>
-              {!isCollapsed && <span className="text-sm">Time Tracking</span>}
+              {!isCollapsed && <span className="text-sm">{t("nav.timeTracking")}</span>}
             </Link>
           </div>
         </div>

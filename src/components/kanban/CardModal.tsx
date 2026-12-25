@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect, useRef } from "react";
 import { useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export function CardModal({ card, boardId, columns, members = [], userRole, onClose }: Props) {
+  const { t } = useT();
   const [isDeleting, setIsDeleting] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showLabelManager, setShowLabelManager] = useState(false);
@@ -109,7 +111,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
             value={values.title}
             onChange={(e) => setField("title", e.target.value)}
             className="w-full bg-transparent text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-accent rounded px-2 -mx-2"
-            placeholder="Card title"
+            placeholder={t("card.titlePlaceholder")}
           />
         </div>
 
@@ -158,7 +160,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
             onChange={(e) => setField("assigneeId", e.target.value ? (e.target.value as Id<"users">) : undefined)}
             className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text text-sm focus:outline-none focus:ring-2 focus:ring-accent"
           >
-            <option value="">Unassigned</option>
+            <option value="">{t("common.unassigned")}</option>
             {members.map(
               (member) =>
                 member.user && (
@@ -180,7 +182,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
             value={values.effort ?? ""}
             onChange={(e) => setField("effort", e.target.value ? parseFloat(e.target.value) : undefined)}
             className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-dark-text text-sm focus:outline-none focus:ring-2 focus:ring-accent"
-            placeholder="e.g., 2, 4, 8"
+            placeholder={t("card.effortPlaceholder")}
           />
         </div>
 
@@ -190,7 +192,7 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
           <RichTextEditor
             content={values.content}
             onChange={(c) => setField("content", c)}
-            placeholder="Add a description..."
+            placeholder={t("card.descPlaceholder")}
             onImageUpload={onImageUpload}
           />
         </div>
@@ -204,12 +206,12 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
 
       <ModalFooter className="justify-between">
         <Button variant="danger" onClick={() => setShowDeleteConfirm(true)} loading={isDeleting}>
-          Archive card
+          {t("card.archive")}
         </Button>
         <div className="flex items-center gap-2">
           {isSaving && <span className="text-dark-muted text-sm">Saving...</span>}
           <Button variant="secondary" onClick={onClose}>
-            Close
+            {t("common.close")}
           </Button>
         </div>
       </ModalFooter>
@@ -218,9 +220,9 @@ export function CardModal({ card, boardId, columns, members = [], userRole, onCl
         open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}
         onConfirm={handleDelete}
-        title="Archive Card"
-        message={`Are you sure you want to archive "${card.title}"? You can restore it from the Archive page.`}
-        confirmText="Archive"
+        title={t("card.archive")}
+        message={t("card.archiveConfirm", { title: card.title })}
+        confirmText={t("common.archive")}
         variant="danger"
         loading={isDeleting}
       />

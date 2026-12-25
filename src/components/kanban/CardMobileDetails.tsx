@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import clsx from "clsx";
 import type { Id } from "convex/_generated/dataModel";
@@ -41,6 +42,7 @@ export function CardMobileDetails({
   onAssigneeChange,
   onEffortChange,
 }: Props) {
+  const { t } = useT();
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -118,7 +120,7 @@ export function CardMobileDetails({
           {/* Priority */}
           <div>
             <label className="block text-xs text-dark-muted mb-1">
-              Priority
+              {t("priority.label")}
             </label>
             {canEdit ? (
               <PrioritySelector value={priority} onChange={onPriorityChange} allowNone />
@@ -141,7 +143,7 @@ export function CardMobileDetails({
           {/* Assignee */}
           <div>
             <label className="block text-xs text-dark-muted mb-1">
-              Assignee
+              {t("assignee.title")}
             </label>
             {canEdit ? (
               <AssigneeSelect
@@ -171,7 +173,7 @@ export function CardMobileDetails({
           {/* Reporter */}
           <div>
             <label className="block text-xs text-dark-muted mb-1">
-              Reporter
+              {t("card.reporter")}
             </label>
             <div className="flex items-center gap-2">
               {reporter ? (
@@ -193,7 +195,7 @@ export function CardMobileDetails({
           {/* Time Effort */}
           <div>
             <label className="block text-xs text-dark-muted mb-1">
-              Time Effort
+              {t("card.timeEffort")}
             </label>
             {canEdit ? (
               <div className="flex items-center gap-2">

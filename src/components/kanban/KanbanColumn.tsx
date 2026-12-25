@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import type { Key } from "@/i18n/translate";
 import { useEffect, useRef, useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import {
@@ -31,19 +33,19 @@ const STATUS_ACCENTS: { match: RegExp; border: string; dot: string }[] = [
   { match: /todo|backlog|to do|new|open/i, border: "border-status-todo", dot: "bg-status-todo" },
 ];
 
-const COLUMN_COLOR_OPTIONS: { key: string; label: string; border: string; dot: string }[] = [
-  { key: "todo", label: "Slate", border: "border-status-todo", dot: "bg-status-todo" },
-  { key: "progress", label: "Blue", border: "border-status-progress", dot: "bg-status-progress" },
-  { key: "testing", label: "Purple", border: "border-status-testing", dot: "bg-status-testing" },
-  { key: "prod", label: "Green", border: "border-status-prod", dot: "bg-status-prod" },
-  { key: "high", label: "Red", border: "border-priority-high", dot: "bg-priority-high" },
-  { key: "brand", label: "Indigo", border: "border-accent", dot: "bg-accent" },
-  { key: "amber", label: "Amber", border: "border-amber-500", dot: "bg-amber-500" },
-  { key: "orange", label: "Orange", border: "border-orange-500", dot: "bg-orange-500" },
-  { key: "pink", label: "Pink", border: "border-pink-500", dot: "bg-pink-500" },
-  { key: "teal", label: "Teal", border: "border-teal-500", dot: "bg-teal-500" },
-  { key: "cyan", label: "Cyan", border: "border-cyan-500", dot: "bg-cyan-500" },
-  { key: "violet", label: "Violet", border: "border-violet-500", dot: "bg-violet-500" },
+const COLUMN_COLOR_OPTIONS: { key: string; label: Key; border: string; dot: string }[] = [
+  { key: "todo", label: "color.slate" as const, border: "border-status-todo", dot: "bg-status-todo" },
+  { key: "progress", label: "color.blue" as const, border: "border-status-progress", dot: "bg-status-progress" },
+  { key: "testing", label: "color.purple" as const, border: "border-status-testing", dot: "bg-status-testing" },
+  { key: "prod", label: "color.green" as const, border: "border-status-prod", dot: "bg-status-prod" },
+  { key: "high", label: "color.red" as const, border: "border-priority-high", dot: "bg-priority-high" },
+  { key: "brand", label: "color.indigo" as const, border: "border-accent", dot: "bg-accent" },
+  { key: "amber", label: "color.amber" as const, border: "border-amber-500", dot: "bg-amber-500" },
+  { key: "orange", label: "color.orange" as const, border: "border-orange-500", dot: "bg-orange-500" },
+  { key: "pink", label: "color.pink" as const, border: "border-pink-500", dot: "bg-pink-500" },
+  { key: "teal", label: "color.teal" as const, border: "border-teal-500", dot: "bg-teal-500" },
+  { key: "cyan", label: "color.cyan" as const, border: "border-cyan-500", dot: "bg-cyan-500" },
+  { key: "violet", label: "color.violet" as const, border: "border-violet-500", dot: "bg-violet-500" },
 ];
 
 function getColumnAccent(column: { name: string; color?: string }) {
@@ -91,6 +93,7 @@ export function KanbanColumn({
   registerScrollEl,
   onCardsScroll,
 }: Props) {
+  const { t } = useT();
   const isMobileDevice =
     typeof window !== "undefined" &&
     window.matchMedia("(pointer: coarse)").matches;
@@ -139,7 +142,7 @@ export function KanbanColumn({
   };
 
   const handleDelete = async () => {
-    if (confirm("Delete this column and all its cards?")) {
+    if (confirm(t("column.deleteConfirm"))) {
       await deleteColumn({ columnId: column._id });
     }
   };
@@ -211,7 +214,7 @@ export function KanbanColumn({
             {...attributes}
             {...listeners}
             className="p-1 -ml-1 mr-1 text-dark-muted hover:text-dark-text cursor-grab active:cursor-grabbing"
-            title="Drag to reorder"
+            title={t("column.drag")}
           >
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
               <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z" />
@@ -243,7 +246,7 @@ export function KanbanColumn({
                 <button
                   onClick={() => setShowColorPicker((v) => !v)}
                   className={`w-2.5 h-2.5 rounded-full ring-2 ring-transparent hover:ring-dark-border transition-all ${accent.dot}`}
-                  title="Column color"
+                  title={t("column.color")}
                 />
                 {showColorPicker && (
                   <div className="absolute top-full left-0 mt-2 z-20 flex flex-wrap items-center gap-1.5 p-2 w-40 bg-dark-surface border border-dark-border rounded-lg shadow-xl">
@@ -251,7 +254,7 @@ export function KanbanColumn({
                       <button
                         key={opt.key}
                         onClick={() => handleColorChange(opt.key)}
-                        title={opt.label}
+                        title={t(opt.label)}
                         className={`w-5 h-5 rounded-full ${opt.dot} ${
                           column.color === opt.key ? "ring-2 ring-offset-2 ring-offset-dark-surface ring-dark-text" : ""
                         }`}
@@ -259,7 +262,7 @@ export function KanbanColumn({
                     ))}
                     <button
                       onClick={() => handleColorChange(null)}
-                      title="Auto"
+                      title={t("column.auto")}
                       className={`w-5 h-5 rounded-full border-2 border-dashed border-dark-border ${
                         !column.color ? "ring-2 ring-offset-2 ring-offset-dark-surface ring-dark-text" : ""
                       }`}
@@ -341,13 +344,13 @@ export function KanbanColumn({
                 type="text"
                 value={newCardTitle}
                 onChange={(e) => setNewCardTitle(e.target.value)}
-                placeholder="Card title"
+                placeholder={t("card.titlePlaceholder")}
                 className="w-full px-3 py-2 bg-dark-bg border border-dark-border rounded-lg text-sm text-dark-text placeholder:text-dark-muted focus:outline-none focus:ring-2 focus:ring-accent"
                 autoFocus
               />
               <div className="flex gap-2">
                 <Button type="submit" size="sm" loading={isCreatingCard}>
-                  Add
+                  {t("common.add")}
                 </Button>
                 <Button
                   type="button"
@@ -358,7 +361,7 @@ export function KanbanColumn({
                     setNewCardTitle("");
                   }}
                 >
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
               </div>
             </form>
@@ -367,7 +370,7 @@ export function KanbanColumn({
               onClick={() => setShowAddCard(true)}
               className="w-full p-2 text-sm text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded transition-colors text-left"
             >
-              + Add card
+              {t("card.addPlus")}
             </button>
           ))}
       </div>

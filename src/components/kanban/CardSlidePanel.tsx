@@ -81,7 +81,7 @@ export function CardSlidePanel({
   onlineUsers = [],
   currentUserId,
 }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   // Expose the open card to the Codex assistant so it can edit "this card".
   useRegisterAssistantCard({
     boardId: board._id,
@@ -427,7 +427,7 @@ export function CardSlidePanel({
               <button
                 onClick={handleCopyLink}
                 className="p-1 rounded hover:bg-dark-hover text-dark-muted hover:text-dark-text transition-colors"
-                title="Copy link to card"
+                title={t("card.copyLink")}
               >
                 {linkCopied ? (
                   <svg className="w-3.5 h-3.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -444,7 +444,7 @@ export function CardSlidePanel({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-1 rounded hover:bg-dark-hover text-dark-muted hover:text-dark-text transition-colors"
-                title="Open in new tab"
+                title={t("card.newTab")}
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -463,7 +463,7 @@ export function CardSlidePanel({
             )}
             {isSaving && (
               <span className="text-xs text-dark-muted animate-pulse">
-                Saving...
+                {t("common.saving")}
               </span>
             )}
           </div>
@@ -474,7 +474,7 @@ export function CardSlidePanel({
                 onClick={() => setIsEditing(true)}
                 className="btn-ghost text-sm"
               >
-                Edit
+                {t("common.edit")}
               </button>
             )}
             {/* Save button - only show when editing and has changes */}
@@ -484,7 +484,7 @@ export function CardSlidePanel({
                 disabled={isSaving}
                 className="px-3 py-1.5 text-sm font-medium bg-accent hover:bg-accent/80 text-white rounded-lg transition-colors disabled:opacity-50"
               >
-                {isSaving ? "Saving..." : "Save"}
+                {t(isSaving ? "common.saving" : "common.save")}
               </button>
             )}
             {/* Watch button */}
@@ -495,7 +495,7 @@ export function CardSlidePanel({
                   ? "text-accent"
                   : "text-dark-muted hover:text-dark-text"
               }`}
-              title={isWatching ? "Stop watching" : "Watch this card"}
+              title={t(isWatching ? "card.unwatch" : "card.watch")}
             >
               {isWatching ? (
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -517,7 +517,7 @@ export function CardSlidePanel({
             <button
               onClick={() => setIsExpanded(!isExpanded)}
               className="hidden sm:block p-2 rounded-lg hover:bg-dark-hover text-dark-muted hover:text-dark-text transition-colors"
-              title={isExpanded ? "Collapse" : "Expand"}
+              title={t(isExpanded ? "common.collapse" : "common.expand")}
             >
               {isExpanded ? (
                 <svg
@@ -576,7 +576,7 @@ export function CardSlidePanel({
           onClick={() => setShowDetails((v) => !v)}
           className="w-full flex items-center justify-between px-6 py-2.5 border-b-2 border-dark-border text-[11px] font-semibold text-dark-muted uppercase tracking-wider hover:bg-dark-hover transition-colors"
         >
-          Details
+          {t("card.details")}
           <svg
             className={`w-4 h-4 transition-transform ${showDetails ? "rotate-180" : ""}`}
             fill="none"
@@ -591,7 +591,7 @@ export function CardSlidePanel({
           <>
         {/* Metadata grid - status, assignee, priority, etc. */}
         <div className="px-6 py-5 border-b-2 border-dark-border grid grid-cols-2 gap-x-4 gap-y-4">
-          <FieldBlock label="Status">
+          <FieldBlock label={t("status.title")}>
             {canEdit ? (
               <StatusSelect value={columnId} onChange={handleColumnChange} columns={columns} />
             ) : (
@@ -601,7 +601,7 @@ export function CardSlidePanel({
             )}
           </FieldBlock>
 
-          <FieldBlock label="Priority">
+          <FieldBlock label={t("priority.label")}>
             {canEdit ? (
               <PrioritySelector value={priority} onChange={handlePriorityChange} allowNone />
             ) : priority ? (
@@ -611,7 +611,7 @@ export function CardSlidePanel({
             )}
           </FieldBlock>
 
-          <FieldBlock label="Assignee">
+          <FieldBlock label={t("assignee.title")}>
             {canEdit ? (
               <AssigneeSelect value={assigneeId} onChange={handleAssigneeChange} members={members} />
             ) : currentAssignee ? (
@@ -629,7 +629,7 @@ export function CardSlidePanel({
             )}
           </FieldBlock>
 
-          <FieldBlock label="Type">
+          <FieldBlock label={t("type.title")}>
             {canEdit ? (
               <CardTypeSelector value={type} onChange={handleTypeChange} />
             ) : (
@@ -638,7 +638,7 @@ export function CardSlidePanel({
           </FieldBlock>
 
           {(card.version || canEdit) && (
-            <FieldBlock label="Version">
+            <FieldBlock label={t("versions.label")}>
               {canEdit && boardVersions ? (
                 <VersionSelect value={versionId} onChange={handleVersionChange} versions={boardVersions} />
               ) : card.version ? (
@@ -650,7 +650,7 @@ export function CardSlidePanel({
           )}
 
           {card.dueDate && (
-            <FieldBlock label="Due Date">
+            <FieldBlock label={t("card.dueDate")}>
               <div className="flex items-center gap-2 text-sm text-dark-text">
                 <svg className="w-4 h-4 text-dark-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -661,7 +661,7 @@ export function CardSlidePanel({
           )}
 
           {card.reporter && (
-            <FieldBlock label="Reporter">
+            <FieldBlock label={t("card.reporter")}>
               <div className="flex items-center gap-1.5">
                 <Avatar
                   name={card.reporter.name}
@@ -674,7 +674,7 @@ export function CardSlidePanel({
             </FieldBlock>
           )}
 
-          <FieldBlock label="Effort">
+          <FieldBlock label={t("card.effort")}>
             {canEdit ? (
               <div className="flex items-center gap-2">
                 <input
@@ -777,10 +777,10 @@ export function CardSlidePanel({
                   <div
                     className="mb-6 cursor-pointer hover:bg-dark-hover/30 rounded-lg p-2 -mx-2 transition-colors"
                     onDoubleClick={() => setIsEditing(true)}
-                    title="Double-click to edit"
+                    title={t("card.dblEdit")}
                   >
                     <h2 className="text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-3">
-                      Description
+                      {t("card.description")}
                     </h2>
                     <div
                       className="rich-content prose prose-invert prose-sm max-w-none"
@@ -791,9 +791,9 @@ export function CardSlidePanel({
                   <p
                     className="text-dark-muted text-sm italic mb-6 cursor-pointer hover:bg-dark-hover/30 rounded-lg p-2 -mx-2 transition-colors"
                     onDoubleClick={() => setIsEditing(true)}
-                    title="Double-click to edit"
+                    title={t("card.dblEdit")}
                   >
-                    Double-click to add description
+                    {t("card.dblAddDesc")}
                   </p>
                 )}
 
@@ -803,7 +803,7 @@ export function CardSlidePanel({
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                     </svg>
-                    Attachments
+                    {t("card.attachments")}
                   </h2>
                   <AttachmentList cardId={card._id} readOnly />
                 </div>
@@ -821,7 +821,7 @@ export function CardSlidePanel({
                           : "border-transparent text-dark-muted hover:text-dark-text")
                       }
                     >
-                      Comments
+                      {t("card.comments")}
                     </button>
                     <button
                       type="button"
@@ -833,7 +833,7 @@ export function CardSlidePanel({
                           : "border-transparent text-dark-muted hover:text-dark-text")
                       }
                     >
-                      History
+                      {t("card.history")}
                     </button>
                   </div>
                   {activeTab === "comments" ? (

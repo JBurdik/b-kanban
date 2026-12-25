@@ -77,7 +77,7 @@ export function CardSidebar({
   userRole,
   onOpenLabelManager,
 }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const {
     activeTimer,
     elapsedMs,
@@ -98,7 +98,7 @@ export function CardSidebar({
   return (
     <aside className="hidden lg:block w-80 border-l-2 border-dark-border bg-dark-bg p-6 overflow-y-auto">
       <h2 className="text-sm font-heading font-semibold text-dark-muted uppercase tracking-wide mb-4">
-        Details
+        {t("card.details")}
       </h2>
 
       {/* Status */}
@@ -249,7 +249,7 @@ export function CardSidebar({
       {/* Time Effort */}
       <div className="mb-4">
         <label className="block text-[11px] font-semibold text-dark-muted uppercase tracking-wider mb-1.5">
-          Time Effort
+          {t("card.timeEffort")}
         </label>
         {canEdit ? (
           <div className="flex items-center gap-2">
@@ -292,7 +292,7 @@ export function CardSidebar({
       {cardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Time Tracking
+            {t("nav.timeTracking")}
           </label>
           {isTimerForThisCard ? (
             <div className="space-y-2">
@@ -306,7 +306,7 @@ export function CardSidebar({
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <rect x="6" y="6" width="12" height="12" rx="1" />
                 </svg>
-                Stop Timer
+                {t("timer.stop")}
               </button>
             </div>
           ) : (
@@ -314,17 +314,17 @@ export function CardSidebar({
               onClick={handleStartTimer}
               disabled={isTimerForOtherCard}
               className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-dark-hover hover:bg-dark-border disabled:opacity-50 disabled:cursor-not-allowed text-dark-text rounded-lg text-sm transition-colors"
-              title={isTimerForOtherCard ? "Stop the current timer first" : "Start tracking time"}
+              title={t(isTimerForOtherCard ? "timer.stopFirst" : "timer.startHint")}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              {isTimerForOtherCard ? "Timer Running" : "Start Timer"}
+              {t(isTimerForOtherCard ? "timer.running" : "timer.start")}
             </button>
           )}
           {isTimerForOtherCard && (
             <p className="text-xs text-dark-muted mt-1 text-center">
-              Timer running on another task
+              {t("timer.otherRunning")}
             </p>
           )}
         </div>
@@ -334,7 +334,7 @@ export function CardSidebar({
       {cardId && boardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Linked Documents
+            {t("docs.linked")}
           </label>
           <LinkedDocuments
             cardId={cardId}
@@ -348,7 +348,7 @@ export function CardSidebar({
       {cardId && boardId && (
         <div className="mb-4 pt-4 border-t border-dark-border">
           <label className="block text-xs text-dark-muted mb-2">
-            Linked Canvases
+            {t("canvas.linked")}
           </label>
           <LinkedCanvases
             cardId={cardId}

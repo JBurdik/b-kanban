@@ -33,7 +33,7 @@ function renderMarkdown(content: string): string {
 }
 
 export function CommentList({ cardId, boardId, readOnly = false }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const { userEmail } = useConvexUser();
   const [newComment, setNewComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -101,7 +101,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
   };
 
   const handleDelete = async (commentId: Id<"comments">) => {
-    if (!confirm("Delete this comment?")) return;
+    if (!confirm(t("comments.deleteConfirm"))) return;
 
     try {
       await deleteComment({ commentId });
@@ -158,7 +158,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                     <button
                       onClick={() => startEditing(comment._id, comment.content)}
                       className="text-dark-muted hover:text-dark-text p-1"
-                      title="Edit"
+                      title={t("common.edit")}
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -167,7 +167,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                     <button
                       onClick={() => handleDelete(comment._id)}
                       className="text-dark-muted hover:text-red-400 p-1"
-                      title="Delete"
+                      title={t("common.delete")}
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -191,7 +191,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                       onClick={() => handleUpdate(comment._id)}
                       className="btn-primary text-xs py-1 px-2"
                     >
-                      Save
+                      {t("common.save")}
                     </button>
                     <button
                       onClick={() => {
@@ -200,7 +200,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                       }}
                       className="btn-secondary text-xs py-1 px-2"
                     >
-                      Cancel
+                      {t("common.cancel")}
                     </button>
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
             onChange={setNewComment}
             onSubmit={handleSubmit}
             onMentionSearch={handleMentionSearch}
-            placeholder="Write a comment... (use '/' for formatting, '@' for mentions)"
+            placeholder={t("comments.placeholder")}
           />
           <div className="flex justify-end">
             <button
@@ -247,7 +247,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
               disabled={isSubmitting || !hasContent(newComment)}
               className="btn-primary text-sm py-1.5 px-3"
             >
-              {isSubmitting ? "Posting..." : "Post Comment"}
+              {t(isSubmitting ? "comments.posting" : "comments.post")}
             </button>
           </div>
         </div>

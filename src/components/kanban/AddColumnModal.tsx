@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function AddColumnModal({ onSubmit, onClose, isPending }: Props) {
+  const { t } = useT();
   const [name, setName] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -20,21 +22,21 @@ export function AddColumnModal({ onSubmit, onClose, isPending }: Props) {
   };
 
   return (
-    <Modal open={true} onClose={onClose} title="Add Column" size="sm">
+    <Modal open={true} onClose={onClose} title={t("column.add")} size="sm">
       <form onSubmit={handleSubmit}>
         <Input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Column name"
+          placeholder={t("column.name")}
           autoFocus
         />
         <ModalFooter>
           <Button type="button" variant="secondary" onClick={onClose}>
-            Cancel
+            {t("common.cancel")}
           </Button>
           <Button type="submit" disabled={!name.trim()} loading={isPending}>
-            Create
+            {t("common.create")}
           </Button>
         </ModalFooter>
       </form>

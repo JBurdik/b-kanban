@@ -1,3 +1,4 @@
+import type { Key, Vars } from "@/i18n/translate";
 import { useT } from "@/i18n/LanguageContext";
 import { formatTimeAgo } from "@/utils/formatting";
 import { useQuery } from "convex/react";
@@ -20,40 +21,40 @@ type Event = {
 };
 
 // Human-readable phrase for an activity row (verb + detail).
-function describe(e: Event): React.ReactNode {
+function describe(e: Event, t: (key: Key, vars?: Vars) => string): React.ReactNode {
   const q = (s?: string) => (s ? <span className="font-medium text-dark-text">{s}</span> : null);
 
   switch (e.action) {
     case "created":
-      return <>created this card</>;
+      return <>{t("history.created")}</>;
     case "archived":
-      return <>archived this card</>;
+      return <>{t("history.archived")}</>;
     case "restored":
-      return <>restored this card</>;
+      return <>{t("history.restored")}</>;
     case "moved":
       return (
         <>
-          moved from {q(e.oldValue) ?? "?"} to {q(e.newValue) ?? "?"}
+          {t("history.movedFrom")} {q(e.oldValue) ?? "?"} {t("history.to")} {q(e.newValue) ?? "?"}
         </>
       );
     case "label_added":
-      return <>added label {q(e.newValue)}</>;
+      return <>{t("history.labelAdded")} {q(e.newValue)}</>;
     case "label_removed":
-      return <>removed label {q(e.oldValue)}</>;
+      return <>{t("history.labelRemoved")} {q(e.oldValue)}</>;
     case "field": {
       const f = e.field;
-      if (f === "description") return <>edited the description</>;
+      if (f === "description") return <>{t("history.description")}</>;
       if (f === "title")
         return (
           <>
-            renamed to {q(e.newValue)}
+            {t("history.renamed")} {q(e.newValue)}
           </>
         );
       const label =
-        f === "dueDate" ? "due date" : f === "assignee" ? "assignee" : f ?? "field";
+        f === "dueDate" ? t("history.field.dueDate") : f === "assignee" ? t("history.field.assignee") : f ?? t("history.field.other");
       return (
         <>
-          changed {label} from {q(e.oldValue) ?? "none"} to {q(e.newValue) ?? "none"}
+          {t("history.changed")} {label}: {q(e.oldValue) ?? t("history.none")} → {q(e.newValue) ?? t("history.none")}
         </>
       );
     }
@@ -63,21 +64,21 @@ function describe(e: Event): React.ReactNode {
 }
 
 export function HistoryList({ cardId }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const events = useQuery(api.cardActivity.list, { cardId }) as Event[] | undefined;
 
   if (events === undefined) {
-    return <p className="text-dark-muted text-sm">Loading history…</p>;
+    return <p className="text-dark-muted text-sm">{t("history.loading")}</p>;
   }
 
   if (events.length === 0) {
-    return <p className="text-dark-muted text-sm italic">No activity yet</p>;
+    return <p className="text-dark-muted text-sm italic">{t("history.empty")}</p>;
   }
 
   return (
     <ul className="space-y-3">
       {events.map((e) => {
-        const name = e.user?.name || e.user?.email || "Someone";
+        const name = e.user?.name || e.user?.email || t("common.someone");
         return (
           <li key={e._id} className="flex items-start gap-3 text-sm">
             <Avatar
@@ -87,7 +88,7 @@ export function HistoryList({ cardId }: Props) {
             />
             <div className="flex-1 min-w-0">
               <p className="text-dark-muted">
-                <span className="font-medium text-dark-text">{name}</span> {describe(e)}
+                <span className="font-medium text-dark-text">{name}</span> {describe(e, t)}
               </p>
               <p className="text-xs text-dark-muted/70">{formatTimeAgo(e.createdAt, lang)}</p>
             </div>

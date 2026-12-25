@@ -30,7 +30,7 @@ interface Props {
 }
 
 export function CardViewModal({ card, boardId, columns, members = [], userRole, onClose }: Props) {
-  const { lang } = useT();
+  const { t, lang } = useT();
   const [isEditing, setIsEditing] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(card.columnId);
@@ -106,7 +106,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
               to="/boards/$boardId/cards/$cardSlug"
               params={{ boardId, cardSlug: card.slug }}
               className="p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-              title="Open in full page"
+              title={t("card.fullPage")}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -120,7 +120,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
               className="p-2 text-dark-muted hover:text-dark-text hover:bg-dark-hover rounded-lg transition-colors"
-              title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              title={t(isFullscreen ? "common.exitFullscreen" : "profile.fullscreen")}
             >
               {isFullscreen ? (
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -155,7 +155,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                   />
                 </svg>
-                Edit
+                {t("common.edit")}
               </button>
             )}
             <button
@@ -273,13 +273,13 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
           <div
             className={clsx("p-5", canEdit && "cursor-pointer hover:bg-dark-hover/30 rounded-lg transition-colors")}
             onDoubleClick={() => canEdit && setIsEditing(true)}
-            title={canEdit ? "Double-click to edit" : undefined}
+            title={canEdit ? t("card.dblEdit") : undefined}
           >
             {card.content ? (
               <div className="rich-content" dangerouslySetInnerHTML={{ __html: card.content }} />
             ) : (
               <p className="text-dark-muted text-sm italic py-4 text-center">
-                {canEdit ? "Double-click to add description" : "No description added yet"}
+                {t(canEdit ? "card.dblAddDesc" : "card.noDesc")}
               </p>
             )}
           </div>
@@ -313,7 +313,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     : "border-transparent text-dark-muted hover:text-dark-text")
                 }
               >
-                Comments
+                {t("card.comments")}
               </button>
               <button
                 type="button"
@@ -325,7 +325,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     : "border-transparent text-dark-muted hover:text-dark-text")
                 }
               >
-                History
+                {t("card.history")}
               </button>
             </div>
             {activeTab === "comments" ? (

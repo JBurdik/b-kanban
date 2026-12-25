@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function InviteLinkManager({ boardId }: Props) {
+  const { lang } = useT();
   const invites = useQuery(api.invites.list, { boardId });
   const createInvite = useMutation(api.invites.create);
   const revokeInvite = useMutation(api.invites.revoke);
@@ -55,7 +57,7 @@ export function InviteLinkManager({ boardId }: Props) {
   };
 
   const formatDate = (ts: number) => {
-    return new Date(ts).toLocaleDateString(undefined, {
+    return new Date(ts).toLocaleDateString(lang, {
       month: "short",
       day: "numeric",
       year: "numeric",

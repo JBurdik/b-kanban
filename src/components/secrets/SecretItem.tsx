@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import clsx from "clsx";
@@ -33,6 +34,7 @@ export function SecretItem({
   onEdit,
   onDelete,
 }: SecretItemProps) {
+  const { lang } = useT();
   const [isRevealed, setIsRevealed] = useState(false);
   const [revealedValue, setRevealedValue] = useState<string | null>(null);
   const [isRevealing, setIsRevealing] = useState(false);
@@ -178,7 +180,7 @@ export function SecretItem({
 
       {/* Created By */}
       <td className="px-4 py-3">
-        <span className="text-sm text-dark-muted" title={new Date(createdAt).toLocaleDateString()}>
+        <span className="text-sm text-dark-muted" title={new Date(createdAt).toLocaleDateString(lang)}>
           {createdBy?.name || "Unknown"}
         </span>
       </td>

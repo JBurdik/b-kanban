@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -12,6 +13,7 @@ interface ArchivedCardListProps {
 }
 
 export function ArchivedCardList({ boardId }: ArchivedCardListProps) {
+  const { lang } = useT();
   const archivedCards = useQuery(api.cards.listArchived, { boardId });
   const restoreCard = useMutation(api.cards.restore);
   const permanentDeleteCard = useMutation(api.cards.permanentDelete);
@@ -40,7 +42,7 @@ export function ArchivedCardList({ boardId }: ArchivedCardListProps) {
   };
 
   const formatDate = (timestamp: number) => {
-    return new Date(timestamp).toLocaleDateString("en-US", {
+    return new Date(timestamp).toLocaleDateString(lang, {
       month: "short",
       day: "numeric",
       year: "numeric",

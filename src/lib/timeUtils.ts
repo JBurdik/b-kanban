@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n/translate";
 /**
  * Format milliseconds to "Xh Ym" display format
  */
@@ -45,8 +46,8 @@ export function getMonthRange(
 /**
  * Format a date to a short display string (e.g., "Jan 15")
  */
-export function formatShortDate(timestamp: number): string {
-  return new Date(timestamp).toLocaleDateString("en-US", {
+export function formatShortDate(timestamp: number, lang: Lang): string {
+  return new Date(timestamp).toLocaleDateString(lang, {
     month: "short",
     day: "numeric",
   });
@@ -55,8 +56,8 @@ export function formatShortDate(timestamp: number): string {
 /**
  * Get the month name and year (e.g., "January 2025")
  */
-export function formatMonthYear(year: number, month: number): string {
-  return new Date(year, month - 1, 1).toLocaleDateString("en-US", {
+export function formatMonthYear(year: number, month: number, lang: Lang): string {
+  return new Date(year, month - 1, 1).toLocaleDateString(lang, {
     month: "long",
     year: "numeric",
   });

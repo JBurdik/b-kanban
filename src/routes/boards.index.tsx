@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useQuery, useMutation } from "convex/react";
 import { useState } from "react";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/boards/")({
 });
 
 function BoardsPage() {
+  const { lang } = useT();
   const { isLoading: userLoading, session } = useConvexUser();
   const [showCreate, setShowCreate] = useState(false);
   const [newBoardName, setNewBoardName] = useState("");
@@ -210,7 +212,7 @@ function BoardsPage() {
                         <span className={`text-xs ${
                           task.dueDate < Date.now() ? 'text-red-400' : 'text-dark-muted'
                         }`}>
-                          {new Date(task.dueDate).toLocaleDateString()}
+                          {new Date(task.dueDate).toLocaleDateString(lang)}
                         </span>
                       )}
                     </div>

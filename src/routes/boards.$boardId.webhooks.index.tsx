@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -27,6 +28,7 @@ const TYPE_COLORS: Record<string, { bg: string; text: string }> = {
 };
 
 function WebhooksPage() {
+  const { lang } = useT();
   const { boardId } = Route.useParams();
   const { userEmail, isLoading: userLoading, session } = useConvexUser();
 
@@ -168,7 +170,7 @@ function WebhooksPage() {
   const formatTime = (ts?: number) => {
     if (!ts) return "Never";
     const d = new Date(ts);
-    return d.toLocaleDateString() + " " + d.toLocaleTimeString();
+    return d.toLocaleDateString(lang) + " " + d.toLocaleTimeString(lang);
   };
 
   const getStatusBadge = (status?: number) => {

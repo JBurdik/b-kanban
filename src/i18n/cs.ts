@@ -8,4 +8,9 @@ export const cs: {
   "common.cards": { one: "{count} karta", few: "{count} karty", other: "{count} karet" },
   "common.language": "Jazyk",
   "notifications.assigned": "{name}: přiřazení k úkolu „{title}“",
+  "time.justNow": "právě teď",
+  "time.minutesAgo": "před {count} min",
+  "time.hoursAgo": "před {count} h",
+  "time.daysAgo": "před {count} d",
+  "time.yesterday": "včera",
 };

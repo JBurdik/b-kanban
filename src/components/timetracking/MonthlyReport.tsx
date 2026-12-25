@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -9,6 +10,7 @@ interface MonthlyReportProps {
 }
 
 export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
+  const { lang } = useT();
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
@@ -53,7 +55,7 @@ export function MonthlyReport({ userEmail: _userEmail }: MonthlyReportProps) {
           </svg>
         </button>
 
-        <h3 className="font-semibold text-lg">{formatMonthYear(year, month)}</h3>
+        <h3 className="font-semibold text-lg">{formatMonthYear(year, month, lang)}</h3>
 
         <button
           onClick={handleNextMonth}

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { useMutation } from "convex/react";
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export function CardViewModal({ card, boardId, columns, members = [], userRole, onClose }: Props) {
+  const { lang } = useT();
   const [isEditing, setIsEditing] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentColumnId, setCurrentColumnId] = useState(card.columnId);
@@ -208,7 +210,7 @@ export function CardViewModal({ card, boardId, columns, members = [], userRole, 
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                   />
                 </svg>
-                <span className="text-dark-text">{formatDateLong(card.dueDate)}</span>
+                <span className="text-dark-text">{formatDateLong(card.dueDate, lang)}</span>
               </div>
             )}
 

@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useMemo } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -49,6 +50,7 @@ export function KanbanCard({
   onCardDoubleClick,
   viewers,
 }: Props) {
+  const { lang } = useT();
   const navigate = useNavigate();
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -245,7 +247,7 @@ export function KanbanCard({
             <PriorityBadge priority={card.priority} size="sm" />
             {card.dueDate && (
               <span className="text-xs text-dark-muted">
-                {formatDate(card.dueDate)}
+                {formatDate(card.dueDate, lang)}
               </span>
             )}
           </div>

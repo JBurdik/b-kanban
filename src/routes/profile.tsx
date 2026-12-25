@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { useState, useEffect, useRef } from "react";
 import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery } from "convex/react";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
+  const { lang } = useT();
   const { user: sessionUser, isLoading, session } = useConvexUser();
   const { signOut } = useAuthActions();
   const userId = sessionUser?.id as Id<"users"> | undefined;
@@ -289,7 +291,7 @@ function ProfilePage() {
               </label>
               <p className="text-sm">
                 {session?.user?.createdAt
-                  ? new Date(session.user.createdAt).toLocaleDateString()
+                  ? new Date(session.user.createdAt).toLocaleDateString(lang)
                   : "Unknown"}
               </p>
             </div>

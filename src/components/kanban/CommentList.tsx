@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import { formatTimeAgo } from "@/utils/formatting";
 import { useState, useCallback } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -13,20 +15,6 @@ interface Props {
   cardId: Id<"cards">;
   boardId: Id<"boards">;
   readOnly?: boolean;
-}
-
-function formatTimeAgo(timestamp: number): string {
-  const now = Date.now();
-  const diff = now - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
-
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days < 7) return `${days}d ago`;
-  return new Date(timestamp).toLocaleDateString();
 }
 
 // Check if content is HTML (rich text) or plain text
@@ -45,6 +33,7 @@ function renderMarkdown(content: string): string {
 }
 
 export function CommentList({ cardId, boardId, readOnly = false }: Props) {
+  const { lang } = useT();
   const { userEmail } = useConvexUser();
   const [newComment, setNewComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -160,7 +149,7 @@ export function CommentList({ cardId, boardId, readOnly = false }: Props) {
                   </span>
                   <span className="w-1 h-1 rounded-full bg-dark-muted flex-shrink-0" />
                   <span className="text-xs text-dark-muted">
-                    {formatTimeAgo(comment.createdAt)}
+                    {formatTimeAgo(comment.createdAt, lang)}
                     {comment.updatedAt > comment.createdAt && " (edited)"}
                   </span>
                 </div>

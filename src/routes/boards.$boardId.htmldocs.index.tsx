@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import { translate, type Lang } from "@/i18n/translate";
 import { createFileRoute, Navigate, Link } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +12,7 @@ export const Route = createFileRoute("/boards/$boardId/htmldocs/")({
 });
 
 function HtmlDocsListPage() {
+  const { lang } = useT();
   const { boardId } = Route.useParams();
   const { isLoading, session } = useConvexUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -166,7 +169,7 @@ function HtmlDocsListPage() {
                     {doc.fileName}
                   </p>
                   <p className="text-xs text-dark-muted mt-0.5">
-                    {formatSize(doc.fileSize)} · updated {formatDate(doc.updatedAt)}
+                    {formatSize(doc.fileSize)} · updated {formatDate(doc.updatedAt, lang)}
                   </p>
                 </div>
               </div>
@@ -184,7 +187,7 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function formatDate(timestamp: number): string {
+function formatDate(timestamp: number, lang: Lang): string {
   const date = new Date(timestamp);
   const now = new Date();
   const diffMs = now.getTime() - date.getTime();
@@ -194,13 +197,13 @@ function formatDate(timestamp: number): string {
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
     if (diffHours === 0) {
       const diffMins = Math.floor(diffMs / (1000 * 60));
-      if (diffMins < 1) return "just now";
-      return `${diffMins}m ago`;
+      if (diffMins < 1) return translate(lang, "time.justNow");
+      return translate(lang, "time.minutesAgo", { count: diffMins });
     }
-    return `${diffHours}h ago`;
+    return translate(lang, "time.hoursAgo", { count: diffHours });
   }
-  if (diffDays === 1) return "yesterday";
-  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays === 1) return translate(lang, "time.yesterday");
+  if (diffDays < 7) return translate(lang, "time.daysAgo", { count: diffDays });
 
-  return date.toLocaleDateString();
+  return date.toLocaleDateString(lang);
 }

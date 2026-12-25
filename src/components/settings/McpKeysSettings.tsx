@@ -1,6 +1,7 @@
 // Settings card: manage per-user API keys for the remote MCP server, and show
 // the one-line command to connect Claude Code over HTTP. Visible on web + desktop.
 
+import { useT } from "@/i18n/LanguageContext";
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
@@ -52,6 +53,7 @@ The user can specify:
 `;
 
 export function McpKeysSettings({ email }: { email?: string }) {
+  const { lang } = useT();
   const { session } = useConvexUser();
   const keys = useQuery(api.mcpKeys.list, session ? {} : "skip");
   const generate = useMutation(api.mcpKeys.generate);
@@ -171,7 +173,7 @@ export function McpKeysSettings({ email }: { email?: string }) {
               <span className="text-xs text-dark-muted ml-2">{k.prefix}…</span>
               <span className="text-[11px] text-dark-muted block">
                 {k.lastUsedAt
-                  ? `last used ${new Date(k.lastUsedAt).toLocaleDateString()}`
+                  ? `last used ${new Date(k.lastUsedAt).toLocaleDateString(lang)}`
                   : "never used"}
               </span>
             </div>

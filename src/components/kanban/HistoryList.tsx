@@ -1,3 +1,5 @@
+import { useT } from "@/i18n/LanguageContext";
+import { formatTimeAgo } from "@/utils/formatting";
 import { useQuery } from "convex/react";
 import { api } from "convex/_generated/api";
 import type { Id } from "convex/_generated/dataModel";
@@ -5,18 +7,6 @@ import { Avatar } from "@/components/Avatar";
 
 interface Props {
   cardId: Id<"cards">;
-}
-
-function formatTimeAgo(timestamp: number): string {
-  const diff = Date.now() - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days < 7) return `${days}d ago`;
-  return new Date(timestamp).toLocaleDateString();
 }
 
 type Event = {
@@ -73,6 +63,7 @@ function describe(e: Event): React.ReactNode {
 }
 
 export function HistoryList({ cardId }: Props) {
+  const { lang } = useT();
   const events = useQuery(api.cardActivity.list, { cardId }) as Event[] | undefined;
 
   if (events === undefined) {
@@ -98,7 +89,7 @@ export function HistoryList({ cardId }: Props) {
               <p className="text-dark-muted">
                 <span className="font-medium text-dark-text">{name}</span> {describe(e)}
               </p>
-              <p className="text-xs text-dark-muted/70">{formatTimeAgo(e.createdAt)}</p>
+              <p className="text-xs text-dark-muted/70">{formatTimeAgo(e.createdAt, lang)}</p>
             </div>
           </li>
         );

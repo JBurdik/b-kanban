@@ -1,3 +1,4 @@
+import { useT } from "@/i18n/LanguageContext";
 import { createFileRoute, Navigate, Link, useNavigate } from "@tanstack/react-router";
 import { useConvexUser } from "@/hooks/useConvexUser";
 import { useQuery, useMutation } from "convex/react";
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/boards/$boardId/canvas/")({
 });
 
 function CanvasListPage() {
+  const { lang } = useT();
   const { boardId } = Route.useParams();
   const navigate = useNavigate();
   const { isLoading, session } = useConvexUser();
@@ -123,7 +125,7 @@ function CanvasListPage() {
               >
                 <span className="text-sm font-medium">{canvas.name}</span>
                 <span className="text-xs text-muted-foreground">
-                  {new Date(canvas.updatedAt).toLocaleDateString()}
+                  {new Date(canvas.updatedAt).toLocaleDateString(lang)}
                 </span>
               </Link>
             </li>

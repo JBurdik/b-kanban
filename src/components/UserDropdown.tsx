@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Avatar } from "@/components/Avatar";
 import { useAuthActions } from "@convex-dev/auth/react";
 import { ThemePicker } from "@/components/ThemePicker";
+import { useT } from "@/i18n/LanguageContext";
 
 interface Props {
   userName?: string;
@@ -15,6 +16,7 @@ export function UserDropdown({ userName, userEmail, userImage, userId }: Props) 
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { signOut } = useAuthActions();
+  const { t, lang, setLang } = useT();
 
   // Close on click outside
   useEffect(() => {
@@ -85,6 +87,23 @@ export function UserDropdown({ userName, userEmail, userImage, userId }: Props) 
               Profile
             </Link>
             <ThemePicker onClose={() => setIsOpen(false)} />
+            <div className="flex items-center justify-between px-4 py-2 text-sm text-dark-text">
+              <span>{t("common.language")}</span>
+              <div className="flex gap-1">
+                {(["cs", "en"] as const).map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => setLang(l)}
+                    aria-pressed={lang === l}
+                    className={`px-2 py-1 rounded text-xs uppercase transition-colors ${
+                      lang === l ? "bg-accent text-white" : "text-dark-muted hover:bg-dark-hover"
+                    }`}
+                  >
+                    {l === "cs" ? "cz" : "en"}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Sign out */}

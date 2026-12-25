@@ -9,6 +9,7 @@ import { routeTree } from "./routeTree.gen";
 import { ConvexProvider } from "./components/ConvexProvider";
 import { ImageLightboxProvider } from "./components/ImageLightbox";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./i18n/LanguageContext";
 import { isNative } from "./lib/platform";
 import "./index.css";
 
@@ -31,11 +32,13 @@ declare module "@tanstack/react-router" {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider>
-      <ConvexProvider>
-        <ImageLightboxProvider>
-          <RouterProvider router={router} />
-        </ImageLightboxProvider>
-      </ConvexProvider>
+      <LanguageProvider>
+        <ConvexProvider>
+          <ImageLightboxProvider>
+            <RouterProvider router={router} />
+          </ImageLightboxProvider>
+        </ConvexProvider>
+      </LanguageProvider>
     </ThemeProvider>
   </StrictMode>
 );
